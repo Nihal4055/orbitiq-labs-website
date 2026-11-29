@@ -1,0 +1,569 @@
+/* Final release layer: founding-cohort pricing, FAQ contrast and site-wide fixes.
+   Loaded last so it can correct earlier sheets. */
+.sc-price {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.55rem;
+  margin-top: 0.6rem;
+  font-family: var(--sc-sans, "Manrope", sans-serif);
+  font-style: normal;
+  line-height: 1;
+}
+.sc-price s {
+  font-size: 0.95rem;
+  font-weight: 600;
+  opacity: 0.55;
+  text-decoration-thickness: 2px;
+}
+.sc-price b {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.sc-price small {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #0a1020;
+  background: #ffc94d;
+  border: 1.5px solid #0a1020;
+  border-radius: 6px;
+  rotate: -2deg;
+}
+.sc-fmtfees {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-top: 1.4rem;
+}
+.sc-fmtfees__c {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  padding: 1.1rem 1.2rem 1.2rem;
+  border: 2.5px solid #0a1020;
+  border-radius: 16px;
+  box-shadow: 5px 6px 0 #0a1020;
+  transition: transform 400ms cubic-bezier(0.2, 1.6, 0.3, 1);
+}
+.sc-fmtfees__c:hover {
+  transform: translateY(-4px) rotate(-0.6deg);
+}
+.sc-fmtfees__c:nth-child(2) {
+  rotate: 0.6deg;
+}
+.sc-fmtfees__c > small {
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+.sc-fmtfees__c > b {
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+.sc-fmtfees__c > p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  opacity: 0.8;
+}
+.sc-fmtfees.is-light .sc-fmtfees__c {
+  color: #0a1020;
+  background: #fffaf0;
+}
+.sc-fmtfees.is-light .sc-fmtfees__c:nth-child(2) {
+  background: #ffe7b0;
+}
+.sc-fmtfees.is-dark .sc-fmtfees__c {
+  color: #fff;
+  background: #141a33;
+  border-color: #0a1020;
+  box-shadow: 5px 6px 0 #ffc94d;
+}
+.sc-fmtfees.is-dark .sc-fmtfees__c:nth-child(2) {
+  box-shadow: 5px 6px 0 #7fc8ff;
+}
+@media (max-width: 640px) {
+  .sc-fmtfees {
+    grid-template-columns: 1fr;
+  }
+}
+.ad-fmt {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.8fr) auto auto;
+}
+.ad-fmt .ad-fmt__price {
+  margin: 0;
+}
+.ad-fmt .ad-fmt__price b {
+  font-size: 1.15rem;
+}
+@media (max-width: 760px) {
+  .ad-fmt {
+    grid-template-columns: 1fr auto;
+  }
+  .ad-fmt .ad-fmt__price {
+    grid-column: 1 / -1;
+  }
+}
+/* Header logo: trimmed artwork, larger */
+.sc-root .sc-logo img {
+  height: 70px;
+}
+.sc-root .sc-header.is-solid .sc-logo img {
+  height: 62px;
+}
+@media (max-width: 1180px) {
+  .sc-root .sc-logo img,
+  .sc-root .sc-header.is-solid .sc-logo img {
+    height: 56px;
+  }
+}
+@media (max-width: 640px) {
+  .sc-root .sc-logo img,
+  .sc-root .sc-header.is-solid .sc-logo img {
+    height: 46px;
+  }
+}
+/* Home hero: founder's note sits at the top of the column */
+@media (min-width: 1080px) {
+  .sc-hh__grid {
+    align-items: start;
+  }
+  .sc-hh__film {
+    margin-top: clamp(1rem, 3vw, 3.5rem);
+  }
+}
+.sc-hh__logos li.is-badge {
+  padding: 0;
+  overflow: hidden;
+  border-radius: 8px;
+}
+.sc-hh__logos li.is-badge img {
+  display: block;
+  border-radius: 8px;
+}
+/* Faculty wall: organisation logos as white brand chips */
+.sc-fw__org.is-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.35rem 0.7rem 0.35rem 0.35rem;
+  background: #fff;
+  border: 1px solid rgba(10, 16, 32, 0.12);
+  box-shadow: 3px 3px 0 rgba(233, 196, 137, 0.55);
+}
+.sc-fw__org.is-badge img {
+  height: 30px;
+  max-width: 92px;
+  object-fit: contain;
+  border-radius: 5px;
+}
+.sc-fw__org.is-badge small {
+  font-size: 0.66rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #0a1020;
+}
+/* Social wall: official platform marks */
+.sc-pm.sc-pm--img {
+  width: 24px;
+  height: 24px;
+  object-fit: cover;
+  border-radius: 50%;
+  background: none;
+}
+.sc-pm.sc-pm--img.is-sq {
+  border-radius: 5px;
+}
+/* Research roadmap collaborators: original brand badges */
+.sc-rr__collab ul {
+  grid-template-columns: 1fr 1fr;
+}
+.sc-rr__collab li {
+  padding: 0;
+  overflow: hidden;
+  background: none;
+  line-height: 0;
+}
+.sc-rr__collab img {
+  width: 100%;
+  height: 52px;
+  object-fit: contain;
+  filter: none;
+  opacity: 1;
+  border-radius: 10px;
+}
+/* Research hero: five covers, no network canvas behind them */
+.rs-hero .rs-net {
+  display: none;
+}
+.rs-hero.is-ready .rs-hero__covers img {
+  transform: translateX(calc(-50% + (var(--i) - 2) * 60%)) translateY(calc(var(--i) * 6px))
+    rotate(calc((var(--i) - 2) * 7deg));
+}
+.rs-hero__covers img:last-child {
+  z-index: 2;
+}
+
+/* ═════════ SystemArt (.sy-): framed logo on an ink card, palette-matched ═════════ */
+.sy {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(135deg, #12131a 0%, #0b0c11 60%, #16110d 100%);
+}
+.sy-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(233, 196, 137, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(233, 196, 137, 0.07) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.sy-mark {
+  position: absolute;
+  right: -0.04em;
+  bottom: -0.18em;
+  font-size: clamp(5rem, 12vw, 11rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(233, 196, 137, 0.16);
+  white-space: nowrap;
+}
+.sy-logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: min(36%, 300px);
+  aspect-ratio: 1;
+  padding: 7%;
+  translate: -50% -50%;
+  background: #08090d;
+  border: 2.5px solid #0a1020;
+  outline: 1px solid rgba(233, 196, 137, 0.25);
+  outline-offset: 10px;
+  border-radius: 28px;
+  box-shadow: 12px 14px 0 var(--sy-a);
+  rotate: -2deg;
+  transition: rotate 500ms cubic-bezier(0.2, 1.6, 0.3, 1);
+}
+.sy:hover .sy-logo,
+*:hover > .sy .sy-logo {
+  rotate: 0deg;
+}
+.sy-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.sy--parallax .sy-logo {
+  width: min(46%, 380px);
+  aspect-ratio: 16 / 10;
+}
+.sy.is-right .sy-logo {
+  left: 74%;
+}
+/* SystemArt inside the About ecosystem panels and the Research dashboard */
+.ab-sys__card .sy.ab-sys__art,
+.rs-dash__panel .sy.rs-dash__art {
+  z-index: -2;
+  width: auto;
+  height: auto;
+  transform: none;
+  animation: none;
+}
+.ab-sys__veil,
+.rs-dash__veil {
+  background: linear-gradient(
+    90deg,
+    rgba(11, 12, 17, 0.96) 0%,
+    rgba(11, 12, 17, 0.7) 40%,
+    transparent 60%
+  ) !important;
+}
+.rs-dash__name {
+  margin: 0 0 0.6rem;
+  font-size: clamp(2.4rem, 1.6rem + 2.4vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  color: #fff;
+}
+@media (max-width: 860px) {
+  .sy.is-right .sy-logo {
+    left: 50%;
+    top: 24%;
+  }
+  .sy.is-right .sy-logo {
+    width: min(40%, 200px);
+  }
+  .ab-sys__veil,
+  .rs-dash__veil {
+    background: linear-gradient(0deg, rgba(5, 6, 10, 0.95) 35%, rgba(5, 6, 10, 0.4) 65%, transparent) !important;
+  }
+}
+/* Recognition lists with brand logos */
+.sc-reclist li {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+.sc-reclist__logo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 92px;
+  height: 56px;
+  padding: 0.4rem;
+  background: #fff;
+  border: 2px solid #0a1020;
+  border-radius: 12px;
+  box-shadow: 3px 3px 0 #e9c489;
+}
+.sc-reclist__logo.is-dark,
+.ab-mile li > .ab-mile__logo.is-dark {
+  background: #0b0f1c;
+}
+.sc-reclist__logo img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+/* ═════════ About · founder block: portrait inside a vivid stage ═════════ */
+.ab-founder__stage.abf {
+  position: relative;
+  height: auto;
+  aspect-ratio: 4 / 4.4;
+  max-width: 560px;
+  margin-inline: auto;
+  width: 100%;
+}
+.abf-bg {
+  position: absolute;
+  inset: 12% 0 0 0;
+  overflow: hidden;
+  border: 2.5px solid #0a1020;
+  border-radius: 32px;
+  background: #1a0d0a;
+  box-shadow: 14px 16px 0 #e9c489;
+  opacity: 0;
+  transform: translateY(40px) scale(0.96);
+  transition:
+    opacity 500ms ease,
+    transform 1s cubic-bezier(0.2, 1.4, 0.3, 1);
+}
+.ab-founder.is-in .abf-bg {
+  opacity: 1;
+  transform: none;
+}
+.abf-bg i {
+  position: absolute;
+  display: block;
+}
+.abf-mesh {
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 30%, rgba(255, 225, 190, 0.35), transparent 70%),
+    linear-gradient(170deg, #e8553a 0%, #b5452e 55%, #6e2a1f 100%);
+}
+.abf-grid {
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: linear-gradient(180deg, #000 30%, transparent 90%);
+}
+.abf-cut {
+  position: absolute;
+  inset: 0 0 0 0;
+  overflow: hidden;
+  /* sides and bottom follow the panel; the head may rise above it */
+  clip-path: inset(0 0 0 0 round 0 0 32px 32px);
+  pointer-events: none;
+}
+.abf-cut img {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin-inline: auto;
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  translate: none;
+  object-fit: contain;
+  object-position: 50% 100%;
+  filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.45));
+  opacity: 0;
+  transform: translateY(50px);
+  transition:
+    transform 1.2s cubic-bezier(0.2, 1.2, 0.3, 1) 0.25s,
+    opacity 600ms ease 0.25s;
+}
+.ab-founder.is-in .abf-cut img {
+  opacity: 1;
+  transform: none;
+}
+.abf-stk {
+  position: absolute;
+  z-index: 3;
+  padding: 0.45rem 0.8rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #0a1020;
+  background: #fffaf0;
+  border: 2.5px solid #0a1020;
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 #0a1020;
+  white-space: nowrap;
+  animation: p12-bob 4s ease-in-out infinite;
+}
+.abf-stk b {
+  color: #0f8a5f;
+}
+.abf-stk.s1 {
+  top: 18%;
+  left: -4%;
+  rotate: -6deg;
+}
+.abf-stk.s2 {
+  top: 30%;
+  right: -6%;
+  background: #ffc94d;
+  rotate: 5deg;
+  animation-delay: -1.4s;
+}
+.abf-stk.s3 {
+  top: 56%;
+  left: -6%;
+  color: #fff;
+  background: #76b900;
+  rotate: -3deg;
+  animation-delay: -2.6s;
+}
+.ab-founder__tag.abf-tag {
+  left: auto;
+  right: -2%;
+  bottom: -1.4rem;
+  translate: none;
+  rotate: -2deg;
+  box-shadow: 5px 6px 0 #e8553a;
+}
+@keyframes p12-bob {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@media (max-width: 640px) {
+  .abf-stk.s1,
+  .abf-stk.s3 {
+    left: 2%;
+  }
+  .abf-stk.s2 {
+    right: 2%;
+  }
+  .ab-founder__tag.abf-tag {
+    right: 50%;
+    translate: 50% 0;
+    rotate: 0deg;
+  }
+}
+.ab-model__tile video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ab-mile li > .ab-mile__logo {
+  position: absolute;
+  top: -0.4rem;
+  right: 0;
+  display: flex;
+  align-items: center;
+  height: 46px;
+  padding: 0.4rem 0.75rem;
+  background: #fff;
+  border: 2px solid #0a1020;
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 #e8553a;
+  rotate: 2deg;
+}
+.ab-mile li > .ab-mile__logo img {
+  display: block;
+  height: 30px;
+  width: auto;
+  max-width: 120px;
+  object-fit: contain;
+}
+.ab-mile li:has(.ab-mile__logo) > span:first-of-type,
+.ab-mile li:has(.ab-mile__logo) h3 {
+  padding-right: 150px;
+}
+@media (max-width: 640px) {
+  .ab-mile li > .ab-mile__logo {
+    position: static;
+    display: inline-flex;
+    margin: 0.5rem 0;
+  }
+  .ab-mile li:has(.ab-mile__logo) > span:first-of-type,
+  .ab-mile li:has(.ab-mile__logo) h3 {
+    padding-right: 0;
+  }
+}
+/* FAQ contrast: answers follow the section's own text colour (dark on light, light on dark) */
+.sc-root .sc-faq__a p {
+  color: inherit;
+  opacity: 0.8;
+}
+.sc-root .sc-faq__q {
+  color: inherit;
+}
+.sc-root .sc-faq__icon {
+  border-color: currentColor;
+  opacity: 0.7;
+}
+
+/* Admissions fee tag: duration on its own line */
+.ad-tag__price i {
+  display: block;
+  font-size: 0.55em;
+  line-height: 1.1;
+}
+/* Header always above sticky page panels */
+.sc-root .sc-header {
+  z-index: 400;
+}
+.ab-sys {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+}
+/* Careers: unpin the 3×3 circuit when the screen is too short to show it whole */
+@media (max-height: 1000px) and (min-width: 901px) {
+  .cr-circuit {
+    height: auto !important;
+  }
+  .cr-circuit__sticky {
+    position: static;
+    height: auto;
+    padding-block: 5rem;
+  }
+}
+/* Reports: five covers fanned without reaching the text */
+.rp-pub.is-in .rp-pub__covers img {
+  transform: translateX(calc((var(--i) - 2) * 44%)) rotate(calc((var(--i) - 2) * 6deg));
+}
+.rp-pub__covers img {
+  width: clamp(110px, 10vw, 150px);
+}

@@ -1,0 +1,83 @@
+\contentsline {section}{\numberline {1}Company Definition}{2}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Company Motto}{2}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Core Objectives}{2}{subsection.1.2}%
+\contentsline {subsubsection}{\numberline {1.2.1}Objective 1: Democratize Research Infrastructure}{2}{subsubsection.1.2.1}%
+\contentsline {subsubsection}{\numberline {1.2.2}Objective 2: Accelerate Scientific Discovery Through Autonomous Systems}{2}{subsubsection.1.2.2}%
+\contentsline {subsubsection}{\numberline {1.2.3}Objective 3: Maintain Research Integrity and Scientific Rigor}{3}{subsubsection.1.2.3}%
+\contentsline {section}{\numberline {2}What We Are Building: Technical Architecture}{4}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Foundational Technology: The Aethel Model}{4}{subsection.2.1}%
+\contentsline {subsubsection}{\numberline {2.1.1}Architectural Design}{4}{subsubsection.2.1.1}%
+\contentsline {subsubsection}{\numberline {2.1.2}Why Mixture-of-Experts for Science}{5}{subsubsection.2.1.2}%
+\contentsline {subsection}{\numberline {2.2}Multi-Agent Orchestration Layer}{5}{subsection.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.1}Agent Taxonomy}{5}{subsubsection.2.2.1}%
+\contentsline {paragraph}{Research Agents (Literature \& Synthesis)}{5}{paragraph*.1}%
+\contentsline {paragraph}{Computational Agents (Code \& Execution)}{5}{paragraph*.2}%
+\contentsline {paragraph}{Domain Agents (Specialized Knowledge)}{6}{paragraph*.3}%
+\contentsline {subsubsection}{\numberline {2.2.2}DAG Workflow Example: Drug Candidate Screening}{6}{subsubsection.2.2.2}%
+\contentsline {subsection}{\numberline {2.3}Code Execution Environment}{6}{subsection.2.3}%
+\contentsline {subsubsection}{\numberline {2.3.1}Software Stack}{6}{subsubsection.2.3.1}%
+\contentsline {subsubsection}{\numberline {2.3.2}Database Integrations}{7}{subsubsection.2.3.2}%
+\contentsline {subsubsection}{\numberline {2.3.3}Self-Healing Code Execution}{7}{subsubsection.2.3.3}%
+\contentsline {section}{\numberline {3}Product Deep Dive: Morbius}{9}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Product Positioning}{9}{subsection.3.1}%
+\contentsline {subsubsection}{\numberline {3.1.1}What Makes Morbius Different: A Non-Technical Explanation}{9}{subsubsection.3.1.1}%
+\contentsline {paragraph}{The Problem Morbius Solves}{9}{paragraph*.4}%
+\contentsline {paragraph}{How Morbius Changes This}{9}{paragraph*.5}%
+\contentsline {paragraph}{Who Uses Morbius—And Why}{10}{paragraph*.6}%
+\contentsline {paragraph}{Morbius vs. Other AI Tools}{10}{paragraph*.7}%
+\contentsline {paragraph}{The Bottom Line}{10}{paragraph*.8}%
+\contentsline {subsection}{\numberline {3.2}Core Feature Categories}{10}{subsection.3.2}%
+\contentsline {subsubsection}{\numberline {3.2.1}Category 1: Literature Intelligence \& Academic Research}{10}{subsubsection.3.2.1}%
+\contentsline {paragraph}{Auto-Research Engine}{10}{paragraph*.9}%
+\contentsline {paragraph}{Document Summarization with Multi-Level Abstraction}{11}{paragraph*.10}%
+\contentsline {paragraph}{Automated Blog Conversion}{11}{paragraph*.11}%
+\contentsline {paragraph}{Similar Paper Clustering with Citation Network Analysis}{11}{paragraph*.12}%
+\contentsline {paragraph}{Trend Tracking Across Scientific Domains}{12}{paragraph*.13}%
+\contentsline {subsubsection}{\numberline {3.2.2}Category 2: Multi-Modal Content Synthesis}{12}{subsubsection.3.2.2}%
+\contentsline {paragraph}{Conversational Podcast Production}{12}{paragraph*.14}%
+\contentsline {paragraph}{Slidedeck Generation for Lab Meetings}{13}{paragraph*.15}%
+\contentsline {paragraph}{Visual Poster Creation for Conferences}{14}{paragraph*.16}%
+\contentsline {paragraph}{Strict Source Grounding for Research Integrity}{14}{paragraph*.17}%
+\contentsline {paragraph}{Interactive Flashcards for Knowledge Retention}{14}{paragraph*.18}%
+\contentsline {paragraph}{Thematic Timeline Generation}{15}{paragraph*.19}%
+\contentsline {subsubsection}{\numberline {3.2.3}Category 3: Autonomous Scientific Discovery}{15}{subsubsection.3.2.3}%
+\contentsline {paragraph}{Iterative Hypothesis Generation}{16}{paragraph*.20}%
+\contentsline {paragraph}{Local Terminal Execution with Sandboxed Security}{17}{paragraph*.21}%
+\contentsline {paragraph}{Self-Healing Code Repair (Advanced)}{17}{paragraph*.22}%
+\contentsline {paragraph}{Native Domain File Readers}{19}{paragraph*.23}%
+\contentsline {paragraph}{Asynchronous Processing for Long-Running Tasks}{20}{paragraph*.24}%
+\contentsline {paragraph}{Human-in-the-Loop Checkpoints}{20}{paragraph*.25}%
+\contentsline {subsection}{\numberline {3.3}Performance Benchmarks \& Validation}{21}{subsection.3.3}%
+\contentsline {subsubsection}{\numberline {3.3.1}Internal Benchmark Suite}{21}{subsubsection.3.3.1}%
+\contentsline {subsubsection}{\numberline {3.3.2}Real-World Validation}{22}{subsubsection.3.3.2}%
+\contentsline {section}{\numberline {4}Product Deep Dive: Prometheus}{23}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Product Positioning}{23}{subsection.4.1}%
+\contentsline {subsubsection}{\numberline {4.1.1}What Makes Prometheus Different: A Non-Technical Explanation}{23}{subsubsection.4.1.1}%
+\contentsline {paragraph}{The Biology Research Problem}{23}{paragraph*.26}%
+\contentsline {paragraph}{How Prometheus Bridges This Gap}{23}{paragraph*.27}%
+\contentsline {paragraph}{Real-World Impact: The Numbers}{24}{paragraph*.28}%
+\contentsline {paragraph}{Who Benefits from Prometheus}{24}{paragraph*.29}%
+\contentsline {paragraph}{Prometheus vs. Hiring a Bioinformatics Team}{24}{paragraph*.30}%
+\contentsline {paragraph}{The Bottom Line}{24}{paragraph*.31}%
+\contentsline {subsection}{\numberline {4.2}Technical Architecture: The Biom E1 Environment}{25}{subsection.4.2}%
+\contentsline {subsubsection}{\numberline {4.2.1}Core Software Packages}{25}{subsubsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.3}Specialized Capabilities}{25}{subsection.4.3}%
+\contentsline {subsubsection}{\numberline {4.3.1}Multi-Omics Integration}{25}{subsubsection.4.3.1}%
+\contentsline {subsubsection}{\numberline {4.3.2}Wet-Lab Protocol Generation}{26}{subsubsection.4.3.2}%
+\contentsline {subsubsection}{\numberline {4.3.3}Wet-Lab Robotics Integration}{27}{subsubsection.4.3.3}%
+\contentsline {subsection}{\numberline {4.4}Enterprise Deployment \& Validation}{28}{subsection.4.4}%
+\contentsline {subsubsection}{\numberline {4.4.1}Pharmaceutical Partnerships}{28}{subsubsection.4.4.1}%
+\contentsline {section}{\numberline {5}Product Deep Dive: Parallax}{30}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Product Positioning}{30}{subsection.5.1}%
+\contentsline {subsubsection}{\numberline {5.1.1}What Makes Parallax Different: A Non-Technical Explanation}{30}{subsubsection.5.1.1}%
+\contentsline {paragraph}{The Trading Reality Check}{30}{paragraph*.32}%
+\contentsline {paragraph}{How Parallax Levels the Playing Field}{30}{paragraph*.33}%
+\contentsline {paragraph}{Real Stories: Before and After}{31}{paragraph*.34}%
+\contentsline {paragraph}{Parallax vs. Traditional Trading Tools}{31}{paragraph*.35}%
+\contentsline {paragraph}{Who Uses Parallax—And Why}{32}{paragraph*.36}%
+\contentsline {paragraph}{The Security Advantage: Why "Local" Matters}{32}{paragraph*.37}%
+\contentsline {paragraph}{The Bottom Line}{32}{paragraph*.38}%
+\contentsline {subsection}{\numberline {5.2}Architecture: Multi-Agent Trading System}{32}{subsection.5.2}%
+\contentsline {subsubsection}{\numberline {5.2.1}29+ Specialized Financial Agents}{32}{subsubsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.3}Behavioral Auditing: The Shadow Account Feature}{33}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Strategy Debate: AI Swarms}{34}{subsection.5.4}%

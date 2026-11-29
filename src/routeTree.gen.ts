@@ -15,6 +15,7 @@ import { Route as AethelRouteImport } from './routes/aethel'
 import { Route as ConsortiumRouteImport } from './routes/consortium'
 import { Route as PublicationsRouteImport } from './routes/publications'
 import { Route as ResearchRouteImport } from './routes/research'
+import { Route as SchoolRouteImport } from './routes/school'
 import { Route as NewsAgenticLongHorizonReasoningRouteImport } from './routes/news.agentic-long-horizon-reasoning'
 import { Route as NewsAutonomousDrugDiscoveryRouteImport } from './routes/news.autonomous-drug-discovery'
 import { Route as NewsCausalInferenceQuantFinanceRouteImport } from './routes/news.causal-inference-quant-finance'
@@ -23,6 +24,31 @@ import { Route as ResearchAethelRouteImport } from './routes/research.aethel'
 import { Route as ResearchMorbiusRouteImport } from './routes/research.morbius'
 import { Route as ResearchParallaxRouteImport } from './routes/research.parallax'
 import { Route as ResearchPrometheusRouteImport } from './routes/research.prometheus'
+import { Route as SchoolIndexRouteImport } from './routes/school.index'
+import { Route as SchoolAboutRouteImport } from './routes/school.about'
+import { Route as SchoolAdmissionsRouteImport } from './routes/school.admissions'
+import { Route as SchoolCareersRouteImport } from './routes/school.careers'
+import { Route as SchoolConferencesRouteImport } from './routes/school.conferences'
+import { Route as SchoolContactRouteImport } from './routes/school.contact'
+import { Route as SchoolDisclosuresRouteImport } from './routes/school.disclosures'
+import { Route as SchoolEnterpriseRouteImport } from './routes/school.enterprise'
+import { Route as SchoolFacultyRouteImport } from './routes/school.faculty'
+import { Route as SchoolFounderRouteImport } from './routes/school.founder'
+import { Route as SchoolImageGuideRouteImport } from './routes/school.image-guide'
+import { Route as SchoolLearningRouteImport } from './routes/school.learning'
+import { Route as SchoolRecognitionRouteImport } from './routes/school.recognition'
+import { Route as SchoolReportsRouteImport } from './routes/school.reports'
+import { Route as SchoolResearchRouteImport } from './routes/school.research'
+import { Route as SchoolStudentLifeRouteImport } from './routes/school.student-life'
+import { Route as SchoolAcademicsIndexRouteImport } from './routes/school.academics.index'
+import { Route as SchoolAcademicsDivisionRouteImport } from './routes/school.academics.$division'
+import { Route as SchoolEventsIndexRouteImport } from './routes/school.events.index'
+import { Route as SchoolEventsSlugRouteImport } from './routes/school.events.$slug'
+import { Route as SchoolNewsIndexRouteImport } from './routes/school.news.index'
+import { Route as SchoolNewsSlugRouteImport } from './routes/school.news.$slug'
+import { Route as SchoolProgrammesSlugRouteImport } from './routes/school.programmes.$slug'
+import { Route as SchoolPublicationsIndexRouteImport } from './routes/school.publications.index'
+import { Route as SchoolPublicationsSlugRouteImport } from './routes/school.publications.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -52,6 +78,11 @@ const PublicationsRoute = PublicationsRouteImport.update({
 const ResearchRoute = ResearchRouteImport.update({
   id: '/research',
   path: '/research',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SchoolRoute = SchoolRouteImport.update({
+  id: '/school',
+  path: '/school',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NewsAgenticLongHorizonReasoningRoute =
@@ -98,6 +129,131 @@ const ResearchPrometheusRoute = ResearchPrometheusRouteImport.update({
   path: '/prometheus',
   getParentRoute: () => ResearchRoute,
 } as any)
+const SchoolIndexRoute = SchoolIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SchoolRoute,
+} as any)
+const SchoolAboutRoute = SchoolAboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => SchoolRoute,
+} as any)
+const SchoolAdmissionsRoute = SchoolAdmissionsRouteImport.update({
+  id: '/admissions',
+  path: '/admissions',
+  getParentRoute: () => SchoolRoute,
+} as any)
+const SchoolCareersRoute = SchoolCareersRouteImport.update({
+  id: '/careers',
+  path: '/careers',
+  getParentRoute: () => SchoolRoute,
+} as any)
+const SchoolConferencesRoute = SchoolConferencesRouteImport.update({
+  id: '/conferences',
+  path: '/conferences',
+  getParentRoute: () => SchoolRoute,
+} as any)
+const SchoolContactRoute = SchoolContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => SchoolRoute,
+} as any)
+const SchoolDisclosuresRoute = SchoolDisclosuresRouteImport.update({
+  id: '/disclosures',
+  path: '/disclosures',
+  getParentRoute: () => SchoolRoute,
+} as any)
+const SchoolEnterpriseRoute = SchoolEnterpriseRouteImport.update({
+  id: '/enterprise',
+  path: '/enterprise',
+  getParentRoute: () => SchoolRoute,
+} as any)
+const SchoolFacultyRoute = SchoolFacultyRouteImport.update({
+  id: '/faculty',
+  path: '/faculty',
+  getParentRoute: () => SchoolRoute,
+} as any)
+const SchoolFounderRoute = SchoolFounderRouteImport.update({
+  id: '/founder',
+  path: '/founder',
+  getParentRoute: () => SchoolRoute,
+} as any)
+const SchoolImageGuideRoute = SchoolImageGuideRouteImport.update({
+  id: '/image-guide',
+  path: '/image-guide',
+  getParentRoute: () => SchoolRoute,
+} as any)
+const SchoolLearningRoute = SchoolLearningRouteImport.update({
+  id: '/learning',
+  path: '/learning',
+  getParentRoute: () => SchoolRoute,
+} as any)
+const SchoolRecognitionRoute = SchoolRecognitionRouteImport.update({
+  id: '/recognition',
+  path: '/recognition',
+  getParentRoute: () => SchoolRoute,
+} as any)
+const SchoolReportsRoute = SchoolReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => SchoolRoute,
+} as any)
+const SchoolResearchRoute = SchoolResearchRouteImport.update({
+  id: '/research',
+  path: '/research',
+  getParentRoute: () => SchoolRoute,
+} as any)
+const SchoolStudentLifeRoute = SchoolStudentLifeRouteImport.update({
+  id: '/student-life',
+  path: '/student-life',
+  getParentRoute: () => SchoolRoute,
+} as any)
+const SchoolAcademicsIndexRoute = SchoolAcademicsIndexRouteImport.update({
+  id: '/academics/',
+  path: '/academics/',
+  getParentRoute: () => SchoolRoute,
+} as any)
+const SchoolAcademicsDivisionRoute = SchoolAcademicsDivisionRouteImport.update({
+  id: '/academics/$division',
+  path: '/academics/$division',
+  getParentRoute: () => SchoolRoute,
+} as any)
+const SchoolEventsIndexRoute = SchoolEventsIndexRouteImport.update({
+  id: '/events/',
+  path: '/events/',
+  getParentRoute: () => SchoolRoute,
+} as any)
+const SchoolEventsSlugRoute = SchoolEventsSlugRouteImport.update({
+  id: '/events/$slug',
+  path: '/events/$slug',
+  getParentRoute: () => SchoolRoute,
+} as any)
+const SchoolNewsIndexRoute = SchoolNewsIndexRouteImport.update({
+  id: '/news/',
+  path: '/news/',
+  getParentRoute: () => SchoolRoute,
+} as any)
+const SchoolNewsSlugRoute = SchoolNewsSlugRouteImport.update({
+  id: '/news/$slug',
+  path: '/news/$slug',
+  getParentRoute: () => SchoolRoute,
+} as any)
+const SchoolProgrammesSlugRoute = SchoolProgrammesSlugRouteImport.update({
+  id: '/programmes/$slug',
+  path: '/programmes/$slug',
+  getParentRoute: () => SchoolRoute,
+} as any)
+const SchoolPublicationsIndexRoute = SchoolPublicationsIndexRouteImport.update({
+  id: '/publications/',
+  path: '/publications/',
+  getParentRoute: () => SchoolRoute,
+} as any)
+const SchoolPublicationsSlugRoute = SchoolPublicationsSlugRouteImport.update({
+  id: '/publications/$slug',
+  path: '/publications/$slug',
+  getParentRoute: () => SchoolRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -106,6 +262,7 @@ export interface FileRoutesByFullPath {
   '/consortium': typeof ConsortiumRoute
   '/publications': typeof PublicationsRoute
   '/research': typeof ResearchRouteWithChildren
+  '/school': typeof SchoolRouteWithChildren
   '/news/agentic-long-horizon-reasoning': typeof NewsAgenticLongHorizonReasoningRoute
   '/news/autonomous-drug-discovery': typeof NewsAutonomousDrugDiscoveryRoute
   '/news/causal-inference-quant-finance': typeof NewsCausalInferenceQuantFinanceRoute
@@ -114,6 +271,31 @@ export interface FileRoutesByFullPath {
   '/research/morbius': typeof ResearchMorbiusRoute
   '/research/parallax': typeof ResearchParallaxRoute
   '/research/prometheus': typeof ResearchPrometheusRoute
+  '/school/about': typeof SchoolAboutRoute
+  '/school/admissions': typeof SchoolAdmissionsRoute
+  '/school/careers': typeof SchoolCareersRoute
+  '/school/conferences': typeof SchoolConferencesRoute
+  '/school/contact': typeof SchoolContactRoute
+  '/school/disclosures': typeof SchoolDisclosuresRoute
+  '/school/enterprise': typeof SchoolEnterpriseRoute
+  '/school/faculty': typeof SchoolFacultyRoute
+  '/school/founder': typeof SchoolFounderRoute
+  '/school/image-guide': typeof SchoolImageGuideRoute
+  '/school/learning': typeof SchoolLearningRoute
+  '/school/recognition': typeof SchoolRecognitionRoute
+  '/school/reports': typeof SchoolReportsRoute
+  '/school/research': typeof SchoolResearchRoute
+  '/school/student-life': typeof SchoolStudentLifeRoute
+  '/school/': typeof SchoolIndexRoute
+  '/school/academics/$division': typeof SchoolAcademicsDivisionRoute
+  '/school/events/$slug': typeof SchoolEventsSlugRoute
+  '/school/news/$slug': typeof SchoolNewsSlugRoute
+  '/school/programmes/$slug': typeof SchoolProgrammesSlugRoute
+  '/school/publications/$slug': typeof SchoolPublicationsSlugRoute
+  '/school/academics/': typeof SchoolAcademicsIndexRoute
+  '/school/events/': typeof SchoolEventsIndexRoute
+  '/school/news/': typeof SchoolNewsIndexRoute
+  '/school/publications/': typeof SchoolPublicationsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -130,6 +312,31 @@ export interface FileRoutesByTo {
   '/research/morbius': typeof ResearchMorbiusRoute
   '/research/parallax': typeof ResearchParallaxRoute
   '/research/prometheus': typeof ResearchPrometheusRoute
+  '/school/about': typeof SchoolAboutRoute
+  '/school/admissions': typeof SchoolAdmissionsRoute
+  '/school/careers': typeof SchoolCareersRoute
+  '/school/conferences': typeof SchoolConferencesRoute
+  '/school/contact': typeof SchoolContactRoute
+  '/school/disclosures': typeof SchoolDisclosuresRoute
+  '/school/enterprise': typeof SchoolEnterpriseRoute
+  '/school/faculty': typeof SchoolFacultyRoute
+  '/school/founder': typeof SchoolFounderRoute
+  '/school/image-guide': typeof SchoolImageGuideRoute
+  '/school/learning': typeof SchoolLearningRoute
+  '/school/recognition': typeof SchoolRecognitionRoute
+  '/school/reports': typeof SchoolReportsRoute
+  '/school/research': typeof SchoolResearchRoute
+  '/school/student-life': typeof SchoolStudentLifeRoute
+  '/school': typeof SchoolIndexRoute
+  '/school/academics/$division': typeof SchoolAcademicsDivisionRoute
+  '/school/events/$slug': typeof SchoolEventsSlugRoute
+  '/school/news/$slug': typeof SchoolNewsSlugRoute
+  '/school/programmes/$slug': typeof SchoolProgrammesSlugRoute
+  '/school/publications/$slug': typeof SchoolPublicationsSlugRoute
+  '/school/academics': typeof SchoolAcademicsIndexRoute
+  '/school/events': typeof SchoolEventsIndexRoute
+  '/school/news': typeof SchoolNewsIndexRoute
+  '/school/publications': typeof SchoolPublicationsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -139,6 +346,7 @@ export interface FileRoutesById {
   '/consortium': typeof ConsortiumRoute
   '/publications': typeof PublicationsRoute
   '/research': typeof ResearchRouteWithChildren
+  '/school': typeof SchoolRouteWithChildren
   '/news/agentic-long-horizon-reasoning': typeof NewsAgenticLongHorizonReasoningRoute
   '/news/autonomous-drug-discovery': typeof NewsAutonomousDrugDiscoveryRoute
   '/news/causal-inference-quant-finance': typeof NewsCausalInferenceQuantFinanceRoute
@@ -147,6 +355,31 @@ export interface FileRoutesById {
   '/research/morbius': typeof ResearchMorbiusRoute
   '/research/parallax': typeof ResearchParallaxRoute
   '/research/prometheus': typeof ResearchPrometheusRoute
+  '/school/about': typeof SchoolAboutRoute
+  '/school/admissions': typeof SchoolAdmissionsRoute
+  '/school/careers': typeof SchoolCareersRoute
+  '/school/conferences': typeof SchoolConferencesRoute
+  '/school/contact': typeof SchoolContactRoute
+  '/school/disclosures': typeof SchoolDisclosuresRoute
+  '/school/enterprise': typeof SchoolEnterpriseRoute
+  '/school/faculty': typeof SchoolFacultyRoute
+  '/school/founder': typeof SchoolFounderRoute
+  '/school/image-guide': typeof SchoolImageGuideRoute
+  '/school/learning': typeof SchoolLearningRoute
+  '/school/recognition': typeof SchoolRecognitionRoute
+  '/school/reports': typeof SchoolReportsRoute
+  '/school/research': typeof SchoolResearchRoute
+  '/school/student-life': typeof SchoolStudentLifeRoute
+  '/school/': typeof SchoolIndexRoute
+  '/school/academics/$division': typeof SchoolAcademicsDivisionRoute
+  '/school/events/$slug': typeof SchoolEventsSlugRoute
+  '/school/news/$slug': typeof SchoolNewsSlugRoute
+  '/school/programmes/$slug': typeof SchoolProgrammesSlugRoute
+  '/school/publications/$slug': typeof SchoolPublicationsSlugRoute
+  '/school/academics/': typeof SchoolAcademicsIndexRoute
+  '/school/events/': typeof SchoolEventsIndexRoute
+  '/school/news/': typeof SchoolNewsIndexRoute
+  '/school/publications/': typeof SchoolPublicationsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -157,6 +390,7 @@ export interface FileRouteTypes {
     | '/consortium'
     | '/publications'
     | '/research'
+    | '/school'
     | '/news/agentic-long-horizon-reasoning'
     | '/news/autonomous-drug-discovery'
     | '/news/causal-inference-quant-finance'
@@ -165,6 +399,31 @@ export interface FileRouteTypes {
     | '/research/morbius'
     | '/research/parallax'
     | '/research/prometheus'
+    | '/school/about'
+    | '/school/admissions'
+    | '/school/careers'
+    | '/school/conferences'
+    | '/school/contact'
+    | '/school/disclosures'
+    | '/school/enterprise'
+    | '/school/faculty'
+    | '/school/founder'
+    | '/school/image-guide'
+    | '/school/learning'
+    | '/school/recognition'
+    | '/school/reports'
+    | '/school/research'
+    | '/school/student-life'
+    | '/school/'
+    | '/school/academics/$division'
+    | '/school/events/$slug'
+    | '/school/news/$slug'
+    | '/school/programmes/$slug'
+    | '/school/publications/$slug'
+    | '/school/academics/'
+    | '/school/events/'
+    | '/school/news/'
+    | '/school/publications/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -181,6 +440,31 @@ export interface FileRouteTypes {
     | '/research/morbius'
     | '/research/parallax'
     | '/research/prometheus'
+    | '/school/about'
+    | '/school/admissions'
+    | '/school/careers'
+    | '/school/conferences'
+    | '/school/contact'
+    | '/school/disclosures'
+    | '/school/enterprise'
+    | '/school/faculty'
+    | '/school/founder'
+    | '/school/image-guide'
+    | '/school/learning'
+    | '/school/recognition'
+    | '/school/reports'
+    | '/school/research'
+    | '/school/student-life'
+    | '/school'
+    | '/school/academics/$division'
+    | '/school/events/$slug'
+    | '/school/news/$slug'
+    | '/school/programmes/$slug'
+    | '/school/publications/$slug'
+    | '/school/academics'
+    | '/school/events'
+    | '/school/news'
+    | '/school/publications'
   id:
     | '__root__'
     | '/'
@@ -189,6 +473,7 @@ export interface FileRouteTypes {
     | '/consortium'
     | '/publications'
     | '/research'
+    | '/school'
     | '/news/agentic-long-horizon-reasoning'
     | '/news/autonomous-drug-discovery'
     | '/news/causal-inference-quant-finance'
@@ -197,6 +482,31 @@ export interface FileRouteTypes {
     | '/research/morbius'
     | '/research/parallax'
     | '/research/prometheus'
+    | '/school/about'
+    | '/school/admissions'
+    | '/school/careers'
+    | '/school/conferences'
+    | '/school/contact'
+    | '/school/disclosures'
+    | '/school/enterprise'
+    | '/school/faculty'
+    | '/school/founder'
+    | '/school/image-guide'
+    | '/school/learning'
+    | '/school/recognition'
+    | '/school/reports'
+    | '/school/research'
+    | '/school/student-life'
+    | '/school/'
+    | '/school/academics/$division'
+    | '/school/events/$slug'
+    | '/school/news/$slug'
+    | '/school/programmes/$slug'
+    | '/school/publications/$slug'
+    | '/school/academics/'
+    | '/school/events/'
+    | '/school/news/'
+    | '/school/publications/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -206,6 +516,7 @@ export interface RootRouteChildren {
   ConsortiumRoute: typeof ConsortiumRoute
   PublicationsRoute: typeof PublicationsRoute
   ResearchRoute: typeof ResearchRouteWithChildren
+  SchoolRoute: typeof SchoolRouteWithChildren
   NewsAgenticLongHorizonReasoningRoute: typeof NewsAgenticLongHorizonReasoningRoute
   NewsAutonomousDrugDiscoveryRoute: typeof NewsAutonomousDrugDiscoveryRoute
   NewsCausalInferenceQuantFinanceRoute: typeof NewsCausalInferenceQuantFinanceRoute
@@ -254,6 +565,13 @@ declare module '@tanstack/react-router' {
       path: '/research'
       fullPath: '/research'
       preLoaderRoute: typeof ResearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/school': {
+      id: '/school'
+      path: '/school'
+      fullPath: '/school'
+      preLoaderRoute: typeof SchoolRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/news/agentic-long-horizon-reasoning': {
@@ -312,6 +630,181 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResearchPrometheusRouteImport
       parentRoute: typeof ResearchRoute
     }
+    '/school/': {
+      id: '/school/'
+      path: '/'
+      fullPath: '/school/'
+      preLoaderRoute: typeof SchoolIndexRouteImport
+      parentRoute: typeof SchoolRoute
+    }
+    '/school/about': {
+      id: '/school/about'
+      path: '/about'
+      fullPath: '/school/about'
+      preLoaderRoute: typeof SchoolAboutRouteImport
+      parentRoute: typeof SchoolRoute
+    }
+    '/school/admissions': {
+      id: '/school/admissions'
+      path: '/admissions'
+      fullPath: '/school/admissions'
+      preLoaderRoute: typeof SchoolAdmissionsRouteImport
+      parentRoute: typeof SchoolRoute
+    }
+    '/school/careers': {
+      id: '/school/careers'
+      path: '/careers'
+      fullPath: '/school/careers'
+      preLoaderRoute: typeof SchoolCareersRouteImport
+      parentRoute: typeof SchoolRoute
+    }
+    '/school/conferences': {
+      id: '/school/conferences'
+      path: '/conferences'
+      fullPath: '/school/conferences'
+      preLoaderRoute: typeof SchoolConferencesRouteImport
+      parentRoute: typeof SchoolRoute
+    }
+    '/school/contact': {
+      id: '/school/contact'
+      path: '/contact'
+      fullPath: '/school/contact'
+      preLoaderRoute: typeof SchoolContactRouteImport
+      parentRoute: typeof SchoolRoute
+    }
+    '/school/disclosures': {
+      id: '/school/disclosures'
+      path: '/disclosures'
+      fullPath: '/school/disclosures'
+      preLoaderRoute: typeof SchoolDisclosuresRouteImport
+      parentRoute: typeof SchoolRoute
+    }
+    '/school/enterprise': {
+      id: '/school/enterprise'
+      path: '/enterprise'
+      fullPath: '/school/enterprise'
+      preLoaderRoute: typeof SchoolEnterpriseRouteImport
+      parentRoute: typeof SchoolRoute
+    }
+    '/school/faculty': {
+      id: '/school/faculty'
+      path: '/faculty'
+      fullPath: '/school/faculty'
+      preLoaderRoute: typeof SchoolFacultyRouteImport
+      parentRoute: typeof SchoolRoute
+    }
+    '/school/founder': {
+      id: '/school/founder'
+      path: '/founder'
+      fullPath: '/school/founder'
+      preLoaderRoute: typeof SchoolFounderRouteImport
+      parentRoute: typeof SchoolRoute
+    }
+    '/school/image-guide': {
+      id: '/school/image-guide'
+      path: '/image-guide'
+      fullPath: '/school/image-guide'
+      preLoaderRoute: typeof SchoolImageGuideRouteImport
+      parentRoute: typeof SchoolRoute
+    }
+    '/school/learning': {
+      id: '/school/learning'
+      path: '/learning'
+      fullPath: '/school/learning'
+      preLoaderRoute: typeof SchoolLearningRouteImport
+      parentRoute: typeof SchoolRoute
+    }
+    '/school/recognition': {
+      id: '/school/recognition'
+      path: '/recognition'
+      fullPath: '/school/recognition'
+      preLoaderRoute: typeof SchoolRecognitionRouteImport
+      parentRoute: typeof SchoolRoute
+    }
+    '/school/reports': {
+      id: '/school/reports'
+      path: '/reports'
+      fullPath: '/school/reports'
+      preLoaderRoute: typeof SchoolReportsRouteImport
+      parentRoute: typeof SchoolRoute
+    }
+    '/school/research': {
+      id: '/school/research'
+      path: '/research'
+      fullPath: '/school/research'
+      preLoaderRoute: typeof SchoolResearchRouteImport
+      parentRoute: typeof SchoolRoute
+    }
+    '/school/student-life': {
+      id: '/school/student-life'
+      path: '/student-life'
+      fullPath: '/school/student-life'
+      preLoaderRoute: typeof SchoolStudentLifeRouteImport
+      parentRoute: typeof SchoolRoute
+    }
+    '/school/academics/': {
+      id: '/school/academics/'
+      path: '/academics'
+      fullPath: '/school/academics/'
+      preLoaderRoute: typeof SchoolAcademicsIndexRouteImport
+      parentRoute: typeof SchoolRoute
+    }
+    '/school/academics/$division': {
+      id: '/school/academics/$division'
+      path: '/academics/$division'
+      fullPath: '/school/academics/$division'
+      preLoaderRoute: typeof SchoolAcademicsDivisionRouteImport
+      parentRoute: typeof SchoolRoute
+    }
+    '/school/events/': {
+      id: '/school/events/'
+      path: '/events'
+      fullPath: '/school/events/'
+      preLoaderRoute: typeof SchoolEventsIndexRouteImport
+      parentRoute: typeof SchoolRoute
+    }
+    '/school/events/$slug': {
+      id: '/school/events/$slug'
+      path: '/events/$slug'
+      fullPath: '/school/events/$slug'
+      preLoaderRoute: typeof SchoolEventsSlugRouteImport
+      parentRoute: typeof SchoolRoute
+    }
+    '/school/news/': {
+      id: '/school/news/'
+      path: '/news'
+      fullPath: '/school/news/'
+      preLoaderRoute: typeof SchoolNewsIndexRouteImport
+      parentRoute: typeof SchoolRoute
+    }
+    '/school/news/$slug': {
+      id: '/school/news/$slug'
+      path: '/news/$slug'
+      fullPath: '/school/news/$slug'
+      preLoaderRoute: typeof SchoolNewsSlugRouteImport
+      parentRoute: typeof SchoolRoute
+    }
+    '/school/programmes/$slug': {
+      id: '/school/programmes/$slug'
+      path: '/programmes/$slug'
+      fullPath: '/school/programmes/$slug'
+      preLoaderRoute: typeof SchoolProgrammesSlugRouteImport
+      parentRoute: typeof SchoolRoute
+    }
+    '/school/publications/': {
+      id: '/school/publications/'
+      path: '/publications'
+      fullPath: '/school/publications/'
+      preLoaderRoute: typeof SchoolPublicationsIndexRouteImport
+      parentRoute: typeof SchoolRoute
+    }
+    '/school/publications/$slug': {
+      id: '/school/publications/$slug'
+      path: '/publications/$slug'
+      fullPath: '/school/publications/$slug'
+      preLoaderRoute: typeof SchoolPublicationsSlugRouteImport
+      parentRoute: typeof SchoolRoute
+    }
   }
 }
 
@@ -333,6 +826,65 @@ const ResearchRouteWithChildren = ResearchRoute._addFileChildren(
   ResearchRouteChildren,
 )
 
+interface SchoolRouteChildren {
+  SchoolAboutRoute: typeof SchoolAboutRoute
+  SchoolAdmissionsRoute: typeof SchoolAdmissionsRoute
+  SchoolCareersRoute: typeof SchoolCareersRoute
+  SchoolConferencesRoute: typeof SchoolConferencesRoute
+  SchoolContactRoute: typeof SchoolContactRoute
+  SchoolDisclosuresRoute: typeof SchoolDisclosuresRoute
+  SchoolEnterpriseRoute: typeof SchoolEnterpriseRoute
+  SchoolFacultyRoute: typeof SchoolFacultyRoute
+  SchoolFounderRoute: typeof SchoolFounderRoute
+  SchoolImageGuideRoute: typeof SchoolImageGuideRoute
+  SchoolLearningRoute: typeof SchoolLearningRoute
+  SchoolRecognitionRoute: typeof SchoolRecognitionRoute
+  SchoolReportsRoute: typeof SchoolReportsRoute
+  SchoolResearchRoute: typeof SchoolResearchRoute
+  SchoolStudentLifeRoute: typeof SchoolStudentLifeRoute
+  SchoolIndexRoute: typeof SchoolIndexRoute
+  SchoolAcademicsDivisionRoute: typeof SchoolAcademicsDivisionRoute
+  SchoolEventsSlugRoute: typeof SchoolEventsSlugRoute
+  SchoolNewsSlugRoute: typeof SchoolNewsSlugRoute
+  SchoolProgrammesSlugRoute: typeof SchoolProgrammesSlugRoute
+  SchoolPublicationsSlugRoute: typeof SchoolPublicationsSlugRoute
+  SchoolAcademicsIndexRoute: typeof SchoolAcademicsIndexRoute
+  SchoolEventsIndexRoute: typeof SchoolEventsIndexRoute
+  SchoolNewsIndexRoute: typeof SchoolNewsIndexRoute
+  SchoolPublicationsIndexRoute: typeof SchoolPublicationsIndexRoute
+}
+
+const SchoolRouteChildren: SchoolRouteChildren = {
+  SchoolAboutRoute: SchoolAboutRoute,
+  SchoolAdmissionsRoute: SchoolAdmissionsRoute,
+  SchoolCareersRoute: SchoolCareersRoute,
+  SchoolConferencesRoute: SchoolConferencesRoute,
+  SchoolContactRoute: SchoolContactRoute,
+  SchoolDisclosuresRoute: SchoolDisclosuresRoute,
+  SchoolEnterpriseRoute: SchoolEnterpriseRoute,
+  SchoolFacultyRoute: SchoolFacultyRoute,
+  SchoolFounderRoute: SchoolFounderRoute,
+  SchoolImageGuideRoute: SchoolImageGuideRoute,
+  SchoolLearningRoute: SchoolLearningRoute,
+  SchoolRecognitionRoute: SchoolRecognitionRoute,
+  SchoolReportsRoute: SchoolReportsRoute,
+  SchoolResearchRoute: SchoolResearchRoute,
+  SchoolStudentLifeRoute: SchoolStudentLifeRoute,
+  SchoolIndexRoute: SchoolIndexRoute,
+  SchoolAcademicsDivisionRoute: SchoolAcademicsDivisionRoute,
+  SchoolEventsSlugRoute: SchoolEventsSlugRoute,
+  SchoolNewsSlugRoute: SchoolNewsSlugRoute,
+  SchoolProgrammesSlugRoute: SchoolProgrammesSlugRoute,
+  SchoolPublicationsSlugRoute: SchoolPublicationsSlugRoute,
+  SchoolAcademicsIndexRoute: SchoolAcademicsIndexRoute,
+  SchoolEventsIndexRoute: SchoolEventsIndexRoute,
+  SchoolNewsIndexRoute: SchoolNewsIndexRoute,
+  SchoolPublicationsIndexRoute: SchoolPublicationsIndexRoute,
+}
+
+const SchoolRouteWithChildren =
+  SchoolRoute._addFileChildren(SchoolRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SlugRoute: SlugRoute,
@@ -340,6 +892,7 @@ const rootRouteChildren: RootRouteChildren = {
   ConsortiumRoute: ConsortiumRoute,
   PublicationsRoute: PublicationsRoute,
   ResearchRoute: ResearchRouteWithChildren,
+  SchoolRoute: SchoolRouteWithChildren,
   NewsAgenticLongHorizonReasoningRoute: NewsAgenticLongHorizonReasoningRoute,
   NewsAutonomousDrugDiscoveryRoute: NewsAutonomousDrugDiscoveryRoute,
   NewsCausalInferenceQuantFinanceRoute: NewsCausalInferenceQuantFinanceRoute,

@@ -1,0 +1,2406 @@
+# ORBITIQ LABS SCHOOL OF APPLIED INTELLIGENCE & RESEARCH
+# INSTITUTIONAL MASTER CONTEXT, BRAND STRATEGY, WEBSITE ARCHITECTURE & FRONTEND DEVELOPMENT SPECIFICATION
+
+**Project:** Design and develop the complete institutional website for OrbitIQ Labs School of Applied Intelligence & Research.
+
+**Development environment:** Existing OrbitIQ Labs official website codebase.
+
+**Coding agent:** Kiro.
+
+**Visual references:** Eleven Masters' Union University website screenshots supplied separately.
+
+**Original institutional assets:** `/images/` directory in the project root.
+
+**Institutional tagline:** Developing Minds. Defining New Frontiers.
+
+**Parent organisation:** OrbitIQ Labs.
+
+---
+
+# PART I — UNDERSTAND THE INSTITUTION BEFORE WRITING CODE
+
+## 1. YOUR ROLE AND RESPONSIBILITY
+
+You are not being asked to create an ordinary website.
+
+You are responsible for designing the digital identity and complete frontend experience of a new-generation educational institution.
+
+Approach the task as a combination of:
+
+- Institutional brand strategist.
+- University website creative director.
+- Premium digital experience designer.
+- Academic information architect.
+- Editorial art director.
+- Motion-design specialist.
+- Senior frontend engineer.
+- Education-sector product designer.
+
+You must understand the organisation, its parent company, educational philosophy, programme structure, target audiences and long-term ambition before implementing the design.
+
+Your objective is to create an exceptionally polished, sophisticated, premium and extensive institutional website.
+
+The result should communicate that OrbitIQ Labs School of Applied Intelligence & Research is an ambitious multidisciplinary institution connecting education, technology, scientific research, innovation and real-world application.
+
+Do not create a generic course-selling website.
+
+Do not create an online coaching institute website.
+
+Do not create a simple DeepTech startup landing page.
+
+Do not create a conventional university website with generic photographs of classrooms and students.
+
+The website should communicate the emergence of an entirely new institutional model.
+
+**The central philosophy:**
+
+LEARN. BUILD. DISCOVER. APPLY.
+
+**The central promise:**
+
+Education that goes beyond understanding technology and develops the capability to create, investigate, engineer and apply it.
+
+---
+
+## 2. THE PARENT ORGANISATION — ORBITIQ LABS
+
+Official website:
+
+https://www.orbitiqlabs.space/
+
+Before development, inspect the existing official website thoroughly.
+
+Study:
+
+- Homepage.
+- Logo and branding.
+- Colour system.
+- Typography.
+- Navigation.
+- Product pages.
+- Research pages.
+- About page.
+- Founder content.
+- Institutional and enterprise positioning.
+- Existing image assets.
+- Existing frontend architecture.
+
+The school is an educational initiative of OrbitIQ Labs.
+
+OrbitIQ Labs is a DeepTech AI organisation building infrastructure for autonomous scientific discovery.
+
+Its overarching positioning is:
+
+**The Infrastructure of Autonomous Science.**
+
+Its flagship technology and research portfolio includes:
+
+- Morbius — AI Co-Scientist for autonomous scientific discovery.
+- Prometheus — agentic intelligence for life-sciences research.
+- Parallax — agentic intelligence for quantitative research.
+- Aethel — a scientific foundation-model initiative.
+
+Inspect the latest company website and retain the actual product maturity labels displayed there. Do not present beta or under-development systems as fully deployed commercial products.
+
+OrbitIQ Labs' broader areas of technological work include:
+
+- Autonomous scientific discovery.
+- Agentic AI.
+- Scientific machine learning.
+- Advanced computational systems.
+- Quantitative research.
+- Computational life sciences.
+- AI research infrastructure.
+- Applied research and technology development.
+
+### The relationship between the parent company and school
+
+This distinction is essential.
+
+OrbitIQ Labs is the parent DeepTech organisation.
+
+OrbitIQ Labs School of Applied Intelligence & Research is its educational initiative.
+
+The company develops technology and undertakes applied research.
+
+The school develops people capable of understanding, building and applying advanced technology.
+
+The two are connected, but they must not be presented as the same organisation.
+
+The school should inherit the credibility, ambition and technological character of OrbitIQ Labs while establishing its own academic identity.
+
+### Website architecture requirement
+
+Do not destroy, overwrite or redesign the existing OrbitIQ Labs corporate website without an explicit requirement.
+
+If working inside the existing website repository:
+
+1. Inspect the current architecture.
+2. Understand the current routes, layouts and dependencies.
+3. Create a separate, well-organised institutional experience for the school.
+4. Prefer a dedicated `/school` route or an appropriately separated application structure, depending on the existing framework.
+5. Keep the school architecture ready for a future dedicated subdomain.
+6. Preserve all working parent-company pages and functionality.
+7. Reuse appropriate parent-brand components without making the school look like a copy of the company homepage.
+
+The existing company site should remain intact.
+
+---
+
+# PART II — THE INSTITUTIONAL IDENTITY
+
+## 3. NAME AND BRAND
+
+Official name:
+
+**ORBITIQ LABS**
+
+**School of Applied Intelligence & Research**
+
+Tagline:
+
+**Developing Minds. Defining New Frontiers.**
+
+The supplied image:
+
+`/images/logo.png`
+
+is the official school logo asset.
+
+Use this exact asset wherever the institutional identity is displayed.
+
+Do not:
+- Reconstruct the logo.
+- Substitute a generated logo.
+- Distort its dimensions.
+- Add unnecessary effects.
+- Blend it excessively into photographic backgrounds.
+- Change its proportions.
+- Replace it with an AI-generated alternative.
+
+The logo must remain sharp, properly proportioned and visually prominent.
+
+Use an appropriate light or dark background according to its actual appearance.
+
+## 4. WHY THE SCHOOL EXISTS
+
+The school is being created to address a major gap between conventional education and the capabilities required in an increasingly technology-driven world.
+
+Traditional academic education often separates theoretical learning from actual development, experimentation, research and implementation.
+
+OrbitIQ intends to create a different model.
+
+Students should not simply study emerging technologies.
+
+They should understand their foundations, work through real problems, build technical systems, conduct experiments, collaborate with others and demonstrate their capabilities.
+
+The school aims to serve learners across:
+
+- School education.
+- Pre-university education.
+- Undergraduate education.
+- Graduate education.
+- Postgraduate development.
+- Doctoral research enrichment.
+- Professional and executive development.
+- Enterprise learning.
+
+Its academic orientation is multidisciplinary.
+
+It is not exclusively an AI school, computer science institute, engineering academy or research centre.
+
+It is a school for applied intelligence across disciplines.
+
+A commerce student should see an opportunity in business analytics, economics and financial technology.
+
+A computer science student should see opportunities in software engineering, AI and computing.
+
+A biology student should see an opportunity in computational life sciences.
+
+A geography student should see opportunities in geospatial science and Earth observation.
+
+A psychology student should see opportunities in behavioural science and human-centred technology.
+
+An engineer should see opportunities in autonomous systems, computational science, AI and product development.
+
+A doctoral researcher should see opportunities in scientific computing, research methodology and interdisciplinary discovery.
+
+A business leader should see opportunities in enterprise transformation and executive learning.
+
+The institution must communicate this breadth without making its academic portfolio look unfocused.
+
+## 5. INSTITUTIONAL VISION
+
+Proposed mission:
+
+To transform applied education and research by combining rigorous learning, technological creation, scientific inquiry and real-world application.
+
+Proposed vision:
+
+To develop a multidisciplinary institution that enables individuals, researchers and organisations to turn knowledge into technological capability and meaningful innovation.
+
+The school should be presented as a platform for:
+
+- Intellectual development.
+- Technical expertise.
+- Applied learning.
+- Scientific exploration.
+- Research participation.
+- Professional growth.
+- Technological entrepreneurship.
+- Interdisciplinary collaboration.
+
+## 6. THE EDUCATIONAL MODEL
+
+The core educational model consists of six interconnected principles.
+
+### 01 — Learn Deeply
+
+Build strong conceptual foundations rather than relying on superficial familiarity with technologies.
+
+### 02 — Think Critically
+
+Learn to analyse problems, challenge assumptions, examine evidence and develop independent reasoning.
+
+### 03 — Build Practically
+
+Translate knowledge into functional software, models, products, prototypes, computational systems and technical solutions.
+
+### 04 — Research Continuously
+
+Develop research literacy, experimental thinking, methodological rigour and the ability to explore unanswered questions.
+
+### 05 — Collaborate Across Disciplines
+
+Learn alongside individuals with different academic backgrounds and perspectives.
+
+### 06 — Apply Knowledge Meaningfully
+
+Understand how technology and scientific knowledge can be applied to actual problems in industry, society and research.
+
+Use these principles throughout the website.
+
+---
+
+# PART III — THE ONLINE-FIRST MODEL
+
+## 7. CURRENT OPERATING MODEL
+
+The institution will initially operate online.
+
+This is a deliberate initial operating model, not a weakness that should be hidden.
+
+The website must communicate a premium online academic experience.
+
+It should feature:
+
+- Live instructor-led sessions.
+- Structured online learning.
+- Interactive technical workshops.
+- Practical development exercises.
+- Online research seminars.
+- Mentor interactions.
+- Collaborative project environments.
+- Virtual cohort communities.
+- Student presentations.
+- Technical evaluations.
+- Online showcases.
+- Digital research and learning resources.
+
+Do not portray the institution as an established residential university campus.
+
+Do not invent:
+- Residential accommodation.
+- Physical student lounges.
+- Campus libraries.
+- Large university auditoriums.
+- Physical laboratories that have not been established.
+- Campus immersion programmes.
+- On-campus events that have not been confirmed.
+
+The actual OrbitIQ Labs office is available as an asset and should be used accurately to introduce the technology organisation behind the school.
+
+The website should be architected to accommodate future physical campus facilities, laboratories and in-person experiences when they genuinely become available.
+
+Do not visually present those future aspirations as current facilities.
+
+---
+
+# PART IV — THE SIX ACADEMIC DIVISIONS
+
+## 8. THE INSTITUTIONAL ACADEMIC STRUCTURE
+
+The school has six major academic and learning divisions.
+
+These exact names have been selected by the founder and must be preserved.
+
+Do not rename them.
+
+### DIVISION 01
+
+**OrbitIQ FutureLab**
+
+Audience:
+School learners, primarily Grades 8–10.
+
+Purpose:
+Early exposure to science, technology, creativity, computational thinking and innovation.
+
+### DIVISION 02
+
+**OrbitIQ Frontier Launchpad**
+
+Audience:
+Class 11–12 students and PU learners.
+
+Purpose:
+Pre-university exploration and preparation for emerging academic and professional fields.
+
+### DIVISION 03
+
+**OrbitIQ Undergraduate Programmes**
+
+Audience:
+Undergraduate learners across disciplines.
+
+Eligible backgrounds may include:
+BSc, BA, BCom, BBA, BCA, BE, BTech, BPharm and other suitable academic backgrounds.
+
+Purpose:
+Advanced professional capability development alongside formal undergraduate education.
+
+### DIVISION 04
+
+**OrbitIQ Graduate & Professional School**
+
+Audience:
+Graduates, postgraduates and working professionals.
+
+Purpose:
+Advanced professional learning, technical specialisation, applied projects and professional development.
+
+### DIVISION 05
+
+**OrbitIQ Research & Discovery Programmes**
+
+Audience:
+Postgraduate learners, doctoral scholars, postdoctoral researchers, scientists, faculty members and research professionals.
+
+Purpose:
+Scientific computing, research methodology, interdisciplinary investigation and research advancement.
+
+### DIVISION 06
+
+**ORBITIQ EXECUTIVE & ENTERPRISE ACADEMY**
+
+Audience:
+Corporate organisations, working professionals, business leaders, enterprise technology teams and institutions.
+
+Purpose:
+Workforce capability development, AI adoption, technical transformation and executive education.
+
+These six divisions must be prominent throughout the Academics section and the main navigation.
+
+---
+
+# PART V — THE ACADEMIC PROGRAMME CATALOGUE
+
+## 9. GENERAL PROGRAMME DESIGN RULES
+
+The programme naming philosophy must be professional, direct and academically understandable.
+
+Do not create unnecessarily fashionable, mysterious or exaggerated titles for academic programmes.
+
+Avoid names such as:
+- LifeCode.
+- VentureCraft.
+- MachineVerse.
+- FutureX.
+- QuantumVerse.
+- Neural Odyssey.
+
+Use professional titles such as:
+
+Undergraduate Programme in Artificial Intelligence & Data Science.
+
+The first part of a programme title should tell applicants what level or category they are entering.
+
+The programme description should communicate its specific identity.
+
+Programmes should have:
+- A clear title.
+- A concise overview.
+- Academic areas covered.
+- Learning outcomes.
+- Intended audience.
+- Prerequisite knowledge.
+- Programme duration.
+- Delivery format.
+- Project expectations.
+- Assessment methodology.
+- Relevant career/application areas.
+
+The following catalogue is the approved planning baseline.
+
+You may improve the visual descriptions and expand curriculum details, but do not casually rename or delete the programmes.
+
+---
+
+## 10. ORBITIQ FUTURELAB
+
+Develop three programmes:
+
+### 01. Programme in Science, Technology & Innovation
+
+Scientific thinking, experimentation, problem-solving, technological exploration and innovation.
+
+### 02. Programme in Computing & Artificial Intelligence
+
+Computational thinking, programming fundamentals, AI literacy, digital systems and intelligent applications.
+
+### 03. Programme in Design, Creativity & Digital Technologies
+
+Design thinking, creative computing, digital media, interactive technology and digital creativity.
+
+These programmes should be exploratory, engaging and age-appropriate.
+
+## 11. ORBITIQ FRONTIER LAUNCHPAD
+
+Develop four programmes:
+
+### 01. Programme in Artificial Intelligence & Data Science
+
+AI fundamentals, data literacy, statistics and intelligent applications.
+
+### 02. Programme in Computer Science & Software Development
+
+Programming, software engineering, application development and computing foundations.
+
+### 03. Programme in Business, Economics & Financial Technology
+
+Economics, business intelligence, finance fundamentals, digital commerce and financial technology.
+
+### 04. Programme in Applied Sciences & Emerging Technologies
+
+Scientific computing foundations, robotics, biotechnology, Earth sciences and other emerging areas.
+
+## 12. ORBITIQ UNDERGRADUATE PROGRAMMES
+
+Develop nine programmes.
+
+### 01. Undergraduate Programme in Artificial Intelligence & Data Science
+
+Include machine learning, deep learning, generative AI, statistics, data engineering, intelligent systems and applied analytics.
+
+### 02. Undergraduate Programme in Computer Science & Software Engineering
+
+Include software development, algorithms, databases, cloud computing, cybersecurity, distributed systems and application engineering.
+
+### 03. Undergraduate Programme in Business Analytics & Financial Technology
+
+Include business analytics, quantitative analytics, economics, fintech, financial modelling and decision intelligence.
+
+### 04. Undergraduate Programme in Business, Entrepreneurship & Technology Management
+
+Include entrepreneurship, product management, business strategy, digital commerce, technology ventures and innovation management.
+
+### 05. Undergraduate Programme in Robotics & Autonomous Systems
+
+Include robotics, intelligent machines, autonomous navigation, embedded systems, control systems and computer vision.
+
+### 06. Undergraduate Programme in Biotechnology & Computational Life Sciences
+
+Include biotechnology, bioinformatics, computational biology, molecular modelling, biological analytics and life-science applications.
+
+### 07. Undergraduate Programme in Geospatial Science & Earth Observation
+
+Include GIS, remote sensing, satellite analytics, climate intelligence, spatial modelling and environmental monitoring.
+
+### 08. Undergraduate Programme in Computational Science & Advanced Computing
+
+Include computational mathematics, scientific programming, numerical methods, simulation, high-performance computing and optimisation.
+
+### 09. Undergraduate Programme in Psychology, Design & Human-Centred Technology
+
+Include behavioural science, psychology, human-computer interaction, user experience, cognitive concepts, consumer insights and human-AI interaction.
+
+These are professional programmes for undergraduate learners. They are not OrbitIQ-awarded BSc, BTech, BCom or BA degrees.
+
+## 13. ORBITIQ GRADUATE & PROFESSIONAL SCHOOL
+
+Develop eight professional programmes.
+
+### 01. Graduate Programme in Applied Artificial Intelligence
+
+### 02. Graduate Programme in Data Science & Business Analytics
+
+### 03. Graduate Programme in Computer Science & Software Engineering
+
+### 04. Graduate Programme in Business & Technology Management
+
+### 05. Graduate Programme in Financial Technology & Quantitative Analytics
+
+### 06. Graduate Programme in Robotics & Autonomous Systems
+
+### 07. Graduate Programme in Scientific Computing & Computational Modelling
+
+### 08. Graduate Programme in Computational Life Sciences & Geospatial Intelligence
+
+The eighth programme may eventually become two separate offerings.
+
+Support three institutional programme formats:
+
+- OrbitIQ Frontier Fellowship — 4 months.
+- Graduate Programme — 12 months.
+- Advanced Graduate Programme — 24 months.
+
+These are programme formats, not separate university degrees.
+
+The exact availability of each duration must be editable.
+
+## 14. ORBITIQ RESEARCH & DISCOVERY PROGRAMMES
+
+Develop five programmes.
+
+### 01. Programme in AI for Scientific Research
+
+### 02. Programme in Scientific Computing & High-Performance Computing
+
+### 03. Programme in Research Methodology & Experimental Sciences
+
+### 04. Programme in Computational Biology & Biomedical Data Science
+
+### 05. Programme in Scientific Writing, Research Communication & Academic Publishing
+
+Build programme experiences around the needs of advanced learners and researchers.
+
+Doctoral support programmes must not be represented as doctoral degree programmes.
+
+## 15. ORBITIQ EXECUTIVE & ENTERPRISE ACADEMY
+
+Develop six programmes.
+
+### 01. Executive Programme in AI Leadership & Digital Transformation
+
+### 02. Executive Programme in AI for Business & Management
+
+### 03. Professional Programme in AI Engineering & Application Development
+
+### 04. Professional Programme in Data Analytics & Decision Intelligence
+
+### 05. Executive Programme in Scientific AI & Research Innovation
+
+### 06. Professional Programme in Responsible AI, Governance & Risk Management
+
+Additionally, provide an interface for customised corporate and institutional programmes.
+
+Potential industry categories include:
+- Banking and finance.
+- Healthcare and life sciences.
+- Manufacturing.
+- Energy and utilities.
+- Agriculture.
+- Education.
+- Logistics.
+- Government and public services.
+- Research institutions.
+- Technology companies.
+
+These may be presented as industries served, not as confirmed customers or partners.
+
+---
+
+# PART VI — THE INSTITUTIONAL WEBSITE ARCHITECTURE
+
+## 16. MAIN NAVIGATION
+
+Study the eleven supplied Masters' Union reference screenshots.
+
+Their navigation system has significant information depth.
+
+Recreate the principle of a two-tier institutional navigation system.
+
+The exact design must be original to OrbitIQ.
+
+### Top utility navigation
+
+Place a thin, refined utility navigation above the main menu.
+
+Suggested items:
+
+- For Organisations.
+- Enterprise L&D.
+- Events.
+- News & Media.
+- Reports & Publications.
+- Contact.
+
+Only link items to implemented pages.
+
+### Main navigation
+
+Include:
+
+- ABOUT US
+- ACADEMICS
+- CAREERS
+- STUDENT LIFE
+- RESEARCH & INNOVATION
+- FACULTY
+- ADMISSIONS
+
+Use the supplied OrbitIQ logo on the left.
+
+Place a clear Apply Now CTA on the right.
+
+Do not overcrowd the primary navigation.
+
+### Sticky behaviour
+
+The navigation should:
+- Remain visible during scrolling.
+- Transition smoothly between transparent and solid states.
+- Preserve legibility over all backgrounds.
+- Have refined interactions.
+- Support desktop and mobile.
+- Use properly designed mega-menus.
+
+---
+
+## 17. MEGA-MENU SYSTEM
+
+Do not use simple dropdown lists.
+
+Implement premium, full-width mega-menus with:
+
+1. Left category column.
+2. Middle navigation/content column.
+3. Right-side featured image or visual panel.
+
+The screenshots show this pattern clearly.
+
+### ABOUT US
+
+Left column:
+
+- Our Story.
+- Vision & Mission.
+- Institutional Philosophy.
+- Experiences at OrbitIQ.
+- New Initiatives.
+- News & Media.
+- Recognition & Milestones.
+- Reports & Publications.
+
+Middle column:
+
+- Overview.
+- Founder & Leadership.
+- Academic Advisory.
+- Affiliations & Collaborations.
+- Institutional Journey.
+- Institutional Principles.
+
+Right column:
+
+A relevant image using founder.png or actual OrbitIQ imagery.
+
+Do not invent institutional affiliations, recognition or advisory appointments.
+
+### ACADEMICS
+
+Left column:
+
+- FutureLab.
+- Frontier Launchpad.
+- Undergraduate Programmes.
+- Graduate & Professional School.
+- Research & Discovery Programmes.
+- Executive & Enterprise Academy.
+
+Middle column:
+
+- All Programmes.
+- Programme Formats.
+- Academic Calendar.
+- Curriculum & Pedagogy.
+- Eligibility.
+- Assessment.
+- Scholarships.
+- Frequently Asked Questions.
+
+Right column:
+
+A relevant academic/research visual.
+
+### CAREERS
+
+Left column:
+
+- Career Development.
+- Technical Portfolios.
+- Industry Exposure.
+- Internships & Opportunities.
+- Professional Mentorship.
+
+Middle column:
+
+- Career Preparation.
+- Project Experience.
+- Technical Assessment.
+- Entrepreneurship.
+- Opportunities at OrbitIQ.
+
+Right column:
+
+An authentic engineering, research or technology image.
+
+Do not guarantee placement or employment.
+
+### STUDENT LIFE
+
+Left column:
+
+- Student Community.
+- Online Learning Experience.
+- Technical Societies.
+- Peer Collaboration.
+- Student Events.
+
+Middle column:
+
+- Frontier Forum.
+- Hackathons & Challenges.
+- Student Showcase.
+- Student Magazine.
+- Newsletter.
+- Community Initiatives.
+
+Right column:
+
+An authentic collaboration or technology image.
+
+### RESEARCH & INNOVATION
+
+Left column:
+
+- Research at OrbitIQ.
+- Scientific Computing.
+- Applied Innovation.
+- Student Research.
+- DeepTech Integration.
+
+Middle column:
+
+- Research Projects.
+- Research Methodology.
+- Conference Opportunities.
+- Publications.
+- Frontier Challenges.
+- Innovation Initiatives.
+
+Right column:
+
+A scientific visual.
+
+### FACULTY
+
+Left column:
+
+- Faculty.
+- Research Mentors.
+- Industry Practitioners.
+- Visiting Experts.
+- Academic Advisory.
+
+Middle column:
+
+- Meet Our Faculty.
+- Areas of Expertise.
+- Faculty Research.
+- Become a Mentor.
+- Academic Opportunities.
+
+Right column:
+
+A verified founder/faculty image.
+
+### ADMISSIONS
+
+Left column:
+
+- Apply to OrbitIQ.
+- Programme Catalogue.
+- Eligibility.
+- Application Process.
+- Scholarships.
+
+Middle column:
+
+- Application Guidelines.
+- Assessment Process.
+- Programme Fees.
+- Admissions Calendar.
+- Enquire Now.
+
+Right column:
+
+A premium admissions visual.
+
+---
+
+# PART VII — DETAILED PAGE REQUIREMENTS
+
+## 18. HOME PAGE
+
+Build a rich, immersive institutional homepage.
+
+The homepage must not feel like a collection of repeated cards.
+
+Use a varied editorial layout.
+
+### Hero
+
+Headline:
+
+**The Future Belongs to Those Who Build It.**
+
+Supporting statement:
+
+Explore the intersection of applied intelligence, scientific discovery and technological innovation through an education designed around understanding, creating and applying knowledge.
+
+CTAs:
+- Explore Programmes.
+- Discover the School.
+
+Show:
+AN INITIATIVE BY ORBITIQ LABS.
+
+Use a cinematic background based on actual OrbitIQ research/workspace imagery or a carefully selected scientific image.
+
+### Institutional introduction
+
+Headline:
+
+**Beyond Conventional Education. Towards Applied Intelligence.**
+
+Explain the educational approach.
+
+### Academic divisions
+
+Present all six divisions as large, elegant sections.
+
+Use distinct visual treatments.
+
+Each must link to its own dedicated page.
+
+### Featured programmes
+
+Display selected programmes with:
+- Programme title.
+- Division.
+- Duration, where established.
+- Eligibility overview.
+- Curriculum highlights.
+- CTA.
+
+### Experiential learning
+
+Build a compelling learning journey:
+LEARN → EXPERIMENT → BUILD → APPLY → PRESENT.
+
+Use the vertical timeline aesthetic from the references.
+
+### DeepTech integration
+
+Introduce the parent-company connection.
+
+### OrbitIQ workplace filmstrip
+
+Use the supplied images as a cinematic sequence.
+
+### Research and discovery
+
+Feature scientific exploration and research methodology.
+
+### Conference opportunities
+
+Prominently present preparation for national and international academic conferences and research presentations.
+
+### Faculty and mentorship
+
+Use verified founder information and editable faculty placeholders.
+
+### Student innovation
+
+Display project development, research challenges and student innovation opportunities.
+
+### Student community
+
+Show digital student experience and online collaborative culture.
+
+### Reports, publications and magazines
+
+Feature:
+- The Frontier Review.
+- OrbitIQ Research Notes.
+- Frontier Signals.
+- Institutional reports.
+- News and media.
+
+These titles are proposed editorial initiatives. Treat them as configurable concepts, not established publications with invented issue histories.
+
+### Events
+
+Present Frontier Forum and other planned academic events.
+
+### Admissions CTA
+
+End with a compelling application invitation.
+
+---
+
+## 19. ABOUT US
+
+Create a substantial institutional About section.
+
+Required content:
+
+- Our Story.
+- Vision.
+- Mission.
+- Educational Philosophy.
+- Why OrbitIQ.
+- Institutional Model.
+- The OrbitIQ Ecosystem.
+- Leadership.
+- Academic Advisory.
+- Research and Technology Environment.
+- New Initiatives.
+- Institutional Milestones.
+- Recognition & Milestones.
+- Reports & Publications.
+
+Create a dedicated Founder section.
+
+Use:
+
+`/images/founder.png`
+
+Present the founder as:
+
+**Shetty Nihal Naveen**  
+Founder & Chief Scientist, OrbitIQ Labs.
+
+Use an elegant photograph-led editorial layout.
+
+Include a founder's message section.
+
+Do not invent quotations from the founder. Create an editable content field with a draft message for later approval.
+
+---
+
+## 20. ACADEMICS
+
+Create a comprehensive academic hub.
+
+Required elements:
+
+- Six institutional divisions.
+- All 35 programme catalogue entries.
+- Programme duration categories.
+- Learner-level filters.
+- Academic-domain filters.
+- Eligibility descriptions.
+- Programme detail pages.
+- Curriculum overview.
+- Learning outcomes.
+- Project expectations.
+- Assessment methodology.
+- Admissions links.
+
+Include a programme search and discovery experience.
+
+Potential filters:
+- Educational stage.
+- Academic background.
+- Academic interest.
+- Duration.
+- Programme format.
+- Admission status.
+
+### Programme cards
+
+Each card should include:
+- High-quality image.
+- Programme title.
+- Division name.
+- Short description.
+- Programme format.
+- Intended learner.
+- Relevant skills or subject areas.
+- Admission status.
+- Explore button.
+
+Do not make all programme cards look identical.
+
+Use sophisticated typography and image-led layouts.
+
+### Programme detail-page template
+
+Each programme must have:
+
+1. Hero.
+2. Overview.
+3. Who should apply.
+4. What the learner will explore.
+5. Curriculum.
+6. Programme structure.
+7. Applied learning.
+8. Project experience.
+9. Technical mentorship.
+10. Assessment.
+11. Learning outcomes.
+12. Career/application relevance.
+13. Eligibility.
+14. Programme duration.
+15. FAQs.
+16. Application CTA.
+
+Create reusable programme page templates driven by editable programme data.
+
+---
+
+## 21. LEARNING EXPERIENCE
+
+This page should explain how the educational model actually works.
+
+Include:
+
+### Online Academic Sessions
+
+Structured live and guided sessions.
+
+### Applied Learning Laboratories
+
+Guided exercises, coding, experimentation and technical problem-solving.
+
+### Project-Based Education
+
+Build real artefacts and complete substantial technical projects.
+
+### Research Discussions
+
+Paper reviews, critical thinking, research presentations and evidence evaluation.
+
+### Mentor Interaction
+
+Technical feedback, project guidance and developmental mentorship.
+
+### DeepTech Exposure
+
+Selected learners can progress into supervised OrbitIQ Labs engineering, research and product-development environments.
+
+### Capstone Demonstrations
+
+Students present and defend completed work.
+
+### Applied Intelligence Portfolio
+
+Every learner should be encouraged to develop a structured record of demonstrated work.
+
+Avoid inventing fixed mentor-to-student ratios, exact weekly teaching hours or other operating commitments.
+
+---
+
+## 22. CAREERS & PROFESSIONAL DEVELOPMENT
+
+Build a complete career-development section.
+
+This should not be a fabricated placement-report page.
+
+Include:
+
+- Technical capability development.
+- Professional portfolio.
+- Resume and profile preparation.
+- Technical interviews.
+- Industry exposure.
+- Applied project experience.
+- Entrepreneurship.
+- Career guidance.
+- Internship and employment opportunities, subject to available roles.
+
+Show potential career directions across academic divisions.
+
+Make clear that:
+- Employment is not guaranteed.
+- Internships are subject to selection and availability.
+- Participation in commercial projects is selective.
+- Career outcomes depend on skills, performance, market requirements and available opportunities.
+
+Create an elegant careers and opportunities page with a configurable opportunity list.
+
+---
+
+## 23. STUDENT LIFE
+
+This is a crucial destination.
+
+The reference website communicates a strong community identity.
+
+Create an equally compelling digital student-life experience appropriate to the online-first model.
+
+Include:
+
+### Student Community
+
+Cohort-based learning, communication and collaboration.
+
+### Technical Societies
+
+Develop six suggested societies:
+
+- Artificial Intelligence & Data Science Society.
+- Software Engineering Society.
+- Robotics & Autonomous Systems Society.
+- Computational Life Sciences Society.
+- Earth & Geospatial Intelligence Society.
+- Research & Scientific Communication Society.
+
+### Student Events
+
+- Technical seminars.
+- Masterclasses.
+- Research talks.
+- Online workshops.
+- Hackathons.
+- Project demonstrations.
+
+### Student Collaboration
+
+- Interdisciplinary projects.
+- Peer learning.
+- Study groups.
+- Collaborative challenges.
+
+### Student Publications
+
+- The Frontier Review.
+- Student Research Notes.
+- Student Editorial Features.
+
+### Student Recognition
+
+- Research presentations.
+- Technical project showcases.
+- Merit awards.
+- Scholarships, when established.
+- Achievement recognition.
+
+Do not present physical campus facilities as existing.
+
+---
+
+## 24. RESEARCH & INNOVATION
+
+This should be one of the school's strongest institutional pages.
+
+Explain the connection between education and research.
+
+Suggested sections:
+
+- Research Philosophy.
+- Research at OrbitIQ.
+- Student Research.
+- Applied Scientific Computing.
+- AI for Scientific Discovery.
+- Interdisciplinary Research.
+- Research Methodology.
+- Innovation Projects.
+- Technical Challenges.
+- Research Communication.
+- Research Publications.
+- National Conference Opportunities.
+- International Conference Opportunities.
+
+### DeepTech Integration
+
+Explain how selected students may participate in supervised OrbitIQ Labs projects.
+
+Possible types of work:
+- Research workflow development.
+- Scientific AI experiments.
+- Model evaluation.
+- Software engineering.
+- Scientific data processing.
+- Computational modelling.
+- Applied system development.
+- Research documentation.
+
+Do not promise that every student will work on parent-company projects.
+
+Participation depends on capability, selection, project availability, supervision and confidentiality.
+
+### Student Entrepreneurship & Innovation
+
+Create a dedicated innovation section.
+
+Possible initiatives:
+- Student Innovation Challenges.
+- Technical Venture Development.
+- Prototype Demonstrations.
+- Interdisciplinary Build Projects.
+- Research-to-Application Projects.
+- Innovation Mentorship.
+
+Use these as proposed initiatives that can be activated or deactivated through content configuration.
+
+---
+
+## 25. NATIONAL & INTERNATIONAL CONFERENCE OPPORTUNITIES
+
+This must be a clearly visible student benefit.
+
+Headline:
+
+**Take Your Research Beyond the Classroom.**
+
+Explain the conference pathway.
+
+Selected students and researchers may receive support in:
+
+- Research refinement.
+- Abstract development.
+- Manuscript preparation.
+- Poster preparation.
+- Oral presentation preparation.
+- Technical review.
+- Conference identification.
+- Submission guidance.
+- Research communication.
+
+Create a sophisticated visual section depicting academic conferences, researchers and technical presentations.
+
+Use the following wording principles:
+
+"Eligible and selected participants may receive mentorship and institutional support for preparing and presenting their work at appropriate national and international conferences."
+
+"Conference participation and financial assistance are subject to research quality, external acceptance, institutional approval and funding availability."
+
+Do not guarantee acceptance, travel, international exposure or sponsorship.
+
+---
+
+## 26. FACULTY & MENTORS
+
+Create a premium faculty experience.
+
+Include:
+
+- Academic Faculty.
+- Research Scientists.
+- Technical Mentors.
+- Industry Practitioners.
+- Visiting Experts.
+- Research Supervisors.
+- Academic Advisors.
+
+Create reusable profile components.
+
+Every profile should support:
+- Image.
+- Name.
+- Designation.
+- Specialisation.
+- Professional background.
+- Short biography.
+- Research interests.
+- Profile links.
+
+Use actual and verified profiles only.
+
+Do not create fake people, credentials or affiliations.
+
+For future profiles, create clearly marked CMS-ready placeholders.
+
+The founder can be displayed using the supplied founder image.
+
+---
+
+## 27. FRONTIER FORUM & EVENTS
+
+Create a full events and intellectual-community destination.
+
+Include:
+
+- Frontier Forum.
+- Scientific masterclasses.
+- Research seminars.
+- Expert talks.
+- Technical workshops.
+- Industry sessions.
+- Student demonstrations.
+- Research discussions.
+- Innovation challenges.
+
+Create:
+- Upcoming events.
+- Past event archive.
+- Event categories.
+- Event detail pages.
+- Speaker profile structure.
+- Event image gallery.
+
+Use placeholder content clearly marked as proposed or forthcoming.
+
+Do not fabricate speaker appearances or event histories.
+
+---
+
+## 28. NEWS & MEDIA
+
+This must be a substantial institutional section.
+
+Include:
+
+- Institutional News.
+- Academic Announcements.
+- Research News.
+- Student Achievements.
+- Faculty Highlights.
+- Industry Developments.
+- Media Coverage.
+- Press Releases.
+- Events & Highlights.
+
+Build a professional editorial system with:
+- Featured story.
+- News grid.
+- Category navigation.
+- Article detail template.
+- Publication date field.
+- Author field.
+- Featured image.
+- Related stories.
+
+Use realistic sample editorial copy where necessary, but do not invent actual published news or media coverage.
+
+---
+
+## 29. MAGAZINES, NEWSLETTERS & PUBLICATIONS
+
+Give this area a distinctive editorial identity.
+
+Suggested proposed editorial properties:
+
+### THE FRONTIER REVIEW
+
+An institutional digital magazine covering technology, science, interdisciplinary ideas, research perspectives and innovation.
+
+### ORBITIQ RESEARCH NOTES
+
+A publication and technical-note series for research insights, methods, selected student work and technical explorations.
+
+### FRONTIER SIGNALS
+
+A newsletter highlighting significant developments across AI, science, research and emerging technologies.
+
+### STUDENT EDITION
+
+A student-led editorial space featuring research discussions, projects, opinion pieces and technical explorations.
+
+Build:
+- Magazine landing page.
+- Issue archive.
+- Individual magazine issue page.
+- Newsletter archive.
+- Subscription interface.
+- Article pages.
+- Research-note pages.
+
+Do not invent publication history or issue numbers.
+
+Treat the proposed titles as editable content configuration.
+
+---
+
+## 30. REPORTS, POLICIES & INSTITUTIONAL DOCUMENTS
+
+Use the reports-page reference screenshot as a design model.
+
+Create a dedicated landing page:
+
+**Reports, Policies & Publications**
+
+Include categories for:
+
+- Institutional Reports.
+- Programme Brochures.
+- Academic Policies.
+- Admissions Documents.
+- Programme Guidelines.
+- Student Handbook.
+- Research Reports.
+- Publications.
+- Annual Review.
+- Privacy & Data Policies.
+- Terms & Conditions.
+
+Create premium document preview cards with:
+- Document title.
+- Category.
+- Description.
+- Publication/update date.
+- Download/view button.
+
+Only show actual downloadable documents when files exist.
+
+For missing documents, create editable document placeholders or a clear "Coming Soon" status.
+
+---
+
+## 31. RECOGNITION & INSTITUTIONAL MILESTONES
+
+The About menu should include a destination for institutional recognition and milestones.
+
+Show only verified information.
+
+Create a layout ready for:
+- Institutional partnerships.
+- Verified programme recognition.
+- Formal academic affiliations.
+- Awards.
+- Research milestones.
+- Verified achievements.
+
+Do not invent accreditation badges, university affiliations, awards or recognition.
+
+If none have been formally established, keep the area editorial and transparent.
+
+---
+
+## 32. ENTERPRISE & ORGANISATIONAL LEARNING
+
+Create a dedicated section for:
+
+ORBITIQ EXECUTIVE & ENTERPRISE ACADEMY.
+
+Include:
+- Enterprise Learning.
+- AI Leadership.
+- AI for Business.
+- Technical Team Development.
+- Scientific AI for R&D.
+- Responsible AI.
+- Data Intelligence.
+- Corporate Workshops.
+- Customised Learning Programmes.
+- Institutional Partnerships.
+
+Create a clear enterprise enquiry CTA.
+
+Do not pretend that organisations are existing customers or partners unless verified.
+
+---
+
+## 33. ADMISSIONS
+
+Create a complete admissions experience.
+
+Include:
+- Explore Programmes.
+- Choose Academic Division.
+- Eligibility.
+- Programme Duration.
+- Application Process.
+- Assessment Process.
+- Admission Decision.
+- Fees.
+- Scholarships.
+- Frequently Asked Questions.
+- Enquiry Form.
+
+Keep application forms functional on the frontend with client-side validation.
+
+Use clearly indicated integration points for future backend submission.
+
+No fake submission success.
+
+---
+
+# PART VIII — SIGNATURE VISUAL ASSETS
+
+## 34. IMAGE DIRECTORY
+
+The project root will contain a folder:
+
+`/images/`
+
+Use the following exact asset names.
+
+### `logo.png`
+
+Official school logo.
+
+Use it as the main institutional brand asset.
+
+### `ceocabin.png`
+
+OrbitIQ Labs executive cabin photograph.
+
+Use in the institutional workplace gallery and appropriate About/Leadership visual sections.
+
+### `cafe.png`
+
+Photograph of the OrbitIQ office café/break area.
+
+Use in the workplace gallery as part of the actual company environment.
+
+Do not suggest it is a student campus café.
+
+### `workspace1.png`
+
+OrbitIQ workspace image.
+
+Use in the cinematic workspace gallery.
+
+### `workspace2.png`
+
+Additional OrbitIQ workspace image.
+
+Use in the same visual sequence.
+
+### `wallwithlogo.png`
+
+OrbitIQ Labs branded office wall.
+
+Use prominently in the visual identity sequence.
+
+It should reinforce the institutional connection to the parent DeepTech organisation.
+
+### `founder.png`
+
+Founder speaking/giving a lecture at a conference.
+
+Use this prominently in:
+
+- Founder message on the homepage.
+- About Us.
+- Founder profile section.
+- Institutional leadership content.
+
+Do not alter the actual photograph or distort the founder's appearance.
+
+Keep crop and object positioning sensible.
+
+---
+
+## 35. THE SIGNATURE ORBITIQ WORKSPACE FILMSTRIP
+
+This is a priority design component.
+
+I specifically want the workspace photographs displayed in a continuous cinematic sequence.
+
+Do not simply create five individual gallery cards.
+
+Design a custom horizontal photographic composition with:
+
+- Tall image panels positioned next to one another.
+- Close visual alignment between adjacent images.
+- Subtle overlap or controlled seam transitions where suitable.
+- Soft gradients at image boundaries.
+- Smooth crossfading of one image into the next.
+- Subtle zoom and parallax.
+- A continuous slow horizontal motion.
+- A high-quality editorial cinematic feeling.
+
+The photographs should visually flow into one another.
+
+Think of an elegant filmstrip with morphing transitions, not a normal photo carousel.
+
+The intended image sequence:
+
+1. Workspace 1.
+2. Workspace 2.
+3. Executive cabin.
+4. Office café.
+5. Logo wall.
+
+Use carefully selected crop positions.
+
+Do not stretch images.
+
+Do not alter the architecture, colours, furniture or actual workspace features.
+
+The sequence should feel sophisticated and natural.
+
+Include this headline:
+
+**The Environment Behind the Ideas.**
+
+Supporting copy:
+
+An academic initiative powered by a DeepTech ecosystem — connecting learning with the people, practices and environments where technology is developed.
+
+Make this visually striking.
+
+The image sequence should become a recognisable visual feature of the school.
+
+On mobile, convert the filmstrip into a touch-friendly horizontal sequence with controlled fading and preserved image quality.
+
+Respect reduced-motion accessibility settings.
+
+---
+
+## 36. FOUNDER PRESENTATION
+
+Use `founder.png` for a significant founder section.
+
+Preferred treatment:
+
+Large cinematic image on one side.
+
+On the other side:
+
+A MESSAGE FROM THE FOUNDER
+
+**Building a Different Future for Applied Education.**
+
+Founder:
+
+Shetty Nihal Naveen  
+Founder & Chief Scientist, OrbitIQ Labs.
+
+Create an editable founder's message.
+
+Suggested draft direction:
+
+Education should not end with the ability to explain a concept. It should create the ability to investigate, build and apply it. OrbitIQ Labs School of Applied Intelligence & Research is being developed to bring that philosophy into a multidisciplinary educational environment — where scientific thinking, technical creation and real-world application work together.
+
+Treat this as draft copy awaiting approval, not a verified quotation.
+
+Use a button to open the complete founder message on a dedicated page.
+
+---
+
+# PART IX — VISUAL DESIGN AND USER EXPERIENCE
+
+## 37. THE DESIGN LANGUAGE
+
+The eleven Masters' Union screenshots are the primary visual reference set.
+
+Inspect each screenshot individually.
+
+Analyse:
+- Navigation architecture.
+- Mega-menu proportions.
+- Typography.
+- Main font hierarchy.
+- Italic serif usage.
+- Background contrast.
+- Large photographic composition.
+- Programme cards.
+- Horizontal carousels.
+- Timeline layouts.
+- Numbered benefits.
+- Faculty presentation.
+- Student-life storytelling.
+- Alternating dark/light sections.
+- Report and publication pages.
+- Image/video treatment.
+- Footer depth.
+
+Translate these qualities into a distinctive OrbitIQ identity.
+
+Do not copy its exact logo, proprietary graphics, wording or photographs.
+
+### Visual characteristics to reproduce
+
+- Large institutional hero imagery.
+- Dark editorial environments.
+- Refined light sections.
+- Large, confident headlines.
+- Elegant serif italic emphasis.
+- Rich photographic sections.
+- Horizontal carousels.
+- Structured menu layouts.
+- Large typography combined with short supporting descriptions.
+- Fine accent lines.
+- Layered images.
+- Numbered content.
+- Asymmetrical compositions.
+- Carefully structured dark/light contrast.
+
+### Colour direction
+
+Inspect `logo.png` and the current OrbitIQ Labs website before setting final colours.
+
+Use the existing OrbitIQ identity as the basis.
+
+A possible palette direction:
+
+- Deep black/navy.
+- Institutional midnight blue.
+- Warm white.
+- Soft ivory.
+- Muted grey.
+- Restrained amber.
+- Subtle scientific teal/blue.
+
+Do not blindly impose an arbitrary palette if the actual logo and parent website indicate a better combination.
+
+The website should feel like a premium institution, not a generic technology startup.
+
+## 38. TYPOGRAPHY
+
+Use a sophisticated pairing:
+
+Primary sans-serif:
+Manrope, Geist or similarly refined modern sans-serif.
+
+Editorial serif:
+Instrument Serif or a comparable editorial serif.
+
+Use:
+- Large hero headings.
+- Italic serif highlight phrases.
+- Clean navigation.
+- Restrained uppercase labels.
+- Large section headers.
+- Comfortable paragraph widths.
+- Clear typographic rhythm.
+
+Avoid excessive letter spacing and oversized type on mobile.
+
+---
+
+# PART X — ANIMATION AND INTERACTIONS
+
+## 39. MOTION DESIGN
+
+Motion must be deliberate and high quality.
+
+Implement:
+
+### Hero
+- Smooth photographic entrance.
+- Subtle text animation.
+- Restrained image scale or parallax.
+- Smooth CTA transitions.
+
+### Navigation
+- Elegant mega-menu reveal.
+- Smooth category switching.
+- Image transitions.
+- Fine animated accent line.
+
+### Section reveals
+- Subtle opacity and translation.
+- Staggered content appearance.
+- Scroll-triggered transitions.
+
+### Horizontal components
+- Smooth programme carousels.
+- Interactive filters.
+- Continuous photographic filmstrip.
+- User-controlled horizontal navigation.
+
+### Timelines
+- Progressively highlighted timeline steps.
+- Image changes as the user scrolls.
+- Refined motion and visual markers.
+
+### Cards
+- Carefully controlled image zoom.
+- Text reveal.
+- Border/underline transitions.
+- Directional arrow movement.
+
+### Events and publication components
+- Smooth hover transitions.
+- Category filter animation.
+- Editorial image transitions.
+
+Do not over-animate the entire site.
+
+Use high-quality motion rather than constant movement.
+
+Respect reduced-motion settings.
+
+---
+
+# PART XI — CONTENT GENERATION AND AUTONOMY
+
+## 40. YOU ARE EXPECTED TO FILL THE CONTENT GAPS
+
+The founder will not provide every paragraph, academic description, faculty biography, curriculum module, event description, student benefit or institutional initiative.
+
+You should use your judgement to create appropriate, polished draft content.
+
+Do not produce empty pages.
+
+Do not fill the website with repeated generic paragraphs.
+
+Develop coherent, specific and useful content across the complete website.
+
+### You may autonomously draft:
+
+- Mission and vision wording.
+- Institutional introduction.
+- Programme descriptions.
+- Curriculum outlines.
+- Learning outcomes.
+- Subject coverage.
+- Project examples.
+- Assessment approaches.
+- Online student experience.
+- Student society descriptions.
+- Research initiative descriptions.
+- Magazine editorial descriptions.
+- Newsletter descriptions.
+- Event formats.
+- Faculty role descriptions.
+- Student development initiatives.
+- Career-development explanations.
+- Admissions explanations.
+- Scholarship programme concepts.
+- Enterprise learning descriptions.
+- Institutional policies as draft templates.
+
+### But distinguish draft content from established facts.
+
+Never invent and publicly present as true:
+
+- Faculty names.
+- Faculty qualifications.
+- Academic advisory membership.
+- University partnerships.
+- Institutional affiliations.
+- Accreditations.
+- Awards.
+- Government recognition.
+- Student counts.
+- Graduate outcomes.
+- Placement statistics.
+- Salaries.
+- Employment guarantees.
+- Corporate client names.
+- Conference acceptance records.
+- Conference sponsorships.
+- Student testimonials.
+- Alumni profiles.
+- Research publications.
+- Patent numbers.
+- Campus facilities.
+- Fees.
+- Admission deadlines.
+- Scholarships already awarded.
+
+### Draft content management
+
+Create a central content/data structure.
+
+For example:
+
+`src/content/`
+
+Organise the data into:
+
+- institution.ts
+- programmes.ts
+- faculty.ts
+- leadership.ts
+- research.ts
+- initiatives.ts
+- events.ts
+- publications.ts
+- news.ts
+- partnerships.ts
+- admissions.ts
+- studentLife.ts
+
+Add an internal status field wherever factual verification is required.
+
+Suggested values:
+
+- verified
+- draft
+- proposed
+- pending
+- forthcoming
+- unavailable
+
+Where an item is not yet confirmed, the website should present restrained, editable wording rather than an invented achievement.
+
+Use generic explanatory copy for institutional initiatives that can genuinely be described as proposed.
+
+Do not invent named people.
+
+Use clearly labelled profile placeholders for future faculty.
+
+The founder may be shown with the name and title already provided.
+
+### The founder wants autonomous content creation
+
+Do not repeatedly stop development asking the founder for missing paragraphs.
+
+Make intelligent, contextually appropriate assumptions for non-sensitive descriptive content.
+
+Build attractive, editable placeholder content for unconfirmed items.
+
+Maintain a `CONTENT_REVIEW.md` file listing:
+- Assumptions made.
+- Provisional programme details.
+- Items needing confirmation.
+- Suggested but unverified initiatives.
+- Missing images.
+- Missing biographies.
+- Missing official documents.
+- Claims that must not be published until verified.
+
+The founder should be able to review and replace content centrally.
+
+---
+
+# PART XII — CREDENTIALS, LEGAL POSITIONING AND TRANSPARENCY
+
+## 41. IMPORTANT EDUCATIONAL POSITIONING
+
+The school is initially an independent educational initiative operated by OrbitIQ Labs.
+
+It must not be represented as a UGC-recognised university or as an institution holding degree-awarding authority unless that status is formally established.
+
+Programme titles such as "Undergraduate Programme" describe a professional learning programme designed for undergraduate students. They do not mean OrbitIQ is awarding a university bachelor's degree.
+
+Similarly, the Graduate Programme is not automatically an MSc, MTech, MBA or university postgraduate qualification.
+
+Use clear wording:
+
+"Professional educational programme."
+
+"Institution-issued programme certificate."
+
+"Applied learning and technical development."
+
+"Professional capability development."
+
+Do not imply degree equivalence.
+
+Prepare draft programme disclosure sections and terms that can be reviewed by the founder and an education-sector legal adviser.
+
+Do not independently claim UGC, AICTE or other regulator recognition.
+
+Do not invent accrediting authorities.
+
+---
+
+# PART XIII — TECHNICAL IMPLEMENTATION
+
+## 42. INSPECT THE EXISTING CODEBASE FIRST
+
+Before writing code:
+
+1. Inspect the full repository structure.
+2. Identify the framework.
+3. Identify the app entry point.
+4. Inspect the existing routing.
+5. Inspect global styles.
+6. Inspect typography and existing tokens.
+7. Inspect installed libraries.
+8. Inspect existing reusable components.
+9. Inspect image assets.
+10. Identify current deployment/build commands.
+
+Do not replace the framework unnecessarily.
+
+Preserve working parent-company functionality.
+
+Create an isolated and maintainable institutional implementation.
+
+## 43. FRONTEND TECHNOLOGY
+
+Follow the existing project's architecture.
+
+Where new components are needed, use:
+
+- React.
+- TypeScript.
+- Existing routing framework.
+- Standard CSS or CSS Modules.
+- Framer Motion where appropriate.
+- Lucide icons where appropriate.
+
+Do not introduce Tailwind CSS into newly written components.
+
+Prefer structured, reusable CSS.
+
+Do not add excessive dependencies.
+
+Do not create an unmaintainable monolithic component.
+
+## 44. COMPONENT ARCHITECTURE
+
+Build reusable components for:
+
+- Utility navigation.
+- Main navigation.
+- Mega menus.
+- Hero sections.
+- Editorial layouts.
+- Academic division displays.
+- Programme cards.
+- Programme filters.
+- Programme carousels.
+- Programme detail sections.
+- Vertical timelines.
+- Horizontal office gallery.
+- Founder section.
+- Faculty profiles.
+- Student society cards.
+- Research highlights.
+- Publication cards.
+- Magazine archive.
+- Newsletter modules.
+- Event cards.
+- News cards.
+- Testimonial component.
+- Report/document card.
+- Admissions form.
+- FAQ accordion.
+- Footer.
+
+Use consistent data-driven components.
+
+## 45. CSS DESIGN TOKENS
+
+Create a central design-token system for:
+
+- Colours.
+- Typography.
+- Font weights.
+- Spacing.
+- Container widths.
+- Responsive breakpoints.
+- Border styles.
+- Shadows.
+- Animation duration.
+- Easing curves.
+- Image aspect ratios.
+- Z-index levels.
+
+Use a coherent grid system.
+
+Keep typography and spacing consistent throughout the site.
+
+---
+
+# PART XIV — FUNCTIONALITY
+
+## 46. FRONTEND INTERACTIONS
+
+Everything that looks interactive must function.
+
+Implement:
+
+- Navigation links.
+- Mega-menu behaviour.
+- Programme filters.
+- Programme search.
+- Horizontal carousels.
+- Programme detail routes.
+- Tab switching.
+- Accordions.
+- Event category navigation.
+- Publication category navigation.
+- Newsletter form UI.
+- Contact form UI.
+- Admissions enquiry form UI.
+- Responsive menu.
+- Footer navigation.
+- Back-to-top control if appropriate.
+
+Do not add buttons that do nothing.
+
+Do not create fake success messages for forms without backend integration.
+
+Use clean integration placeholders for future:
+- CRM.
+- Email.
+- Admissions management.
+- Newsletter subscriptions.
+- Learning management system.
+- Student portal.
+- Document downloads.
+
+Do not create a backend or database as part of this task unless specifically required.
+
+This task is the complete institutional frontend experience.
+
+---
+
+# PART XV — SEARCH, DISCOVERY AND CONTENT EXPERIENCE
+
+## 47. PROGRAMME FINDER
+
+Create an interactive programme discovery experience.
+
+Allow visitors to explore by:
+
+- Educational stage.
+- Academic background.
+- Subject interest.
+- Programme duration.
+- Professional objective.
+- Delivery format.
+
+The programme finder must support cross-disciplinary discovery.
+
+Examples:
+
+A BCom student should be able to find business analytics, financial technology and AI for business.
+
+A BA student should be able to find behavioural science, design and technology.
+
+A BSc Biology student should be able to find computational biology and life-science AI.
+
+A BTech student should be able to find AI, robotics and computational science.
+
+A doctoral student should be able to find research development programmes.
+
+Do not suggest a programme without its relevant entry requirements.
+
+---
+
+# PART XVI — SEO, RESPONSIVENESS AND PERFORMANCE
+
+## 48. QUALITY REQUIREMENTS
+
+Develop:
+
+- Responsive desktop layouts.
+- Tablet layouts.
+- Mobile layouts.
+- Semantic HTML.
+- Accessible menus.
+- Keyboard navigation.
+- Image optimisation.
+- Lazy loading.
+- Proper alt text.
+- SEO metadata.
+- Open Graph metadata.
+- Appropriate page titles.
+- Appropriate page descriptions.
+- Clean URLs.
+
+Do not overload the website with heavy animations or unoptimised video files.
+
+Use responsive images.
+
+Maintain visual quality at common desktop resolutions and mobile device sizes.
+
+---
+
+# PART XVII — DELIVERABLES AND EXECUTION PLAN
+
+## 49. IMPLEMENTATION PHASES
+
+Do not attempt to implement the entire website as one giant homepage component.
+
+Work in organised phases.
+
+### PHASE 1 — REPOSITORY RECONNAISSANCE
+
+Inspect:
+- Parent company website.
+- Project architecture.
+- Dependencies.
+- Existing routes.
+- Images.
+- Brand assets.
+- Current styles.
+
+Create an implementation plan.
+
+### PHASE 2 — DESIGN SYSTEM
+
+Establish:
+- Brand tokens.
+- Typography.
+- Navigation.
+- Mega-menu.
+- Global page containers.
+- Responsive patterns.
+- Motion rules.
+
+### PHASE 3 — CORE INSTITUTIONAL ARCHITECTURE
+
+Implement:
+- Header.
+- Utility navigation.
+- Mega menus.
+- Footer.
+- Homepage hero.
+- Shared page templates.
+- Navigation routing.
+
+### PHASE 4 — ACADEMICS
+
+Implement:
+- Six academic divisions.
+- Programme catalogue.
+- Filters and search.
+- Programme detail pages.
+- Programme comparisons.
+- Programme information system.
+
+### PHASE 5 — INSTITUTIONAL PAGES
+
+Implement:
+- About Us.
+- Learning Experience.
+- Careers.
+- Student Life.
+- Faculty.
+- Research & Innovation.
+- Admissions.
+- Enterprise Academy.
+
+### PHASE 6 — EDITORIAL DESTINATIONS
+
+Implement:
+- News & Media.
+- Frontier Forum.
+- Magazine.
+- Newsletter.
+- Reports & Publications.
+- Student Research.
+- Events.
+
+### PHASE 7 — SIGNATURE VISUAL EXPERIENCE
+
+Implement:
+- Founder section.
+- Office photographic filmstrip.
+- Horizontal transitions.
+- Timeline.
+- Featured media.
+- Research visualisations.
+
+### PHASE 8 — POLISH AND VALIDATION
+
+Test:
+- Routing.
+- Interactions.
+- Responsive behaviour.
+- Visual consistency.
+- Page completeness.
+- Image integrity.
+- Performance.
+- Accessibility.
+- Content accuracy.
+
+---
+
+# PART XVIII — NON-NEGOTIABLE DESIGN QUALITY STANDARD
+
+## 50. DO NOT MAKE THESE MISTAKES
+
+The previous website attempts were visually underwhelming because they relied too heavily on:
+
+- Generic hero layouts.
+- Standard three-card sections.
+- Basic navigation.
+- Generic icons.
+- Repeated rounded boxes.
+- Limited page depth.
+- Repetitive section patterns.
+- Minimal imagery.
+- Weak typography.
+- Insufficient visual storytelling.
+
+Avoid all of these.
+
+Do not use the same layout repeatedly.
+
+Every major section should have a purposeful composition.
+
+Do not make the website look like a cheap course-selling platform.
+
+Do not make all pages visually identical.
+
+Do not use generic stock photography when genuine assets are available.
+
+Do not fill pages with generic motivational statements.
+
+Make the content substantial and informative.
+
+The site should feel like an institution with a coherent academic culture, serious technical ambitions and a carefully designed student experience.
+
+---
+
+# PART XIX — FINAL CREATIVE DIRECTION
+
+The eleven Masters' Union screenshots should be used to understand the standard of design quality and institutional storytelling expected.
+
+The OrbitIQ implementation must establish its own visual character.
+
+The finished website should feel like a convergence of:
+
+- A premium contemporary academic institution.
+- A multidisciplinary technology school.
+- A scientific research organisation.
+- A DeepTech innovation ecosystem.
+- A modern digital learning community.
+
+The institution should not feel limited to a single discipline, a single degree background or a single age group.
+
+It should welcome learners from science, engineering, commerce, arts, biology, medicine-related research, mathematics, management, design and other fields through suitable programmes and prerequisites.
+
+The website should communicate that OrbitIQ is building an institution where disciplines meet, people develop new capabilities and knowledge is translated into real technical and scientific work.
+
+Its ambition is larger than selling educational programmes.
+
+It is about changing how people learn, conduct research and create technology.
+
+**FINAL BRAND SIGNATURE**
+
+ORBITIQ LABS
+
+SCHOOL OF APPLIED INTELLIGENCE & RESEARCH
+
+**Developing Minds. Defining New Frontiers.**
+
+---
+
+# FINAL EXECUTION INSTRUCTION TO THE CODING AGENT
+
+Do not stop after producing an analysis or design proposal.
+
+After inspecting the repository, begin implementation.
+
+Make autonomous design decisions wherever sufficient context exists.
+
+Use the supplied Masters' Union screenshots as detailed visual references.
+
+Use the existing OrbitIQ Labs website as the parent-brand and technology-context reference.
+
+Use the supplied `/images/` assets accurately.
+
+Build the complete multi-page institutional frontend.
+
+Populate pages with high-quality draft content using the institutional context above.
+
+Maintain a separate record of all unverified content and outstanding decisions in `CONTENT_REVIEW.md`.
+
+Preserve the existing OrbitIQ Labs corporate website.
+
+Do not fabricate institutional credibility.
+
+Do not simplify the academic portfolio.
+
+Do not stop at the homepage.
+
+Do not return a generic design.
+
+**Build the complete digital home of OrbitIQ Labs School of Applied Intelligence & Research.**

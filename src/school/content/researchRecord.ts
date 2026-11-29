@@ -1,0 +1,611 @@
+/**
+ * Research record of the OrbitIQ Labs ecosystem, copied from the parent site
+ * (src/routes/publications.tsx and src/components/research/ResearchPage.tsx,
+ * as published on orbitiqlabs.space). Counts on the school pages are computed
+ * from these lists, never typed in by hand. See CONTENT_REVIEW.md §20.
+ */
+export type PaperTheme = "ai" | "health" | "wsn" | "access" | "agri" | "drug" | "fin";
+export const THEMES: Record<PaperTheme, { label: string; color: string }> = {
+  ai: { label: "AI, ML & robotics", color: "#e8553a" },
+  health: { label: "Health & medical AI", color: "#f0c987" },
+  wsn: { label: "Wireless sensor networks", color: "#c9a35f" },
+  access: { label: "Accessibility technology", color: "#ffb27a" },
+  agri: { label: "Agricultural analytics", color: "#b5452e" },
+  drug: { label: "Drug discovery", color: "#6e2a1f" },
+  fin: { label: "FinTech", color: "#fffaf0" },
+};
+
+export interface Paper {
+  year: number;
+  title: string;
+  authors: string;
+  venue: string;
+  href: string;
+  theme: PaperTheme;
+  /** Authored by OrbitIQ Labs Research (others are faculty publications). */
+  orbitiq: boolean;
+}
+export const PAPERS: Paper[] = [
+  {
+    year: 2025,
+    title: "A Geometric Analysis of Quantum-Inspired Local Tensor Regression",
+    authors: "OrbitIQ Labs Research",
+    venue: "Research Square · Preprint",
+    href: "https://www.researchsquare.com/article/rs-7917214/v1",
+    theme: "ai",
+    orbitiq: true,
+  },
+  {
+    year: 2025,
+    title: "AMODO-EO: Adaptive Objective Discovery in Multi-Objective Drug Optimization",
+    authors: "OrbitIQ Labs Research",
+    venue: "ChemRxiv",
+    href: "https://chemrxiv.org/doi/full/10.26434/chemrxiv-2025-rjhxn",
+    theme: "drug",
+    orbitiq: true,
+  },
+  {
+    year: 2024,
+    title:
+      "Transformer-Augmented Deep Reinforcement Learning for Fault-Tolerant Autonomous Navigation in Aerospace Robotics",
+    authors: "Rai, S. et al.",
+    venue: "INJOERE",
+    href: "https://injoere.com/index.php/injoere/article/view/1185",
+    theme: "ai",
+    orbitiq: false,
+  },
+  {
+    year: 2024,
+    title: "Graph Data Science-Driven Framework to Aid Auditory and Speech Impaired Individuals",
+    authors: "Rai, S. et al.",
+    venue: "Scientific Reports",
+    href: "https://scholar.google.com/citations?user=DRmYWIYAAAAJ&citation_for_view=DRmYWIYAAAAJ:_kc_bZDykSQC",
+    theme: "access",
+    orbitiq: false,
+  },
+  {
+    year: 2024,
+    title:
+      "Intelligent Framework for Early Prediction of Type-II Diabetes using Palm Print Analysis",
+    authors: "Rai, S. et al.",
+    venue: "Medical Imaging Journal",
+    href: "https://scholar.google.com/citations?user=DRmYWIYAAAAJ&citation_for_view=DRmYWIYAAAAJ:3fE2CSJIrl8C",
+    theme: "health",
+    orbitiq: false,
+  },
+  {
+    year: 2024,
+    title: "Detection and Localization of Lung Nodules using Graph Data Science",
+    authors: "Rai, S. et al.",
+    venue: "Medical Imaging Conference",
+    href: "https://scholar.google.com/citations?user=DRmYWIYAAAAJ&citation_for_view=DRmYWIYAAAAJ:KlAtU1dfN6UC",
+    theme: "health",
+    orbitiq: false,
+  },
+  {
+    year: 2024,
+    title: "Data-Driven Beauty: Unleashing the Power of Deep Learning in Skincare",
+    authors: "Rai, S. et al.",
+    venue: "AI in Healthcare Conference",
+    href: "https://scholar.google.com/citations?user=DRmYWIYAAAAJ&citation_for_view=DRmYWIYAAAAJ:4TOpqqG69KYC",
+    theme: "health",
+    orbitiq: false,
+  },
+  {
+    year: 2024,
+    title: "Road Safety Analysis Framework Using Deep Learning Techniques",
+    authors: "Rai, S. et al.",
+    venue: "Transportation Research",
+    href: "https://scholar.google.com/citations?user=DRmYWIYAAAAJ&citation_for_view=DRmYWIYAAAAJ:MXK_kJrjxJIC",
+    theme: "ai",
+    orbitiq: false,
+  },
+  {
+    year: 2023,
+    title: "Sentiment Analysis Using Machine Learning Classifiers: Evaluation of Performance",
+    authors: "Rai, S. et al.",
+    venue: "IEEE Conference",
+    href: "https://scholar.google.com/citations?user=DRmYWIYAAAAJ&citation_for_view=DRmYWIYAAAAJ:W7OEmFMy1HYC",
+    theme: "ai",
+    orbitiq: false,
+  },
+  {
+    year: 2023,
+    title: "Blockchain Enabled Decentralized Application for Securing Electronic Medical Records",
+    authors: "Rai, S. et al.",
+    venue: "Blockchain in Healthcare",
+    href: "https://scholar.google.com/citations?user=DRmYWIYAAAAJ&citation_for_view=DRmYWIYAAAAJ:YOwf2qJgpHMC",
+    theme: "health",
+    orbitiq: false,
+  },
+  {
+    year: 2023,
+    title: "Energy-Efficient Wireless Sensor Networks using Learning Techniques",
+    authors: "Rai, S. et al.",
+    venue: "IoT Systems Journal",
+    href: "https://scholar.google.com/citations?user=DRmYWIYAAAAJ&citation_for_view=DRmYWIYAAAAJ:u-x6o8ySG0sC",
+    theme: "wsn",
+    orbitiq: false,
+  },
+  {
+    year: 2023,
+    title: "AI Enhanced IELTS Preparation using Custom Neural Networks",
+    authors: "Rai, S. et al.",
+    venue: "Educational Technology",
+    href: "https://scholar.google.com/citations?user=DRmYWIYAAAAJ&citation_for_view=DRmYWIYAAAAJ:9ZlFYXVOiuMC",
+    theme: "ai",
+    orbitiq: false,
+  },
+  {
+    year: 2022,
+    title: "A Novel Computational Geometry-Based Node Deployment Scheme in 3D WSN",
+    authors: "Rai, S. et al.",
+    venue: "Wireless Networks Journal",
+    href: "https://scholar.google.com/citations?user=DRmYWIYAAAAJ&citation_for_view=DRmYWIYAAAAJ:Tyk-4Ss8FVUC",
+    theme: "wsn",
+    orbitiq: false,
+  },
+  {
+    year: 2022,
+    title: "An Algorithmic Approach to WSN Localization Using Rigid Graphs",
+    authors: "Rai, S. et al.",
+    venue: "Network Optimization",
+    href: "https://scholar.google.com/citations?user=DRmYWIYAAAAJ&citation_for_view=DRmYWIYAAAAJ:qjMakFHDy7sC",
+    theme: "wsn",
+    orbitiq: false,
+  },
+  {
+    year: 2022,
+    title: "Localization in Wireless Sensor Networks Using Rigid Graphs: A Review",
+    authors: "Rai, S. et al.",
+    venue: "Computer Networks",
+    href: "https://scholar.google.com/citations?user=DRmYWIYAAAAJ&citation_for_view=DRmYWIYAAAAJ:UeHWp8X0CEIC",
+    theme: "wsn",
+    orbitiq: false,
+  },
+  {
+    year: 2022,
+    title: "A Formal Analysis of Anthropometric Parameters for Forecasting Dyslipidemia",
+    authors: "Rai, S. et al.",
+    venue: "Medical Research Journal",
+    href: "https://scholar.google.com/citations?user=DRmYWIYAAAAJ&citation_for_view=DRmYWIYAAAAJ:ufrVoPGSRksC",
+    theme: "health",
+    orbitiq: false,
+  },
+  {
+    year: 2022,
+    title: "Visionary Code: An AI-Driven Platform for Blind and Visually Impaired Programmers",
+    authors: "Rai, S. et al.",
+    venue: "Accessibility Technologies",
+    href: "https://scholar.google.com/citations?user=DRmYWIYAAAAJ&citation_for_view=DRmYWIYAAAAJ:Wp0gIr-vW9MC",
+    theme: "access",
+    orbitiq: false,
+  },
+  {
+    year: 2021,
+    title: "Text Refinement Powered by Artificial Intelligence for Tourism",
+    authors: "Rai, S. et al.",
+    venue: "Tourism Technology Journal",
+    href: "https://scholar.google.com/citations?user=DRmYWIYAAAAJ&citation_for_view=DRmYWIYAAAAJ:eQOLeE2rZwMC",
+    theme: "ai",
+    orbitiq: false,
+  },
+  {
+    year: 2021,
+    title: "Impact of Syntactical and Statistical Pattern Recognition on Prognostic Reasoning",
+    authors: "Rai, S. et al.",
+    venue: "Pattern Recognition",
+    href: "https://scholar.google.com/citations?user=DRmYWIYAAAAJ&citation_for_view=DRmYWIYAAAAJ:WF5omc3nYNoC",
+    theme: "ai",
+    orbitiq: false,
+  },
+  {
+    year: 2021,
+    title: "Statistical Data Modeling for Knowledge Discovery of Arecanut Crop",
+    authors: "Rai, S. et al.",
+    venue: "Agricultural AI Journal",
+    href: "https://scholar.google.com/citations?user=DRmYWIYAAAAJ&citation_for_view=DRmYWIYAAAAJ:8k81kl-MbHgC",
+    theme: "agri",
+    orbitiq: false,
+  },
+  {
+    year: 2021,
+    title: "EchoSpeech: Enhancing Speech for Children with Autism using Deep Learning",
+    authors: "Rai, S. et al.",
+    venue: "Speech Technology",
+    href: "https://scholar.google.com/citations?user=DRmYWIYAAAAJ&citation_for_view=DRmYWIYAAAAJ:QIV2ME_5wuYC",
+    theme: "access",
+    orbitiq: false,
+  },
+  {
+    year: 2021,
+    title: "Early Knowledge-Driven Prognostic Reasoning Model using Data Analytics",
+    authors: "Rai, S. et al.",
+    venue: "Data Analytics Conference",
+    href: "https://scholar.google.com/citations?user=DRmYWIYAAAAJ&citation_for_view=DRmYWIYAAAAJ:0EnyYjriUFMC",
+    theme: "ai",
+    orbitiq: false,
+  },
+  {
+    year: 2021,
+    title: "Prognostic Reasoning Model for Improving Arecanut Crop Productivity",
+    authors: "Rai, S. et al.",
+    venue: "Agricultural Computing",
+    href: "https://scholar.google.com/citations?user=DRmYWIYAAAAJ&citation_for_view=DRmYWIYAAAAJ:Se3iqnhoufwC",
+    theme: "agri",
+    orbitiq: false,
+  },
+  {
+    year: 2021,
+    title: "Scrutinizing Localized Topology Control in WSN using Rigid Graphs",
+    authors: "Rai, S. et al.",
+    venue: "WSN Conference",
+    href: "https://scholar.google.com/citations?user=DRmYWIYAAAAJ&citation_for_view=DRmYWIYAAAAJ:9yKSN-GCB0IC",
+    theme: "wsn",
+    orbitiq: false,
+  },
+  {
+    year: 2021,
+    title: "Quality of Information Analysis in WSN: An Application in BASN",
+    authors: "Rai, S. et al.",
+    venue: "Body Area Networks",
+    href: "https://scholar.google.com/citations?user=DRmYWIYAAAAJ&citation_for_view=DRmYWIYAAAAJ:YsMSGLbcyi4C",
+    theme: "wsn",
+    orbitiq: false,
+  },
+  {
+    year: 2021,
+    title: "The Potential Role of Vitamin B12 in COVID-19 Prevention: A Narrative Review",
+    authors: "Rai, S. et al.",
+    venue: "Medical Journal",
+    href: "https://scholar.google.com/citations?user=DRmYWIYAAAAJ&citation_for_view=DRmYWIYAAAAJ:roLk4NBRz8UC",
+    theme: "health",
+    orbitiq: false,
+  },
+  {
+    year: 2021,
+    title: "Covid Vaccine Dilemma Curbing Herd Immunity in India",
+    authors: "Rai, S. et al.",
+    venue: "Public Health Journal",
+    href: "https://scholar.google.com/citations?user=DRmYWIYAAAAJ&citation_for_view=DRmYWIYAAAAJ:_FxGoFyzp5QC",
+    theme: "health",
+    orbitiq: false,
+  },
+  {
+    year: 2021,
+    title: "Heterologous Prime-Boost Approach for COVID-19 Vaccine",
+    authors: "Rai, S. et al.",
+    venue: "Vaccine Research",
+    href: "https://scholar.google.com/citations?user=DRmYWIYAAAAJ&citation_for_view=DRmYWIYAAAAJ:LkGwnXOMwfcC",
+    theme: "health",
+    orbitiq: false,
+  },
+  {
+    year: 2021,
+    title: "System Modeling for Prognostic Reasoning of Arecanut Crop",
+    authors: "Rai, S. et al.",
+    venue: "Systems Modeling",
+    href: "https://scholar.google.com/citations?user=DRmYWIYAAAAJ&citation_for_view=DRmYWIYAAAAJ:ULOm3_A8WrAC",
+    theme: "agri",
+    orbitiq: false,
+  },
+  {
+    year: 2021,
+    title: "Statistical Feature Selection for Areca Nut Crop Analysis",
+    authors: "Rai, S. et al.",
+    venue: "Feature Engineering",
+    href: "https://scholar.google.com/citations?user=DRmYWIYAAAAJ&citation_for_view=DRmYWIYAAAAJ:5nxA0vEk-isC",
+    theme: "agri",
+    orbitiq: false,
+  },
+  {
+    year: 2021,
+    title: "Visualized Document Similarity Framework with Knowledge Graph",
+    authors: "Rai, S. et al.",
+    venue: "Knowledge Graphs",
+    href: "https://scholar.google.com/citations?user=DRmYWIYAAAAJ&citation_for_view=DRmYWIYAAAAJ:UebtZRa9Y70C",
+    theme: "ai",
+    orbitiq: false,
+  },
+  {
+    year: 2021,
+    title: "Graph Rigidity Application for Localization in WSN",
+    authors: "Rai, S. et al.",
+    venue: "Graph Theory Conference",
+    href: "https://scholar.google.com/citations?user=DRmYWIYAAAAJ&citation_for_view=DRmYWIYAAAAJ:u5HHmVD_uO8C",
+    theme: "wsn",
+    orbitiq: false,
+  },
+  {
+    year: 2021,
+    title: "Investilyze: Personalized Investment Advisor for Diverse Asset Classes",
+    authors: "Rai, S. et al.",
+    venue: "FinTech Conference",
+    href: "https://scholar.google.com/citations?user=DRmYWIYAAAAJ&citation_for_view=DRmYWIYAAAAJ:dhFuZR0502QC",
+    theme: "fin",
+    orbitiq: false,
+  },
+  {
+    year: 2020,
+    title: "Smart Wearable Device for Enhanced Mobility of Visually Impaired",
+    authors: "Rai, S. et al.",
+    venue: "Wearable Technology",
+    href: "https://scholar.google.com/citations?user=DRmYWIYAAAAJ&citation_for_view=DRmYWIYAAAAJ:mVmsd5A6BfQC",
+    theme: "access",
+    orbitiq: false,
+  },
+  {
+    year: 2020,
+    title: "Road Surface Analysis Through Prognostic Model Using Deep Learning",
+    authors: "Rai, S. et al.",
+    venue: "Computer Vision",
+    href: "https://scholar.google.com/citations?user=DRmYWIYAAAAJ&citation_for_view=DRmYWIYAAAAJ:M3ejUd6NZC8C",
+    theme: "ai",
+    orbitiq: false,
+  },
+  {
+    year: 2020,
+    title: "Intelligent Framework for Smart Health Application using Image Analysis",
+    authors: "Rai, S. et al.",
+    venue: "Smart Health Conference",
+    href: "https://scholar.google.com/citations?user=DRmYWIYAAAAJ&citation_for_view=DRmYWIYAAAAJ:aqlVkmm33-oC",
+    theme: "health",
+    orbitiq: false,
+  },
+  {
+    year: 2020,
+    title: "Intelligent Framework for Auditory Impaired Using Graph Data Science",
+    authors: "Rai, S. et al.",
+    venue: "Accessibility Computing",
+    href: "https://scholar.google.com/citations?user=DRmYWIYAAAAJ&citation_for_view=DRmYWIYAAAAJ:kNdYIx-mwKoC",
+    theme: "access",
+    orbitiq: false,
+  },
+  {
+    year: 2019,
+    title: "A 3-D Radio Irregularity Model (3DRIM) for Wireless Sensor Network",
+    authors: "Rai, S. et al.",
+    venue: "Wireless Networks",
+    href: "https://scholar.google.com/citations?user=DRmYWIYAAAAJ&citation_for_view=DRmYWIYAAAAJ:IjCSPb-OGe4C",
+    theme: "wsn",
+    orbitiq: false,
+  },
+  {
+    year: 2018,
+    title: "Intelligent Framework for Smart Health using Image Analysis",
+    authors: "Rai, S. et al.",
+    venue: "Healthcare Technology",
+    href: "https://scholar.google.com/citations?user=DRmYWIYAAAAJ&citation_for_view=DRmYWIYAAAAJ:L8Ckcad2t8MC",
+    theme: "health",
+    orbitiq: false,
+  },
+  {
+    year: 2018,
+    title: "Intelligent Framework for Auditory Impaired by Accelerating Sign Analysis",
+    authors: "Rai, S. et al.",
+    venue: "Accessibility Research",
+    href: "https://scholar.google.com/citations?user=DRmYWIYAAAAJ&citation_for_view=DRmYWIYAAAAJ:Zph67rFs4hoC",
+    theme: "access",
+    orbitiq: false,
+  },
+  {
+    year: 2018,
+    title: "Anthropometric Parameters for Forecasting Dyslipidemia in Young Adults",
+    authors: "Rai, S. et al.",
+    venue: "Medical Analytics",
+    href: "https://scholar.google.com/citations?user=DRmYWIYAAAAJ&citation_for_view=DRmYWIYAAAAJ:hqOjcs7Dif8UC",
+    theme: "health",
+    orbitiq: false,
+  },
+];
+
+export const BOOKS = [
+  {
+    n: "I",
+    title: "Stochastic Minds",
+    subtitle: "Math, Models, and the Beautiful Chaos of Getting It Almost Right",
+    desc: "On the probabilistic mathematics beneath intelligence: why noise, approximation and being “almost right” are features, not failures, of every learning system.",
+    tags: ["Probability", "Machine Learning", "Philosophy of Math"],
+    href: "https://www.amazon.com/Stochastic-Minds-Beautiful-Getting-Intelligence/dp/B0GQM2DG96",
+    cover: "/school/books/stochastic-minds.jpg",
+    tone: "#e9dcc4",
+  },
+  {
+    n: "II",
+    title: "Stochastic Futures",
+    subtitle: "Agents, AGI, and the Mathematics of Control",
+    desc: "A mathematical treatment of autonomous agents and AGI trajectories, and the control theory required to steer intelligent systems we do not fully understand.",
+    tags: ["AGI", "Control Theory", "Autonomous Agents"],
+    href: "https://www.amazon.com/Stochastic-Futures-Mathematics-Control-Intelligence/dp/B0GQGHQTHB",
+    cover: "/school/books/stochastic-futures.jpg",
+    tone: "#8a2f24",
+  },
+  {
+    n: "III",
+    title: "The Fixed Point",
+    subtitle: "How Metacognition Generates Thought and Builds the Self",
+    desc: "A theory of mind in which recursive self-reference, a cognitive fixed point, gives rise to thought, awareness and the emergent sense of a self.",
+    tags: ["Metacognition", "Consciousness", "Cognitive Science"],
+    href: "https://www.amazon.com/dp/B0H2Y3JHWD",
+    cover: "/school/books/fixed-point.jpg",
+    tone: "#1b1830",
+  },
+  {
+    n: "IV",
+    title: "The Cascade",
+    subtitle: "A Network Science Autopsy of History’s Most Enigmatic Collapse",
+    desc: "Complex-systems forensics applied to one of history’s most mysterious societal collapses, reconstructing how cascading failures propagate through a network.",
+    tags: ["Network Science", "Complex Systems", "History"],
+    href: "https://www.amazon.com/Cascade-Network-Historys-Enigmatic-Collapse/dp/B0H2XRBHPD",
+    cover: "/school/books/the-cascade.jpg",
+    tone: "#3a1a10",
+  },
+  {
+    n: "V",
+    title: "Agentic AI from First Principles",
+    subtitle: "Design, Build, and Deploy Autonomous AI Systems That Work in Production",
+    desc: "A builder’s guide to agentic AI: how autonomous systems plan, use tools, remember and recover, and how to engineer, evaluate and deploy them so they hold up in production.",
+    tags: ["Agentic AI", "AI Engineering", "Production Systems"],
+    href: "https://www.amazon.com/Agentic-First-Principles-Naveen-Shetty/dp/B0HL9JXTVJ",
+    cover: "/school/books/agentic-first-principles.jpg",
+    tone: "#e8a23a",
+  },
+];
+export const BOOK_AUTHOR = "Shetty Nihal Naveen";
+
+/** OrbitIQ Labs research papers with the summaries published on the parent site. */
+export const FEATURED_PAPERS = [
+  {
+    ref: "P.01",
+    title: "A Geometric Analysis of Quantum-Inspired Local Tensor Regression",
+    venue: "Research Square · Preprint · 2025",
+    desc: "Formal proofs of convergence and computational tractability for a quantum-inspired local tensor-regression method, analysed through the lens of differential geometry.",
+    tags: ["Quantum-inspired ML", "Tensor methods", "Convergence proofs"],
+    href: "https://www.researchsquare.com/article/rs-7917214/v1",
+  },
+  {
+    ref: "P.02",
+    title: "AMODO-EO: Adaptive Objective Discovery in Multi-Objective Drug Optimization",
+    venue: "ChemRxiv · 2025",
+    desc: "A framework that discovers optimisation objectives adaptively during multi-objective drug design, rather than fixing them in advance, improving the search for molecular candidates.",
+    tags: ["Drug discovery", "Multi-objective optimisation", "Cheminformatics"],
+    href: "https://chemrxiv.org/doi/full/10.26434/chemrxiv-2025-rjhxn",
+  },
+  {
+    ref: "P.03",
+    title:
+      "Transformer-Augmented Deep RL for Fault-Tolerant Autonomous Navigation in Aerospace Robotics",
+    venue: "INJOERE · 2024",
+    desc: "Combines transformer architectures with deep reinforcement learning for resilient, fault-tolerant autonomous navigation of aerospace robotic systems under component failure.",
+    tags: ["Reinforcement learning", "Transformers", "Aerospace robotics"],
+    href: "https://injoere.com/index.php/injoere/article/view/1185",
+  },
+];
+
+/** System specs as published on the parent research page. */
+export interface Metric {
+  label: string;
+  value: number;
+  prefix?: string;
+  suffix?: string;
+}
+export const SYSTEM_SPECS: {
+  name: string;
+  status: string;
+  tagline: string;
+  art: string;
+  logo: string;
+  metrics: Metric[];
+  capabilities: string[];
+  href: string;
+}[] = [
+  {
+    name: "Morbius",
+    status: "Live",
+    tagline: "An AI co-scientist for autonomous scientific discovery",
+    art: "/paintings/greek-scholar-bg.jpg",
+    logo: "/school/systems/morbius.png",
+    metrics: [
+      { label: "Scientific workflows", value: 326 },
+      { label: "Disciplines covered", value: 22 },
+      { label: "File formats", value: 60, suffix: "+" },
+    ],
+    capabilities: [
+      "Hypothesis generation across many papers at once",
+      "Multi-hop knowledge synthesis with persistent memory",
+      "Literature → hypothesis → experiment → publication",
+      "Outputs as papers, slides, posters, flashcards and podcasts",
+    ],
+    href: "/morbius",
+  },
+  {
+    name: "Prometheus",
+    status: "In Beta",
+    tagline: "Agentic research system for deep literature analysis",
+    art: "/paintings/interlude-prometheus.jpg",
+    logo: "/school/systems/prometheus.png",
+    metrics: [
+      { label: "Papers analysed", value: 2.4, suffix: "M+" },
+      { label: "Insight precision", value: 91, suffix: "%" },
+      { label: "Time saved vs manual", value: 85, suffix: "%" },
+    ],
+    capabilities: [
+      "Cross-disciplinary literature synthesis",
+      "Causal mechanism extraction from papers",
+      "Research-gap identification and proposals",
+      "Citation-network analysis and relevance ranking",
+    ],
+    href: "/prometheus",
+  },
+  {
+    name: "Parallax",
+    status: "In Beta",
+    tagline: "Quantitative research and portfolio optimisation under uncertainty",
+    art: "/paintings/ariadne-thread.jpg",
+    logo: "/school/systems/parallax.png",
+    metrics: [
+      { label: "Sharpe ratio (backtest)", value: 2.14 },
+      { label: "Drawdown control", value: 12, prefix: "< ", suffix: "%" },
+      { label: "Signal latency", value: 50, prefix: "< ", suffix: "ms" },
+    ],
+    capabilities: [
+      "Causal inference from market and economic data",
+      "Multi-horizon portfolio optimisation",
+      "Risk decomposition and attribution",
+      "Scenario generation and stress testing",
+    ],
+    href: "/parallax",
+  },
+  {
+    name: "Aethel",
+    status: "Under Development",
+    tagline: "A foundation model built to reason like a scientist",
+    art: "/paintings/aethel-hero.jpg",
+    logo: "/school/systems/aethel.png",
+    metrics: [
+      { label: "Scientific domains", value: 5 },
+      { label: "Modalities", value: 6 },
+      { label: "Active parameters", value: 22, prefix: "~", suffix: "B" },
+    ],
+    capabilities: [
+      "Molecules, sequences, images and text in one model",
+      "Iterative loop: propose → observe → reason → revise",
+      "Expert routing across five scientific domains",
+      "Mixture-of-Experts architecture",
+    ],
+    href: "/aethel",
+  },
+];
+
+/** Research news from the parent newsroom (pages live on the parent site). */
+export const PARENT_NEWS = [
+  {
+    date: "August 2026",
+    category: "Autonomous discovery",
+    title: "Autonomous AI Labs Are Compressing Drug Discovery Timelines From Years to Months",
+    image: "/paintings/news-autonomous-labs.jpg",
+    href: "/news/autonomous-drug-discovery",
+  },
+  {
+    date: "August 2026",
+    category: "Foundation models",
+    title:
+      "Multimodal Foundation Models Move From Narrow Tools to General-Purpose Scientific Reasoning Systems",
+    image: "/paintings/news-foundation-models.jpg",
+    href: "/news/multimodal-foundation-models-science",
+  },
+  {
+    date: "August 2026",
+    category: "Agentic systems",
+    title: "Long-Horizon Reasoning Is Still Agentic AI’s Hardest Problem",
+    image: "/paintings/news-agentic-reasoning.jpg",
+    href: "/news/agentic-long-horizon-reasoning",
+  },
+  {
+    date: "August 2026",
+    category: "Quantitative research",
+    title: "Causal Inference Emerges as Quant Finance’s Next Frontier for Factor Investing",
+    image: "/paintings/news-causal-finance.jpg",
+    href: "/news/causal-inference-quant-finance",
+  },
+];

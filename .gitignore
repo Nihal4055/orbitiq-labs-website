@@ -30,3 +30,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# raw image/video originals (large)
+src/school/assets/slots/_originals/
