@@ -84,7 +84,7 @@ function PublicationPage() {
                   </ul>
                 ) : (
                   <div className="sc-empty" style={{ marginTop: "1rem" }}>
-                    <p style={{ margin: 0 }}>No issues have been published yet.</p>
+                    <p style={{ margin: 0 }}>Issues are published through the cohort season.</p>
                   </div>
                 )}
               </div>
@@ -99,7 +99,7 @@ function PublicationPage() {
               <div style={{ marginTop: "3rem" }}>
                 <Notice>
                   {e.slug === "student-edition"
-                    ? "Student contributions will be invited once cohorts begin, through editorial review."
+                    ? "Learners contribute through editorial review, from the founding cohort onwards."
                     : "Contributor guidelines are shared with learners and mentors on request."}
                 </Notice>
               </div>

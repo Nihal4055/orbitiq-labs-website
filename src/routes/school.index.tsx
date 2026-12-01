@@ -29,7 +29,6 @@ import { ParallaxBand } from "@/school/components/Interactive";
 import { DivisionList, FounderFeature, DeepTechWork } from "@/school/components/Sections";
 import type { MediaKey } from "@/school/content/media";
 import { STORIES } from "@/school/content/visual";
-import { PartnerEngine } from "@/school/components/PartnerEngine";
 import { HomeHero } from "@/school/components/HomeHero";
 import { EventReel } from "@/school/components/EventReel";
 import { Newsroom } from "@/school/components/Newsroom";
@@ -51,7 +50,7 @@ export const Route = createFileRoute("/school/")({
   head: () =>
     seo(
       SCHOOL.name,
-      "A multidisciplinary educational initiative of OrbitIQ Labs. Five academic divisions and 13 professional programmes connecting learning, building, research and real-world application.",
+      "A multidisciplinary educational initiative of OrbitIQ Labs. Five academic divisions and 15 professional programmes connecting learning, building, research and real-world application.",
     ),
   component: Home,
 });
@@ -130,8 +129,6 @@ function Home() {
         </div>
       </section>
 
-      {/* ── Industry partner studio ── */}
-      <PartnerEngine />
 
       {/* ── Story reels ── */}
       <section className="sc-section sc-light" id="stories">
@@ -303,7 +300,7 @@ function Home() {
             }
             lead="Academic leaders, research scientists and engineers from industry who teach from their own work and mentor every partner project."
           >
-            <ArrowLink href="/school/faculty">Faculty & mentors</ArrowLink>
+            <ArrowLink href="/school/about#leadership">Leadership</ArrowLink>
           </SectionHead>
           <FacultyWall five people={PROFILES.filter((p) => p.status === "verified")} />
         </div>

@@ -19,18 +19,21 @@ const pad = (n: number) => String(n).padStart(2, "0");
 const viewable = (d: InstitutionDoc) => Boolean(d.file || d.page);
 /** Board columns, by what a reader can do today. */
 const COLS = [
-  {    id: "read",
+  {
+    id: "read",
     title: "Programmes & admissions",
     note: "Prospectus, catalogue, admissions and the student handbook.",
     test: (d: InstitutionDoc) =>
       /Brochures|Admissions|Programme Guidelines|Handbook/.test(d.category),
   },
-  {    id: "prep",
+  {
+    id: "prep",
     title: "Policies & terms",
     note: "Academic integrity, assessment, privacy and terms.",
     test: (d: InstitutionDoc) => /Policies|Terms/.test(d.category),
   },
-  {    id: "later",
+  {
+    id: "later",
     title: "Reports & reviews",
     note: "Research, institutional and annual reporting, and publications.",
     test: (d: InstitutionDoc) => /Report|Review|Publications/.test(d.category),
@@ -76,8 +79,8 @@ export function ReportsHero() {
             </span>
           </h1>
           <p className="rp-hero__lead">
-            Documents that describe how the school works. Downloads appear only when a final file
-            exists.
+            Every document that describes how the school works, from the prospectus to policies,
+            ready to read or download as a PDF.
           </p>
           <div className="rp-hero__btns">
             <SLink href="#library" className="sc-btn sc-btn--primary">
@@ -168,9 +171,7 @@ function Folder({ d, i, dim }: { d: InstitutionDoc; i: number; dim: boolean }) {
         ) : (
           <span className="rp-doc__soon">On request</span>
         )}
-        <span className={`rp-doc__stamp is-${d.status}`}>
-          PDF
-        </span>
+        <span className={`rp-doc__stamp is-${d.status}`}>PDF</span>
       </div>
     </article>
   );
@@ -249,7 +250,7 @@ export function MagazineRack() {
               <small>OrbitIQ Labs School · {e.kind}</small>
               <b>{e.title}</b>
             </span>
-            <span className="rp-mag__issue">No issues yet</span>
+            <span className="rp-mag__issue">Current issue</span>
           </span>
           <span className="rp-mag__meta">
             <em>{e.cadence}</em>
@@ -282,9 +283,8 @@ export function PublishedStrip() {
           <b>{BOOKS.length}</b> books and <b>{PAPERS.length}</b> papers, <em>already published.</em>
         </h2>
         <p className="ac-muted is-light">
-          The school’s own documents are still being written. The research record of OrbitIQ Labs
-          and school faculty is not: books by the founder and papers by the lab and by Dr Shamantha
-          Rai.
+          Alongside the school’s own documents sits the research record of OrbitIQ Labs and school
+          faculty: books by the founder and papers by the lab and by Dr Shamantha Rai.
         </p>
         <SLink href="/school/research#record" className="sc-btn sc-btn--primary">
           Explore the record <ArrowUpRight aria-hidden />

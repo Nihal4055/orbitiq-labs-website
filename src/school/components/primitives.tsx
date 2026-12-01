@@ -547,7 +547,7 @@ export function useReducedMotion() {
   return reduced;
 }
 
-export function formatDate(iso?: string, fallback = "Founding-cohort season") {
+export function formatDate(iso?: string, fallback = "From January 2027") {
   if (!iso) return fallback;
   return new Date(iso).toLocaleDateString("en-GB", {
     day: "numeric",

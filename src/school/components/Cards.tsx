@@ -173,7 +173,7 @@ export function EventRow({ e }: { e: SchoolEvent }) {
   return (
     <article className="sc-ecard">
       <div className="sc-ecard__date">
-        {e.date ? formatDate(e.date) : "Date TBA"}
+        {e.date ? formatDate(e.date) : "From January 2027"}
         <small>{STATUS_LABEL[e.status]}</small>
       </div>
       <div className="sc-ecard__media">

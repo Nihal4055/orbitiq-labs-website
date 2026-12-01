@@ -44,9 +44,42 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
+/**
+ * School domain. When the request host is listed in SCHOOL_HOSTS (comma-separated,
+ * e.g. "orbitiqschool.com,www.orbitiqschool.com"), the site behaves as the school's
+ * own website: "/" and every parent-company page redirect to /school, and robots.txt,
+ * sitemap.xml and llms.txt describe only the school.
+ */
+const SCHOOL_HOSTS = ((typeof process !== "undefined" ? process.env.SCHOOL_HOSTS : undefined) ?? "")
+  .split(",")
+  .map((h) => h.trim().toLowerCase())
+  .filter(Boolean);
+const PASS =
+  /^\/(school|assets|_build|_server|logos|paintings|sakuga-vfx|favicon)|\.[a-z0-9]{2,5}$/i;
+async function schoolDomain(request: Request): Promise<Response | null> {
+  const url = new URL(request.url);
+  const host = (request.headers.get("x-forwarded-host") ?? url.host).split(":")[0].toLowerCase();
+  if (!SCHOOL_HOSTS.includes(host)) return null;
+  const origin = `https://${host}`;
+  const { robotsTxt, sitemapXml, llmsTxt } = await import("./school/lib/siteFiles");
+  const text = (body: string, type: string) =>
+    new Response(body, {
+      headers: {
+        "content-type": `${type}; charset=utf-8`,
+        "cache-control": "public, max-age=3600",
+      },
+    });
+  if (url.pathname === "/robots.txt") return text(robotsTxt(origin), "text/plain");
+  if (url.pathname === "/sitemap.xml") return text(sitemapXml(origin), "application/xml");
+  if (url.pathname === "/llms.txt") return text(llmsTxt(origin), "text/plain");
+  if (!PASS.test(url.pathname)) return Response.redirect(`${origin}/school`, 301);
+  return null;
+}
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      const school = await schoolDomain(request);
+      if (school) return school;
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return await normalizeCatastrophicSsrResponse(response);

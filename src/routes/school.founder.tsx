@@ -132,7 +132,7 @@ function Founder() {
           </>
         }
         lead="The leadership team brings together research, academia and industry."
-        primary={{ label: "Faculty & mentors", href: "/school/faculty" }}
+        primary={{ label: "Explore programmes", href: "/school/academics" }}
         secondary={{ label: "About the school", href: "/school/about" }}
       />
     </>

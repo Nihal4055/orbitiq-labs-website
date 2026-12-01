@@ -14,6 +14,9 @@ import { CompBioBiomedPage } from "@/school/programmes/P10CompBioBiomed";
 import { ExecAILeadershipPage } from "@/school/programmes/P11ExecAILeadership";
 import { AIEngineeringPage } from "@/school/programmes/P12AIEngineering";
 import { DataDecisionPage } from "@/school/programmes/P13DataDecision";
+import { BusinessEconFintechPage } from "@/school/programmes/P14BusinessEconFintech";
+import { ProductManagementAIPage } from "@/school/programmes/P15ProductManagementAI";
+import { BrochureSection } from "@/school/components/Brochure";
 import { LegacyProgrammePage } from "@/school/components/programme/LegacyProgrammePage";
 import { ScienceInnovationPage } from "@/school/programmes/P01ScienceInnovation";
 
@@ -41,6 +44,8 @@ export const Route = createFileRoute("/school/programmes/$slug")({
  * own sections and stylesheet. Programmes not yet rebuilt use the original page.
  */
 const DEDICATED: Record<string, ComponentType> = {
+  "launchpad-business-economics-financial-technology": BusinessEconFintechPage,
+  "pg-product-management-ai": ProductManagementAIPage,
   "prof-data-analytics-decision-intelligence": DataDecisionPage,
   "prof-ai-engineering-application-development": AIEngineeringPage,
   "exec-ai-leadership-digital-transformation": ExecAILeadershipPage,
@@ -59,5 +64,10 @@ const DEDICATED: Record<string, ComponentType> = {
 function ProgrammePage() {
   const { slug } = Route.useLoaderData();
   const Page = DEDICATED[slug];
-  return Page ? <Page /> : <LegacyProgrammePage slug={slug} />;
+  return (
+    <>
+      {Page ? <Page /> : <LegacyProgrammePage slug={slug} />}
+      <BrochureSection slug={slug} />
+    </>
+  );
 }

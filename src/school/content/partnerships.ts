@@ -124,7 +124,7 @@ export const MILESTONES: {
   {
     label: "The school",
     title: "Founding-cohort applications open",
-    body: "OrbitIQ Labs School of Applied Intelligence & Research opens five divisions and 13 programmes, each with live industry-partner projects.",
+    body: "OrbitIQ Labs School of Applied Intelligence & Research opens five divisions and 15 programmes, each with live industry-partner projects.",
     status: "verified",
   },
 ];

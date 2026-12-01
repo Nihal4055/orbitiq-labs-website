@@ -106,7 +106,7 @@ export function AdmissionsHero() {
                 </li>
               ))}
             </ul>
-            <p>We will write to you when your programme’s first intake opens.</p>
+            <p>Admissions will reply with your next steps. The first cohort starts on 1 January 2027.</p>
           </article>
           <div className="ad-env__front" aria-hidden>
             <svg viewBox="0 0 400 260" preserveAspectRatio="none">
@@ -379,7 +379,7 @@ export function FeesCalendar() {
       <article className="ad-cal" id="calendar">
         <span className="ab-label">Admissions calendar</span>
         <h3>
-          Cohorts start <em>through the year.</em>
+          First cohort starts <em>1 January 2027.</em>
         </h3>
         <div className="ad-cal__grid" aria-hidden>
           {MONTHS.map((m, i) => (
@@ -390,7 +390,7 @@ export function FeesCalendar() {
               <i />
             </span>
           ))}
-          <b className="ad-cal__stamp">TBA</b>
+          <b className="ad-cal__stamp">1 Jan 2027</b>
         </div>
         <p>{ACADEMIC_CALENDAR.text}</p>
       </article>

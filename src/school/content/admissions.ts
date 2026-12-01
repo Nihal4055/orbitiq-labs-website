@@ -2,7 +2,7 @@ import type { FAQItem, Status } from "./types";
 
 export const ADMISSIONS_STATUS = {
   status: "verified" as Status,
-  headline: "Applications are open for the founding cohort.",
+  headline: "Applications are open for the founding cohort, starting 1 January 2027.",
   body: "Every programme runs in a 4-month and a 12-month format. Founding-cohort learners pay an inaugural fee and work on live projects with our industry partners from the first month.",
 };
 
@@ -94,13 +94,13 @@ export const SCHOLARSHIPS = {
 
 export const ACADEMIC_CALENDAR = {
   status: "verified" as Status,
-  text: "Programmes run in cohorts with fixed start dates. Your cohort calendar, session times and partner-project schedule are shared at enrolment.",
+  text: "The founding cohort starts on 1 January 2027. Your cohort calendar, session times and partner-project schedule are shared at enrolment.",
 };
 
 export const ADMISSIONS_FAQ: FAQItem[] = [
   {
     q: "When do applications open?",
-    a: "Applications for the founding cohort are open now. Apply through the form on this page and admissions will confirm your cohort start date.",
+    a: "Applications for the founding cohort are open now. The first cohort starts on 1 January 2027.",
   },
   {
     q: "Are the programmes degrees?",
@@ -128,6 +128,6 @@ export const ADMISSIONS_FAQ: FAQItem[] = [
   },
   {
     q: "How do I contact admissions?",
-    a: "Use the enquiry form on this page, or email support@orbitiqlabs.space.",
+    a: "Use the enquiry form on this page, or email admissions@orbitiqlabs.space.",
   },
 ];

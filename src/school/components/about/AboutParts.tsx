@@ -327,7 +327,6 @@ export function VisionMission({ vision, mission }: { vision: string; mission: st
             accent={["transform", "creation", "inquiry", "application"]}
           />
         </div>
-        
       </div>
     </section>
   );
@@ -405,7 +404,7 @@ export function PrincipleFan({ items }: { items: { n: string; title: string; bod
 
 /* ═════════ 5 · Online model: photos pop in with the model stamped on them ═════════ */
 export function ModelCollage({ items }: { items: { title: string; body: string }[] }) {
-  const [ref, seen] = useSeen<HTMLDivElement>();  // Each card has its own supplied image; the first card plays its film continuously.
+  const [ref, seen] = useSeen<HTMLDivElement>(); // Each card has its own supplied image; the first card plays its film continuously.
   const photos = [
     "Live-instructor-led sessions",
     "Structured-online-learning",
@@ -580,7 +579,9 @@ export function FounderBlock({
   const [ref, seen] = useSeen<HTMLElement>();
   return (
     <section ref={ref} className={`ab-founder${seen ? " is-in" : ""}`} id="leadership">
-      <div className="sc-container ab-founder__grid">        <div className="ab-founder__stage abf">
+      <div className="sc-container ab-founder__grid">
+        {" "}
+        <div className="ab-founder__stage abf">
           <span className="abf-bg" aria-hidden>
             <i className="abf-mesh" />
             <i className="abf-grid" />
@@ -599,15 +600,15 @@ export function FounderBlock({
             Building a different future <em>for applied education.</em>
           </h2>
           <blockquote>{lead}</blockquote>
-          
           <div className="ab-founder__btns">
             <SLink href="/school/founder" className="sc-btn sc-btn--primary">
               Read the full message <ArrowRight aria-hidden />
+            </SLink>{" "}
+            <SLink href="/school/academics" className="sc-btn sc-btn--ghost">
+              Explore programmes <ArrowRight aria-hidden />
             </SLink>
-            <SLink href="/school/faculty" className="sc-btn sc-btn--ghost">
-              Faculty & mentors <ArrowRight aria-hidden />
-            </SLink>
-          </div>          <p className="ab-founder__note" id="advisory">
+          </div>{" "}
+          <p className="ab-founder__note" id="advisory">
             {note}
           </p>
         </div>
@@ -657,7 +658,8 @@ export function DepthGallery() {
 /* ═════════ 10 · Milestones: a thread that draws down through the record ═════════ */
 export function MilestoneThread({
   items,
-}: {  items: { label: string; title: string; body: string; logo?: string }[];
+}: {
+  items: { label: string; title: string; body: string; logo?: string }[];
 }) {
   const ref = useRef<HTMLOListElement>(null);
   const p = usePassProgress(ref);
@@ -665,9 +667,12 @@ export function MilestoneThread({
   return (
     <ol ref={ref} className="ab-mile" style={{ ["--draw" as string]: draw.toFixed(3) }}>
       {items.map((m, i) => (
-        <li key={m.title} className={draw > i / items.length ? "is-on" : undefined}>          <i aria-hidden />
+        <li key={m.title} className={draw > i / items.length ? "is-on" : undefined}>
+          {" "}
+          <i aria-hidden />
           <span>{m.label}</span>
-          {m.logo ? (            <span className={`ab-mile__logo${m.logo.includes("/systems/") ? " is-dark" : ""}`}>
+          {m.logo ? (
+            <span className={`ab-mile__logo${m.logo.includes("/systems/") ? " is-dark" : ""}`}>
               <img src={m.logo} alt="" loading="lazy" />
             </span>
           ) : null}

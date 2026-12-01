@@ -1,3 +1,4 @@
+import { slotImage } from "../../content/slots";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { EVENTS, EVENT_CATEGORIES, type EventCategory } from "../../content/events";
@@ -106,7 +107,7 @@ export function EventsHero() {
                 <li key={e.slug} style={{ ["--i" as string]: i }}>
                   <b>{pad(i + 1)}</b>
                   <span>{e.kicker}</span>
-                  <small>Date TBA</small>
+                  <small>From Jan 2027</small>
                 </li>
               ))}
             </ul>
@@ -170,8 +171,7 @@ export function TicketProgramme() {
               <em>{e.format}</em>
             </span>
             <span className="ev-tix__stub">
-              <small>Admit one</small>
-              <b>TBA</b>
+              <small>Admit one</small>              <b>2027</b>
               <span>Founding-cohort season</span>
               <ArrowUpRight aria-hidden />
             </span>
@@ -265,19 +265,12 @@ export function FilmArchive() {
       <div className="ev-film__strip" aria-hidden>
         {Array.from({ length: 8 }, (_, i) => (
           <span key={i} className="ev-film__frame" style={{ ["--i" as string]: i }}>
+            {slotImage(`archive${i + 1}`) ? (
+              <img src={slotImage(`archive${i + 1}`)} alt="" loading="lazy" />
+            ) : null}
             <small>{pad(i + 1)}</small>
           </span>
         ))}
-      </div>
-      <div className="ev-film__msg">
-        {PAST.length ? (
-          <p>{PAST.length} past events.</p>
-        ) : (
-          <>
-            <h3>No events have taken place yet.</h3>
-            <p>Recordings and galleries from past events will be archived here.</p>
-          </>
-        )}
       </div>
     </div>
   );

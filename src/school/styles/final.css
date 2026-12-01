@@ -308,7 +308,12 @@
   }
   .ab-sys__veil,
   .rs-dash__veil {
-    background: linear-gradient(0deg, rgba(5, 6, 10, 0.95) 35%, rgba(5, 6, 10, 0.4) 65%, transparent) !important;
+    background: linear-gradient(
+      0deg,
+      rgba(5, 6, 10, 0.95) 35%,
+      rgba(5, 6, 10, 0.4) 65%,
+      transparent
+    ) !important;
   }
 }
 /* Recognition lists with brand logos */
@@ -566,4 +571,316 @@
 }
 .rp-pub__covers img {
   width: clamp(110px, 10vw, 150px);
+}
+/* Mega menu: a glowing edge separates the dropdown from the page */
+.sc-root .sc-mega {
+  border-bottom: 0;
+}
+.sc-root .sc-mega::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #e8553a 20%,
+    #ffc94d 50%,
+    #e8553a 80%,
+    transparent
+  );
+  box-shadow:
+    0 0 12px rgba(255, 180, 90, 0.8),
+    0 0 28px rgba(232, 85, 58, 0.45);
+}
+/* Events archive: photographs in the film strip */
+.ev-film__frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 2px;
+}
+.ev-film__frame:has(img)::after {
+  display: none;
+}
+.ev-film__frame small {
+  z-index: 1;
+}
+/* ═════════ Brochure download (.br-) ═════════ */
+.br {
+  padding-block: clamp(4.5rem, 4rem + 4vw, 7.5rem);
+  color: #fff;
+  background:
+    radial-gradient(ellipse 50% 60% at 90% 10%, rgba(255, 201, 77, 0.2), transparent 70%),
+    radial-gradient(rgba(255, 255, 255, 0.06) 1.5px, transparent 1.5px) 0 0 / 22px 22px,
+    #0d0f1a;
+  scroll-margin-top: calc(var(--sc-header-h, 134px) + 1rem);
+}
+.br__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+.br__k {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #ffc94d;
+}
+.br__copy h2 {
+  margin: 1rem 0 0;
+  font-size: clamp(2.1rem, 1.2rem + 3vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.br__copy h2 em {
+  font-family: var(--sc-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: #ffc94d;
+}
+.br__copy > p {
+  margin: 1.1rem 0 0;
+  max-width: 46ch;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.75);
+}
+.br__doc {
+  position: relative;
+  height: 230px;
+  margin-top: 2rem;
+}
+.br__page {
+  position: absolute;
+  left: 8%;
+  top: 0;
+  width: 170px;
+  aspect-ratio: 3 / 4;
+  background: #fffaf0;
+  border: 2.5px solid #0a1020;
+  border-radius: 8px;
+}
+.br__page.p3 {
+  rotate: -12deg;
+  background: #ffc94d;
+}
+.br__page.p2 {
+  left: 14%;
+  rotate: -5deg;
+  background: #e8553a;
+}
+.br__page.p1 {
+  left: 20%;
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+  padding: 0.9rem;
+  color: #0a1020;
+  rotate: 4deg;
+  box-shadow: 8px 9px 0 #0a1020;
+  animation: br-float 5s ease-in-out infinite;
+}
+@keyframes br-float {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.br__page.p1 svg {
+  width: 26px;
+  height: 26px;
+  color: #e8553a;
+}
+.br__page.p1 b {
+  font-size: 0.72rem;
+  line-height: 1.25;
+}
+.br__page.p1 small {
+  font-size: 0.55rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #b5452e;
+}
+.br__page.p1 i {
+  height: 6px;
+  background: rgba(10, 16, 32, 0.15);
+  border-radius: 3px;
+}
+.br__page.p1 i.s {
+  width: 60%;
+}
+.br__form {
+  display: grid;
+  gap: 0.9rem;
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  color: #0a1020;
+  background: #fffaf0;
+  border: 2.5px solid #0a1020;
+  border-radius: 22px;
+  box-shadow: 12px 14px 0 #e8553a;
+}
+.br__form label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.br__form input,
+.br__form select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.7rem 0.9rem;
+  font: inherit;
+  font-size: 1rem;
+  color: #0a1020;
+  background: #fff;
+  border: 2px solid #0a1020;
+  border-radius: 12px;
+}
+.br__form input:focus,
+.br__form select:focus {
+  outline: 3px solid #ffc94d;
+  outline-offset: 1px;
+}
+.br__form .is-err input,
+.br__form .is-err select {
+  border-color: #c2321a;
+}
+.br__form label small {
+  color: #c2321a;
+  font-weight: 600;
+}
+.br__form .sc-btn {
+  justify-self: start;
+  margin-top: 0.3rem;
+}
+.br__fine {
+  margin: 0;
+  font-size: 0.75rem;
+  color: #6b7080;
+}
+.br__done {
+  display: grid;
+  gap: 0.6rem;
+  justify-items: start;
+}
+.br__done > svg {
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  background: #6fe0a8;
+  border: 2.5px solid #0a1020;
+  border-radius: 12px;
+}
+.br__done b {
+  font-size: 1.4rem;
+}
+.br__done p {
+  margin: 0;
+  color: #4c5164;
+}
+@media (max-width: 900px) {
+  .br__grid {
+    grid-template-columns: 1fr;
+  }
+  .br__doc {
+    height: 200px;
+  }
+}
+/* School 404 */
+.sc-404 {
+  min-height: 80vh;
+  display: grid;
+  align-items: center;
+  padding: calc(var(--sc-header-h, 134px) + 3rem) 0 5rem;
+  color: #fff;
+  text-align: center;
+  background:
+    radial-gradient(ellipse 50% 50% at 50% 30%, rgba(232, 85, 58, 0.25), transparent 70%),
+    radial-gradient(rgba(255, 255, 255, 0.06) 1.5px, transparent 1.5px) 0 0 / 24px 24px,
+    #0b0c11;
+}
+.sc-404__in {
+  display: grid;
+  justify-items: center;
+  gap: 1.2rem;
+}
+.sc-404__code {
+  font-size: clamp(6rem, 3rem + 14vw, 14rem);
+  font-weight: 700;
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+}
+.sc-404__code i {
+  font-family: var(--sc-serif);
+  font-weight: 400;
+  color: #ffc94d;
+  display: inline-block;
+  animation: sy-spin 12s linear infinite;
+}
+.sc-404 h1 {
+  margin: 0;
+  font-size: clamp(2rem, 1.2rem + 3vw, 3.6rem);
+  letter-spacing: -0.04em;
+}
+.sc-404 h1 em {
+  font-family: var(--sc-serif);
+  font-weight: 400;
+  color: #ffb27a;
+}
+.sc-404 p {
+  max-width: 46ch;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.72);
+}
+.sc-404__btns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7rem;
+}
+.sc-404 .sc-btn--ghost {
+  color: #fff;
+}
+@keyframes sy-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+/* Mobile: form fields fill the card */
+@media (max-width: 700px) {
+  .sc-root sakuga-input,
+  .sc-root sakuga-select,
+  .sc-root .sc-form sakuga-input,
+  .sc-root .sc-form select,
+  .sc-root .sc-form input,
+  .sc-root .sc-form textarea {
+    display: block;
+    width: 100% !important;
+    max-width: 100%;
+  }
+  .sc-root .sc-form__row,
+  .sc-root .sc-form__grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+@media (max-width: 640px) {
+  .sc-reclist li {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .sc-root .sc-foot form,
+  .sc-root .sc-newsletter,
+  .sc-root .sc-newsletter sakuga-input,
+  .sc-root .sc-foot sakuga-input {
+    width: 100%;
+    max-width: 100%;
+  }
 }

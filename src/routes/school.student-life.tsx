@@ -190,8 +190,8 @@ function StudentLife() {
               Life in <em>the cohort.</em>
             </h2>
             <p className="ac-muted is-light">
-              Snapshots from the OrbitIQ Labs office and the people around the school. Learner
-              moments will join them once cohorts begin.
+              Snapshots from the OrbitIQ Labs office and the people around the school, from
+              studio days to partner reviews.
             </p>
             <SLink href="/school/admissions#enquire" className="sc-btn sc-btn--primary">
               Apply now <ArrowRight aria-hidden />

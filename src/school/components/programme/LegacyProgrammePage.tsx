@@ -304,7 +304,7 @@ export function LegacyProgrammePage({ slug }: { slug: string }) {
                 style={{ marginTop: "1rem", display: "flex", alignItems: "center", gap: "0.75rem" }}
               >
                 <StatusTag status="verified" label="Curriculum" />
-                <SakugaHint text="Module content and sequencing will be finalised with faculty before the first intake." />
+                <SakugaHint text="Each module ends in a live partner brief, reviewed by your mentor." />
               </p>
             </Reveal>
           </div>

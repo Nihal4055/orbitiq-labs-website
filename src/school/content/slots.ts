@@ -27,7 +27,14 @@ const index = (files: Record<string, string>) => {
   }
   return out;
 };
+const docFiles = import.meta.glob("../assets/slots/*.pdf", {
+  eager: true,
+  query: "?url",
+  import: "default",
+}) as Record<string, string>;
 const IMAGES = index(imageFiles);
+const DOCS = index(docFiles);
+export const slotDoc = (id: string): string | undefined => DOCS[id];
 const VIDEOS = index(videoFiles);
 
 export const slotImage = (id: string): string | undefined => IMAGES[id];

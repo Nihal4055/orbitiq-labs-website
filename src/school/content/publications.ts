@@ -118,7 +118,7 @@ const DOC_LIST: InstitutionDoc[] = [
     id: "prospectus",
     title: "School Prospectus",
     category: "Programme Brochures",
-    description: "An overview of the school, its five divisions and its 13 programmes.",
+    description: "An overview of the school, its five divisions and its 15 programmes.",
     status: "forthcoming",
   },
   {

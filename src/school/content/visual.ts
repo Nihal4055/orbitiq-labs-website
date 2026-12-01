@@ -424,11 +424,11 @@ export const SOCIAL_POSTS: SocialPost[] = [
     slot: sd(
       "post-school-announcement",
       "School announcement graphic",
-      "Square social graphic: the school logo, ‘Five divisions · 13 programmes’ and the tagline.",
+      "Square social graphic: the school logo, ‘Five divisions · 15 programmes’ and the tagline.",
       "1:1",
       "Social feed post",
     ),
-    text: "Introducing OrbitIQ Labs School of Applied Intelligence & Research. Five divisions, 13 professional programmes, one idea: learners should be able to investigate, build and apply what they study.",
+    text: "Introducing OrbitIQ Labs School of Applied Intelligence & Research. Five divisions, 15 professional programmes, one idea: learners should be able to investigate, build and apply what they study.",
     tags: ["#AppliedIntelligence"],
   },
   {
@@ -888,7 +888,7 @@ export const TICKER = [
     href: "/school/events#frontier-forum",
   },
   {
-    text: "13 programmes, from school learners to the executive suite",
+    text: "15 programmes, from school learners to the executive suite",
     href: "/school/academics#catalogue",
   },
   { text: "Project Aethel: architecture and training design complete", href: "/aethel" },

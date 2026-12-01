@@ -91,16 +91,14 @@ export function SchoolHeader() {
               <ul>
                 {MAIN_NAV.map((m) => (
                   <li key={m.id} onMouseEnter={() => open(m.id)}>
-                    <button
-                      type="button"
+                    <SLink
+                      href={m.href}
                       className={`sc-nav__trigger ${currentTop === m.id && !openId ? "is-current" : ""}`}
-                      aria-expanded={openId === m.id}
-                      aria-controls="sc-mega"
-                      onClick={() => setOpenId(openId === m.id ? null : m.id)}
+                      onClick={() => setOpenId(null)}
                       onFocus={() => open(m.id)}
                     >
                       {m.label}
-                    </button>
+                    </SLink>
                   </li>
                 ))}
               </ul>

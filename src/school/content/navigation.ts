@@ -30,7 +30,9 @@ export const UTILITY_NAV = [
   { label: "Contact", href: `${B}/contact` },
 ];
 
-export const MAIN_NAV: MegaMenu[] = [
+/** Set to true to show the Faculty page and its menu again. */
+export const SHOW_FACULTY = false;
+const ALL_NAV: MegaMenu[] = [
   {
     id: "about",
     label: "About Us",
@@ -109,7 +111,7 @@ export const MAIN_NAV: MegaMenu[] = [
     label: "Academics",
     href: `${B}/academics`,
     intro:
-      "Five divisions and 13 professional programmes, from school learners to the executive suite.",
+      "Five divisions and 15 professional programmes, from school learners to the executive suite.",
     left: [
       {
         label: "FutureLab",
@@ -291,8 +293,7 @@ export const MAIN_NAV: MegaMenu[] = [
     id: "admissions",
     label: "Admissions",
     href: `${B}/admissions`,
-    intro:
-      "Founding-cohort applications are open. 4 months ₹2,850 · 12 months ₹7,500.",
+    intro: "Founding-cohort applications are open. 4 months ₹2,850 · 12 months ₹7,500.",
     left: [
       { label: "Apply to OrbitIQ", href: `${B}/admissions#apply`, image: "pathway" },
       { label: "Programme Catalogue", href: `${B}/academics#catalogue`, image: "multimodal" },
@@ -337,7 +338,7 @@ export const FOOTER_COLUMNS = [
       { label: "About Us", href: `${B}/about` },
       { label: "Founder", href: `${B}/founder` },
       { label: "Learning Experience", href: `${B}/learning` },
-      { label: "Faculty & Mentors", href: `${B}/faculty` },
+      ...(SHOW_FACULTY ? [{ label: "Faculty & Mentors", href: `${B}/faculty` }] : []),
       { label: "Student Life", href: `${B}/student-life` },
       { label: "Careers", href: `${B}/careers` },
       { label: "Recognition & Milestones", href: `${B}/recognition` },
@@ -365,3 +366,4 @@ export const FOOTER_COLUMNS = [
     ],
   },
 ];
+export const MAIN_NAV = ALL_NAV.filter((m) => SHOW_FACULTY || m.id !== "faculty");

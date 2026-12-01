@@ -127,14 +127,14 @@ export function SchoolForm({
             {result.reason === "not-configured" ? (
               <>
                 <strong>We couldn’t send this online just now.</strong> To reach admissions straight away,{" "}
-                <a href={mailtoFallback(subject, values)}>email support@orbitiqlabs.space</a> with
+                <a href={mailtoFallback(subject, values)}>email admissions@orbitiqlabs.space</a> with
                 the information above.
               </>
             ) : (
               <>
                 We could not send your submission{result.message ? ` (${result.message})` : ""}.
                 Please try again, or{" "}
-                <a href={mailtoFallback(subject, values)}>email support@orbitiqlabs.space</a>.
+                <a href={mailtoFallback(subject, values)}>email admissions@orbitiqlabs.space</a>.
               </>
             )}
           </div>
@@ -510,7 +510,7 @@ export function NewsletterForm({ compact }: { compact?: boolean }) {
         ) : result && !result.ok ? (
           <span className="sc-small">
             {result.reason === "not-configured"
-              ? "We couldn’t save your address just now. Email support@orbitiqlabs.space and we’ll add you to Frontier Signals."
+              ? "We couldn’t save your address just now. Email admissions@orbitiqlabs.space and we’ll add you to Frontier Signals."
               : "We could not subscribe you just now. Please try again later."}
           </span>
         ) : null}

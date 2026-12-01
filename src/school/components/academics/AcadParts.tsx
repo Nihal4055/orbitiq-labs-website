@@ -381,7 +381,7 @@ export function AssessDeck({ items }: { items: { t: string; b: string }[] }) {
   );
 }
 
-/* ═════════ Index · Calendar: a tear-off page that keeps flipping to TBA ═════════ */
+/* ═════════ Index · Calendar: a tear-off page flipping to the first cohort date ═════════ */
 export function TearCalendar() {
   const [ref, seen] = useSeen<HTMLDivElement>();
   return (
@@ -391,13 +391,11 @@ export function TearCalendar() {
         <i />
         <i />
       </span>
-      <div className="ac-cal__page is-back">
-        <small>First intake</small>
-        <b>TBA</b>
+      <div className="ac-cal__page is-back">        <small>First cohort</small>
+        <b>1 Jan</b>
       </div>
-      <div className="ac-cal__page is-flip">
-        <small>Cohort start</small>
-        <b>Soon</b>
+      <div className="ac-cal__page is-flip">        <small>Starts</small>
+        <b>2027</b>
       </div>
     </div>
   );

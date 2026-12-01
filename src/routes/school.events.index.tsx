@@ -85,7 +85,7 @@ function Events() {
             label="Past event archive"
             title={
               <>
-                The archive <em>starts here.</em>
+                Moments <em>from the archive.</em>
               </>
             }
           />

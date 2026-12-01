@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { seo } from "@/school/lib/seo";
-import { PartnerEngine } from "@/school/components/PartnerEngine";
 import { STORIES, programmeSlot } from "@/school/content/visual";
 import { resolveSlot } from "@/school/content/slots";
 import { StoryStack } from "@/school/components/Visuals";
@@ -71,7 +70,6 @@ function Careers() {
         </div>
       </section>
 
-      <PartnerEngine tone="light" />
       <section className="ab-ivory ab-pad" id="directions">
         <div className="sc-container">
           <Head
@@ -219,7 +217,7 @@ function Careers() {
             <FlapBoard
               label="Partner roles and project openings are shared with enrolled learners first. Get in touch to hear about them."
               rows={[
-                "NO OPEN ROLES      ·  TBA",
+                "PARTNER PROJECTS   ·  JAN 2027",
                 "INTERNSHIPS        ·  SOON",
                 "RESEARCH PROJECTS  ·  SOON",
               ]}

@@ -85,7 +85,7 @@ export const ARTICLES: Article[] = [
     status: "draft",
     body: [
       {
-        p: "The school’s catalogue of 13 programmes is organised into five divisions, each designed around a stage of learning rather than a single discipline.",
+        p: "The school’s catalogue of 15 programmes is organised into five divisions, each designed around a stage of learning rather than a single discipline.",
       },
       {
         h: "Breadth with focus",

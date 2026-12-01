@@ -68,7 +68,7 @@ function Contact() {
                 An online school, <em>with a lab behind it.</em>
               </>
             }
-            aside="The school currently operates online. These photographs are of the OrbitIQ Labs office, where the organisation behind the school works. It is not a campus."
+            aside="The school currently operates online. These photographs are of the OrbitIQ Labs office, where the organisation behind the school works."
           />
           <OfficeWall />
         </div>

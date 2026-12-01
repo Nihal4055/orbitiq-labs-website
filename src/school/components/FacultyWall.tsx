@@ -28,11 +28,14 @@ const PANELS = [
 ];
 const HEIGHTS = [78, 90, 82, 94];
 /** Organisation logos (white-on-dark chip). Others fall back to the organisation name. */
-const ORG: Record<string, { logo?: string; name: string; invert?: boolean; badge?: boolean }> = {
-  founder: { logo: "/school/images/logo-nav.png", name: "OrbitIQ Labs" },
+const ORG: Record<
+  string,
+  { logo?: string; name: string; invert?: boolean; badge?: boolean; bare?: boolean }
+> = {
+  founder: { logo: slotImage("companylogo"), name: "OrbitIQ Labs", badge: true, bare: true },
   shamantha: { logo: slotImage("sahyadri_logo"), name: "Sahyadri College", badge: true },
-  karthik: { logo: "/school/logos/wipfli-badge.png", name: "Wipfli", badge: true },
-  rithvik: { logo: slotImage("novigo-logo"), name: "Novigo Solutions", badge: true },
+  karthik: { logo: "/school/logos/wipfli-badge.png", name: "Wipfli", badge: true, bare: true },
+  rithvik: { logo: slotImage("novigo-logo"), name: "Novigo Solutions", badge: true, bare: true },
   shrinidhi: { logo: slotImage("creyente-logo"), name: "Creyente Infotech", badge: true },
 };
 
@@ -79,7 +82,7 @@ export function FacultyCard({ p, i }: { p: Profile; i: number }) {
             className={`sc-fw__org${org.invert ? " is-invert" : ""}${org.badge ? " is-badge" : ""}`}
           >
             <img src={org.logo} alt={org.name} />
-            {org.badge ? <small>{org.name}</small> : null}
+            {org.badge && !org.bare ? <small>{org.name}</small> : null}
           </span>
         ) : verified && p.organisation ? (
           <span className="sc-fw__org is-text">{p.organisation}</span>

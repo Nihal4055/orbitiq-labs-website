@@ -14,6 +14,8 @@ import newsCss from "@/school/styles/news.css?url";
 import reportsCss from "@/school/styles/reports.css?url";
 import contactCss from "@/school/styles/contact.css?url";
 import p01Css from "@/school/styles/programmes/p01.css?url";
+import p15Css from "@/school/styles/programmes/p15.css?url";
+import p14Css from "@/school/styles/programmes/p14.css?url";
 import p13Css from "@/school/styles/programmes/p13.css?url";
 import p12Css from "@/school/styles/programmes/p12.css?url";
 import p11Css from "@/school/styles/programmes/p11.css?url";
@@ -60,6 +62,8 @@ export const Route = createFileRoute("/school")({
       { rel: "stylesheet", href: reportsCss },
       { rel: "stylesheet", href: contactCss },
       { rel: "stylesheet", href: p01Css },
+      { rel: "stylesheet", href: p15Css },
+      { rel: "stylesheet", href: p14Css },
       { rel: "stylesheet", href: p13Css },
       { rel: "stylesheet", href: p12Css },
       { rel: "stylesheet", href: p11Css },
@@ -83,6 +87,7 @@ export const Route = createFileRoute("/school")({
   }),
   component: SchoolLayout,
   errorComponent: SchoolError,
+  notFoundComponent: SchoolNotFound,
 });
 
 /**
@@ -131,6 +136,36 @@ function SchoolError({ error, reset }: { error: Error; reset: () => void }) {
         </div>
       </main>
     </div>
+  );
+}
+
+/** Custom 404 inside the school layout. */
+function SchoolNotFound() {
+  return (
+    <section className="sc-404" aria-labelledby="sc-404-h">
+      <div className="sc-container sc-404__in">
+        <span className="sc-404__code" aria-hidden>
+          4<i>0</i>4
+        </span>
+        <h1 id="sc-404-h">
+          This page is <em>off the syllabus.</em>
+        </h1>
+        <p>
+          The link may be old or mistyped. Every programme and page is one click away from here.
+        </p>
+        <div className="sc-404__btns">
+          <a className="sc-btn sc-btn--primary" href="/school">
+            School home
+          </a>
+          <a className="sc-btn sc-btn--ghost" href="/school/academics">
+            All programmes
+          </a>
+          <a className="sc-btn sc-btn--ghost" href="/school/admissions">
+            Admissions
+          </a>
+        </div>
+      </div>
+    </section>
   );
 }
 

@@ -437,7 +437,7 @@ export function admissionsGuidePages(): ReactNode[] {
       kicker="Fees & calendar"
       title="To be published"
       folio={{ n: 6, title: T }}
-      body={[FEES.text, "Your cohort start date is confirmed when you are admitted."]}
+      body={[FEES.text, "The founding cohort starts on 1 January 2027."]}
     />,
     <MPList
       key="faq"

@@ -1,4 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
+import { SHOW_FACULTY } from "@/school/content/navigation";
 import { seo } from "@/school/lib/seo";
 import { CTABand } from "@/school/components/primitives";
 import { MentorInterestForm } from "@/school/components/Forms";
@@ -14,6 +15,9 @@ import {
 } from "@/school/components/faculty/FacultyParts";
 
 export const Route = createFileRoute("/school/faculty")({
+  beforeLoad: () => {
+    if (!SHOW_FACULTY) throw redirect({ to: "/school/about", hash: "leadership" });
+  },
   head: () =>
     seo(
       "Faculty & Mentors",

@@ -1,5 +1,5 @@
 /**
- * Academic programme catalogue — final list (13 programmes, 5 divisions).
+ * Academic programme catalogue — final list (15 programmes, 5 divisions).
  *
  * Titles come from the founder's final list and must not be renamed casually.
  * Every programme runs in a 4-month and a 12-month format (see divisions.ts) and
@@ -548,6 +548,120 @@ export const PROGRAMMES: Programme[] = [
     image: "pipeline",
   }),
 
+  P({
+    slug: "launchpad-business-economics-financial-technology",
+    n: "03",
+    division: "frontier-launchpad",
+    title: "Programme in Business, Economics & Financial Technology",
+    short:
+      "Economics, finance, entrepreneurship, financial technology and the data skills that connect them.",
+    tagline: "Understand how money moves, then build what moves it.",
+    overview: [
+      "Learners explore how markets, businesses and money actually work: supply and demand, inflation, budgets, banking and investing, and the financial technology now running underneath all of them.",
+      "Every concept is tested on a live problem. Learners model a small business, analyse real market data, design a fintech product and work with an OrbitIQ industry partner on its pricing, marketing or finances.",
+    ],
+    whyNow:
+      "India is building the world’s most advanced digital payments system. Learners who understand both the economics and the technology behind it are ready for commerce, finance and entrepreneurship degrees.",
+    whoShouldApply:
+      "PU and Class 11–12 learners from commerce, science or humanities who are curious about business, finance, markets or starting something of their own.",
+    areas: [
+      "Economics",
+      "Personal & corporate finance",
+      "Entrepreneurship",
+      "Digital payments",
+      "Fintech",
+      "Business analytics",
+    ],
+    modules: [
+      {
+        title: "How economies work",
+        outcome: "Explain markets, prices and policy with real data",
+        topics: [
+          "Supply, demand and prices",
+          "Inflation and interest rates",
+          "Reading economic data",
+        ],
+      },
+      {
+        title: "Money, finance & investing",
+        outcome: "Read financial statements and compare investments",
+        topics: ["Budgets and compounding", "Financial statements", "Risk and return"],
+      },
+      {
+        title: "Entrepreneurship & business models",
+        outcome: "Design and test a small business model",
+        topics: ["Customer discovery", "Unit economics", "Pricing and marketing"],
+      },
+      {
+        title: "Financial technology",
+        outcome: "Explain how digital payments and fintech products work",
+        topics: [
+          "UPI and digital payments",
+          "Lending, credit and risk",
+          "Blockchain, with its limits",
+        ],
+      },
+      {
+        title: "Data for business decisions",
+        outcome: "Turn business data into a recommendation",
+        topics: [
+          "Spreadsheets and charts",
+          "Intro to Python for data",
+          "Presenting a recommendation",
+        ],
+      },
+    ],
+    signature: [
+      {
+        title: "Market simulation",
+        body: "Teams run a simulated market, set prices and watch supply and demand respond.",
+      },
+      {
+        title: "Partner business sprint",
+        body: "Learners work on the pricing, marketing or finances of a real OrbitIQ industry partner.",
+      },
+      {
+        title: "Fintech pitch day",
+        body: "Teams design a fintech product and pitch it to mentors from industry.",
+      },
+    ],
+    tools: [
+      "Excel / Google Sheets",
+      "Python",
+      "Canva",
+      "UPI sandbox apps",
+      "Notion",
+      "Public market data",
+    ],
+    mix: MIX(40, 30, 10, 20),
+    capstone: {
+      title: "A business or fintech plan that holds up",
+      body: "A business or fintech product plan with a financial model, market evidence and a pitch, presented to industry mentors.",
+    },
+    outcomes: [
+      "Explain how markets, prices and interest rates behave",
+      "Read financial statements and model a budget",
+      "Design and test a small business model",
+      "Explain how digital payments and fintech products work",
+    ],
+    projects: [
+      "A market simulation report",
+      "A financial model for a small business",
+      "A fintech product pitch",
+    ],
+    careers: [
+      "Commerce, economics & finance degrees",
+      "BBA & management programmes",
+      "Fintech & banking",
+      "Entrepreneurship",
+    ],
+    prerequisites: "Class 10 mathematics. No prior commerce or programming knowledge needed.",
+    stages: ["pre-university"],
+    backgrounds: ["commerce", "science", "any"],
+    interests: ["business-finance"],
+    objectives: ["explore", "venture"],
+    image: "causal",
+  }),
   /* ───────────────────────────── 03 Undergraduate & Professional School ───────────────────────────── */
   P({
     slug: "up-applied-artificial-intelligence",
@@ -1157,6 +1271,103 @@ export const PROGRAMMES: Programme[] = [
     image: "multimodal",
   }),
 
+  P({
+    slug: "pg-product-management-ai",
+    n: "03",
+    division: "research-discovery",
+    title: "Postgraduate Programme in Product Management & AI",
+    short:
+      "Product discovery, strategy, AI product design, experimentation and launch, for people who decide what gets built.",
+    tagline: "Decide what AI should build, and prove it was worth building.",
+    overview: [
+      "For graduates, postgraduates and professionals moving into product roles. Learners take an AI product from a fuzzy problem to a launched feature: discovery, strategy, specification, evaluation, experiments and go-to-market.",
+      "The work is real. Learners run discovery with users, write specifications that engineers can build from, design evaluations for AI features and run launch experiments with OrbitIQ industry partners.",
+    ],
+    whyNow:
+      "Every product now has an AI feature on its roadmap. The people who can judge which ones are worth building, and measure whether they work, are in short supply.",
+    whoShouldApply:
+      "Postgraduates, recent graduates and working professionals from engineering, business, design or science who want to lead products.",
+    areas: [
+      "Product discovery",
+      "Product strategy",
+      "AI product design",
+      "Experimentation",
+      "Metrics",
+      "Go-to-market",
+    ],
+    modules: [
+      {
+        title: "Product discovery",
+        outcome: "Find a problem worth solving, with evidence",
+        topics: ["User interviews", "Jobs to be done", "Opportunity sizing"],
+      },
+      {
+        title: "Strategy & roadmaps",
+        outcome: "Turn a strategy into a prioritised roadmap",
+        topics: ["North-star metrics", "Prioritisation", "Roadmaps and trade-offs"],
+      },
+      {
+        title: "Designing AI products",
+        outcome: "Specify an AI feature engineers can build and evaluate",
+        topics: ["What models can and cannot do", "Writing AI specs", "Evaluation design"],
+      },
+      {
+        title: "Experiments & analytics",
+        outcome: "Run and read product experiments",
+        topics: ["A/B testing", "Product analytics", "Reading results honestly"],
+      },
+      {
+        title: "Launch & growth",
+        outcome: "Take a product to market and grow it",
+        topics: ["Go-to-market", "Pricing", "Responsible AI in launch"],
+      },
+    ],
+    signature: [
+      {
+        title: "Discovery in the field",
+        body: "Learners interview real users from OrbitIQ’s industry partners before writing a line of spec.",
+      },
+      {
+        title: "Spec to eval",
+        body: "Every AI feature spec ships with the evaluation that proves it works.",
+      },
+      {
+        title: "Launch review",
+        body: "Products are reviewed by mentors playing the leadership team, against the metrics set at the start.",
+      },
+    ],
+    tools: [
+      "Figma",
+      "Notion & Jira",
+      "Mixpanel / Amplitude",
+      "SQL",
+      "LLM APIs",
+      "Experimentation tools",
+    ],
+    mix: MIX(40, 25, 15, 20),
+    capstone: {
+      title: "An AI product, from problem to launch plan",
+      body: "A product with discovery evidence, a specification, an evaluation suite, an experiment plan and a launch strategy, reviewed by an industry panel.",
+    },
+    outcomes: [
+      "Run product discovery and size an opportunity",
+      "Write AI product specifications with evaluations",
+      "Design and interpret product experiments",
+      "Build a go-to-market plan for an AI product",
+    ],
+    projects: [
+      "A discovery report from real user interviews",
+      "An AI feature specification with an eval suite",
+      "An experiment readout and launch plan",
+    ],
+    careers: ["Product management", "AI product management", "Product strategy", "Founding roles"],
+    prerequisites: "A bachelor’s degree in any discipline, or equivalent work experience.",
+    stages: ["graduate", "professional"],
+    backgrounds: ["any", "engineering", "business", "design"],
+    interests: ["ai-data", "business-finance", "leadership"],
+    objectives: ["career", "lead", "venture"],
+    image: "pathway",
+  }),
   /* ───────────────────────────── 05 Executive & Enterprise ───────────────────────────── */
   P({
     slug: "exec-ai-leadership-digital-transformation",

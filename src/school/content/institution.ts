@@ -13,9 +13,10 @@ export const SCHOOL = {
   parentUrl: "https://www.orbitiqlabs.space/",
   parentPositioning: "The Infrastructure of Autonomous Science.",
   /** Only verified contact address on the parent site. */
-  email: "support@orbitiqlabs.space",
+  email: "admissions@orbitiqlabs.space",
   basePath: "/school",
-  siteUrl: "https://www.orbitiqlabs.space/school",
+  /** Public URL of the school. Set VITE_SCHOOL_ORIGIN to the school's own domain at build time. */
+  siteUrl: `${(import.meta as unknown as { env: Record<string, string | undefined> }).env?.VITE_SCHOOL_ORIGIN ?? "https://www.orbitiqlabs.space"}/school`,
 };
 
 export const MISSION = {

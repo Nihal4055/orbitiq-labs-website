@@ -25,7 +25,7 @@ export const Route = createFileRoute("/school/academics/")({
   head: () =>
     seo(
       "Academics",
-      "Five academic divisions and 13 professional programmes in applied intelligence, from FutureLab for school learners to the Executive & Enterprise Academy.",
+      "Five academic divisions and 15 professional programmes in applied intelligence, from FutureLab for school learners to the Executive & Enterprise Academy.",
       "/academics",
     ),
   component: Academics,
@@ -114,7 +114,7 @@ function Academics() {
                 The complete <em>catalogue.</em>
               </>
             }
-            aside="Thirteen programmes, each in a 4-month and a 12-month format. Pick a division to filter; open any programme for its curriculum, projects and entry requirements."
+            aside="Fifteen programmes, each in a 4-month and a 12-month format. Pick a division to filter; open any programme for its curriculum, projects and entry requirements."
           />
           <ProgrammeWall divisions={DIVISIONS} programmes={PROGRAMMES} />
         </div>
@@ -127,7 +127,7 @@ function Academics() {
             The Programme Catalogue, <em>Turn by Turn</em>
           </>
         }
-        lead="All five divisions and 13 programmes, generated from the live catalogue data."
+        lead="All five divisions and 15 programmes, generated from the live catalogue data."
         action={
           <Btn href="#catalogue" variant="dark">
             Browse the full list

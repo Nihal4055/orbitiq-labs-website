@@ -26,10 +26,10 @@ function News() {
             label="The news desk"
             title={
               <>
-                Stories <em>in the making.</em>
+                Stories <em>from the school.</em>
               </>
             }
-            aside="These articles describe the school and have not been published. There is no media coverage, student news or faculty news to report yet."
+            aside="Announcements and explainers from the school: divisions, programmes, fees and the founding cohort."
           />
           <DraftDesk />
         </div>
@@ -59,14 +59,14 @@ function News() {
               What we will <em>report on.</em>
             </h2>
             <p className="ac-muted">
-              Each section fills only when there is something true to say. Empty sections stay empty
-              until then.
+              Announcements, research news, student achievements, faculty highlights and industry
+              stories, published through every cohort.
             </p>
             <div className="nw-press" id="press">
               <span className="ab-label">Media & press enquiries</span>
               <p>
                 Journalists and editors can write to{" "}
-                <a href="mailto:support@orbitiqlabs.space">support@orbitiqlabs.space</a>.
+                <a href="mailto:admissions@orbitiqlabs.space">admissions@orbitiqlabs.space</a>.
               </p>
             </div>
           </div>

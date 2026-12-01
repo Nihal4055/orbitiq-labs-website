@@ -53,7 +53,7 @@ function Research() {
             label="Books by the founder"
             title={
               <>
-                Four books on <em>how intelligence works.</em>
+                Five books on <em>how intelligence works.</em>
               </>
             }
             aside="Written by Shetty Nihal Naveen, founder and chief scientist of OrbitIQ Labs: probability, agents, metacognition and complex systems. Pick a book off the shelf to open it."
@@ -320,9 +320,6 @@ function Research() {
                 </span>
               </SLink>
             ))}
-          </div>
-          <div style={{ marginTop: "clamp(3rem, 6vw, 5rem)" }}>
-            <StoryStack group={STORIES.research} />
           </div>
         </div>
       </section>

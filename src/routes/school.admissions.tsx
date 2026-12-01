@@ -161,15 +161,14 @@ function Admissions() {
         <div className="sc-container ad-enq">
           <div>
             <Label light>Enquire now</Label>
-            <h2 className="ab-h2 is-light ab-h2--xl">
-              Register <em>your interest.</em>
+            <h2 className="ab-h2 is-light ab-h2--xl">              Apply to the <em>founding cohort.</em>
             </h2>
             <p className="ac-muted is-light">
-              Tell us which programme interests you. We will contact you when its first intake
-              opens.
+              Tell us which programme you want to join. The founding cohort starts on 1 January 2027,
+              and admissions replies to every application.
             </p>
             <p className="ad-enq__mail">
-              Or write to <a href="mailto:support@orbitiqlabs.space">support@orbitiqlabs.space</a>
+              Or write to <a href="mailto:admissions@orbitiqlabs.space">admissions@orbitiqlabs.space</a>
             </p>
           </div>
           <div className="fa-sheet ad-sheet">

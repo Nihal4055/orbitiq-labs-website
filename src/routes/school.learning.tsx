@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { LiveClass } from "@/school/components/PageFx";
 import { seo } from "@/school/lib/seo";
-import { PartnerEngine } from "@/school/components/PartnerEngine";
 import { JOURNEY, ONLINE_MODEL } from "@/school/content/institution";
 import type { MediaKey } from "@/school/content/media";
 import {
@@ -209,7 +208,6 @@ function Learning() {
         );
       })}
 
-      <PartnerEngine tone="light" />
       <section className="sc-section sc-dark" id="online">
         <div className="sc-container">
           <SectionHead

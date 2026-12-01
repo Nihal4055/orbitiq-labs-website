@@ -164,7 +164,7 @@ export function EventReel({ events, head }: { events: SchoolEvent[]; head: React
                     <p>{e.summary}</p>
                     <div className="sc-reel__meta">
                       <span>
-                        <CalendarClock aria-hidden /> {e.date ? formatDate(e.date) : "Date TBA"}
+                        <CalendarClock aria-hidden /> {e.date ? formatDate(e.date) : "From January 2027"}
                       </span>
                       <span>{e.format}</span>
                       <span className="sc-reel__status">Upcoming</span>

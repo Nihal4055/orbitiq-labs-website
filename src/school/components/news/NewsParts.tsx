@@ -33,7 +33,7 @@ export function NewsHero() {
     { v: ARTICLES.length, k: "Articles" },
     { v: CATS.length, k: "Sections" },
     { v: PARENT_NEWS.length, k: "Lab briefings" },
-    { v: published, k: "Published so far" },
+    { v: published, k: "Published stories" },
   ];
   return (
     <section className={`nw-hero${ready ? " is-ready" : ""}`} aria-labelledby="nw-hero-h">
@@ -224,7 +224,7 @@ export function SectionIndex() {
             <b>{NEWS_CATEGORIES[c]}</b>
             <i aria-hidden />
             <span className="nw-index__c">
-              {n ? `${n} article${n > 1 ? "s" : ""}` : "More soon"}
+              {n ? `${n} article${n > 1 ? "s" : ""}` : "New this season"}
             </span>
           </li>
         );
