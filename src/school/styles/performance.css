@@ -1,0 +1,78 @@
+/**
+ * Performance optimizations for Vercel deployment
+ * - Remove will-change from static elements
+ * - Add containment where appropriate
+ * - Optimize animations for lower frame rates
+ */
+
+/* Only apply will-change during active animations/interactions */
+@media (prefers-reduced-motion: no-preference) {
+  /* Filmstrip: only apply will-change when visible and animating */
+  .sc-film:not(.sc-film--native) .sc-film__track {
+    will-change: transform;
+  }
+  
+  .sc-film__panel img {
+    /* Remove static will-change, it's constantly active */
+    will-change: auto;
+  }
+  
+  /* Hero: remove after animation completes */
+  .sc-hero__media img {
+    will-change: auto;
+  }
+  
+  /* Parallax: apply only during scroll */
+  .parallax-layer {
+    will-change: auto;
+  }
+  
+  body.is-scrolling .parallax-layer {
+    will-change: transform;
+  }
+  
+  /* Reveal: remove after visible */
+  .reveal.is-visible {
+    will-change: auto;
+  }
+}
+
+/* Containment for scrollable containers */
+.sc-film__viewport,
+.sc-reel__viewport {
+  contain: layout style paint;
+}
+
+/* GPU acceleration hints for key animations only */
+.sc-film__track,
+.sc-reel__ribbon {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Reduce animation complexity on lower-end devices */
+@media (prefers-reduced-motion: reduce) {
+  .sc-film__panel img {
+    transform: none !important;
+  }
+  
+  .parallax-layer {
+    transform: none !important;
+  }
+}
+
+/* Optimize image loading with content-visibility */
+.sc-film__panel,
+.sc-pp,
+.rp-mag,
+.ab-chap {
+  content-visibility: auto;
+  contain-intrinsic-size: 400px 600px;
+}
+
+/* Throttle expensive filters during animation */
+@media (hover: hover) and (pointer: fine) {
+  .sc-film:not(.is-dragging) .sc-film__panel img {
+    transition: transform 0.3s ease-out;
+  }
+}

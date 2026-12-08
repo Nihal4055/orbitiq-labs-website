@@ -12,4 +12,34 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  vite: {
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks: (id) => {
+            // Split school components into separate chunk
+            if (id.includes('src/school/components/Filmstrip') ||
+                id.includes('src/school/components/EventReel') ||
+                id.includes('src/school/components/PrinciplesCarousel')) {
+              return 'school';
+            }
+            // Split large vendor libraries
+            if (id.includes('node_modules')) {
+              if (id.includes('@radix-ui')) {
+                return 'radix';
+              }
+              if (id.includes('react') || id.includes('react-dom')) {
+                return 'react-vendor';
+              }
+            }
+          },
+        },
+      },
+      chunkSizeWarningLimit: 1000,
+    },
+    // Optimize dependencies
+    optimizeDeps: {
+      include: ['react', 'react-dom', '@tanstack/react-router'],
+    },
+  },
 });

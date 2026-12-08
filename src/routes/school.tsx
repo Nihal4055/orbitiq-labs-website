@@ -1,5 +1,6 @@
 import { createFileRoute, Outlet } from "@tanstack/react-router";
 import schoolCss from "@/school/styles/school.css?url";
+import performanceCss from "@/school/styles/performance.css?url";
 import upgradeCss from "@/school/styles/upgrade.css?url";
 import aboutCss from "@/school/styles/about.css?url";
 import academicsCss from "@/school/styles/academics.css?url";
@@ -48,6 +49,7 @@ export const Route = createFileRoute("/school")({
   head: () => ({
     links: [
       { rel: "stylesheet", href: schoolCss },
+      { rel: "stylesheet", href: performanceCss },
       { rel: "stylesheet", href: upgradeCss },
       { rel: "stylesheet", href: aboutCss },
       { rel: "stylesheet", href: academicsCss },

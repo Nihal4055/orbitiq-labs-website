@@ -122,13 +122,13 @@ export function Filmstrip({ head, foot }: { head?: ReactNode; foot?: ReactNode }
       if (e.key === "ArrowLeft") offset -= 160;
     };
 
-    vp.addEventListener("pointerenter", onEnter);
-    vp.addEventListener("pointerleave", onLeave);
+    vp.addEventListener("pointerenter", onEnter, { passive: true });
+    vp.addEventListener("pointerleave", onLeave, { passive: true });
     vp.addEventListener("pointerdown", onDown);
-    vp.addEventListener("pointermove", onMove);
+    vp.addEventListener("pointermove", onMove, { passive: true });
     vp.addEventListener("pointerup", onUp);
     vp.addEventListener("pointercancel", onUp);
-    vp.addEventListener("keydown", onKey);
+    vp.addEventListener("keydown", onKey, { passive: true });
     const ro = new ResizeObserver(measure);
     ro.observe(track);
     // images may change layout after load
@@ -148,6 +148,13 @@ export function Filmstrip({ head, foot }: { head?: ReactNode; foot?: ReactNode }
       vp.removeEventListener("pointercancel", onUp);
       vp.removeEventListener("keydown", onKey);
       track.style.transform = "";
+      panels.forEach((p) => {
+        const img = p.firstElementChild as HTMLElement | null;
+        if (img) {
+          img.style.removeProperty("--px");
+          img.style.removeProperty("--zoom");
+        }
+      });
     };
   }, [native]);
 
