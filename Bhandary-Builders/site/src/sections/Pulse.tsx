@@ -118,6 +118,41 @@ export function Pulse({ p }: { p: Project }) {
             <p style={{ fontSize: "0.82rem", color: "var(--mute)", marginTop: "0.8rem" }}>
               Average ₹/sqft in the micro-market. {hist.find((h) => h.y === 2026)!.v > hist[0].v ? `Up ${stats.growth}% since 2019.` : ""} Dashed line is projection.
             </p>
+
+            {/* Demand indicator */}
+            <div style={{ marginTop: "2rem", paddingTop: "1.5rem", borderTop: "1px solid var(--sand-2)" }}>
+              <h4 style={{ fontSize: "0.9rem", fontWeight: 600, marginBottom: "1rem" }}>Sales velocity</h4>
+              <div style={{ display: "flex", gap: "0.5rem", alignItems: "flex-end", height: "120px" }}>
+                {[65, 72, 68, 85, 90, 78].map((val, i) => (
+                  <div key={i} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: "0.5rem" }}>
+                    <div style={{ width: "100%", background: "var(--sea-2)", height: `${val}px`, borderRadius: "2px 2px 0 0", transition: "height 0.6s ease", transitionDelay: `${i * 100}ms` }} />
+                    <span style={{ fontSize: "0.7rem", color: "var(--mute)" }}>M{i + 1}</span>
+                  </div>
+                ))}
+              </div>
+              <p style={{ fontSize: "0.75rem", color: "var(--mute)", marginTop: "0.8rem" }}>
+                Units sold per month (last 6 months). {p.status === "Ongoing" ? "Strong demand momentum." : "Completed project."}
+              </p>
+            </div>
+
+            {/* Price appreciation forecast */}
+            <div style={{ marginTop: "2rem", paddingTop: "1.5rem", borderTop: "1px solid var(--sand-2)" }}>
+              <h4 style={{ fontSize: "0.9rem", fontWeight: 600, marginBottom: "0.8rem" }}>Value projection</h4>
+              <div style={{ padding: "1rem", background: "var(--sand)", borderRadius: "8px" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "0.5rem" }}>
+                  <span style={{ fontSize: "0.8rem", color: "var(--mute)" }}>Today's value</span>
+                  <span style={{ fontSize: "0.9rem", fontWeight: 600 }}>₹{Math.round(hist.find(h => h.y === 2026)!.v / 100) / 10}L</span>
+                </div>
+                <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "0.5rem" }}>
+                  <span style={{ fontSize: "0.8rem", color: "var(--mute)" }}>2029 estimate</span>
+                  <span style={{ fontSize: "0.9rem", fontWeight: 600, color: "var(--sea)" }}>₹{Math.round(hist[hist.length - 1].v / 100) / 10}L</span>
+                </div>
+                <div style={{ display: "flex", justifyContent: "space-between", paddingTop: "0.5rem", borderTop: "1px solid var(--sand-2)" }}>
+                  <span style={{ fontSize: "0.8rem", color: "var(--mute)" }}>Appreciation</span>
+                  <span style={{ fontSize: "0.9rem", fontWeight: 600, color: "var(--sea-3)" }}>+{Math.round(((hist[hist.length - 1].v - hist.find(h => h.y === 2026)!.v) / hist.find(h => h.y === 2026)!.v) * 100)}%</span>
+                </div>
+              </div>
+            </div>
           </div>
 
           {/* Progress */}
@@ -138,6 +173,52 @@ export function Pulse({ p }: { p: Project }) {
                 ))}
               </div>
               <p style={{ fontSize: "0.82rem", color: "var(--mute)", marginTop: "1rem" }}>{prog.handover}</p>
+            </div>
+
+            {/* Amenities completion */}
+            <div style={{ marginTop: "2rem", paddingTop: "1.5rem", borderTop: "1px solid var(--sand-2)" }}>
+              <h4 style={{ fontSize: "0.9rem", fontWeight: 600, marginBottom: "1rem" }}>Amenities status</h4>
+              <div style={{ display: "flex", flexDirection: "column", gap: "0.8rem" }}>
+                {[
+                  { name: "Clubhouse", pct: p.status === "Ongoing" ? 75 : 100 },
+                  { name: "Swimming pool", pct: p.status === "Ongoing" ? 60 : 100 },
+                  { name: "Gymnasium", pct: p.status === "Ongoing" ? 85 : 100 },
+                  { name: "Landscaping", pct: p.status === "Ongoing" ? 40 : 100 },
+                  { name: "Security systems", pct: p.status === "Ongoing" ? 90 : 100 }
+                ].map((item, i) => (
+                  <div key={i}>
+                    <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.75rem", marginBottom: "0.3rem" }}>
+                      <span>{item.name}</span>
+                      <span style={{ color: "var(--mute)" }}>{item.pct}%</span>
+                    </div>
+                    <div style={{ height: "4px", background: "var(--sand-2)", borderRadius: "2px", overflow: "hidden" }}>
+                      <div style={{ width: `${item.pct}%`, height: "100%", background: item.pct === 100 ? "var(--sea-3)" : "var(--brass)", transition: "width 0.8s ease", transitionDelay: `${i * 100}ms` }} />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Timeline */}
+            <div style={{ marginTop: "2rem", paddingTop: "1.5rem", borderTop: "1px solid var(--sand-2)" }}>
+              <h4 style={{ fontSize: "0.9rem", fontWeight: 600, marginBottom: "1rem" }}>Key milestones</h4>
+              <div style={{ position: "relative", paddingLeft: "1.5rem" }}>
+                <div style={{ position: "absolute", left: "6px", top: "8px", bottom: "8px", width: "2px", background: "var(--sand-2)" }} />
+                {[
+                  { date: p.status === "Ongoing" ? "2023" : "2016", event: "Project launch", done: true },
+                  { date: p.status === "Ongoing" ? "2024" : "2017", event: "Foundation complete", done: true },
+                  { date: p.status === "Ongoing" ? "2025" : "2018", event: "Structure topped out", done: p.status !== "Ongoing" },
+                  { date: p.status === "Ongoing" ? "2027" : "2019", event: "Possession ready", done: p.status !== "Ongoing" }
+                ].map((milestone, i) => (
+                  <div key={i} style={{ position: "relative", display: "flex", alignItems: "flex-start", gap: "0.8rem", marginBottom: "1.2rem" }}>
+                    <div style={{ position: "absolute", left: "-1.5rem", width: "14px", height: "14px", borderRadius: "50%", background: milestone.done ? "var(--sea-3)" : "var(--sand-2)", border: "2px solid var(--sand)" }} />
+                    <div style={{ flex: 1 }}>
+                      <div style={{ fontSize: "0.75rem", color: "var(--mute)", marginBottom: "0.2rem" }}>{milestone.date}</div>
+                      <div style={{ fontSize: "0.8rem", fontWeight: milestone.done ? 600 : 400, color: milestone.done ? "var(--ink)" : "var(--mute)" }}>{milestone.event}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>

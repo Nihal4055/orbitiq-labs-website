@@ -463,7 +463,7 @@ function Rings({ p }: { p: Project }) {
   const t = TIMES[p.slug] ?? {};
   const list = Object.entries(t);
   const [on, setOn] = useState<string | null>(null);
-  const max = 36;
+  
   return (
     <section className="sec ppr is-dark" data-arjun={`Want directions to ${p.short}? I can send them on WhatsApp.`}>
       <div className="container ppr__grid">
@@ -485,30 +485,299 @@ function Rings({ p }: { p: Project }) {
           </ul>
           <p className="ppr__fine">Indicative drive times, outside rush hour.</p>
         </div>
-        <svg className="ppr__svg" viewBox="-220 -220 440 440" aria-hidden data-r="fade">
-          {[10, 20, 30].map((r) => (
-            <g key={r}>
-              <circle r={46 + Math.sqrt(r / max) * 154} className="ppr__ring" />
-              <text y={-(46 + Math.sqrt(r / max) * 154) - 6} className="ppr__rl">
-                {r} min
-              </text>
-            </g>
-          ))}
-          <circle r="200" className="ppr__pulse" />
-          {list.map(([k, m], i) => {
-            const a = (i / list.length) * Math.PI * 2 - Math.PI / 2 + 0.4;
-            const r = 46 + Math.sqrt(Math.min(m, max) / max) * 154;
+        
+        {/* Clean organized radial city map */}
+        <svg 
+          viewBox="0 0 1000 700" 
+          style={{ 
+            width: '100%', 
+            height: '100%',
+            maxHeight: '600px'
+          }}
+        >
+          <defs>
+            <linearGradient id="project-gold" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#fbbf24" />
+              <stop offset="100%" stopColor="#f59e0b" />
+            </linearGradient>
+            <radialGradient id="ground-radial">
+              <stop offset="0%" stopColor="rgba(255,255,255,0.05)" />
+              <stop offset="100%" stopColor="rgba(0,0,0,0.3)" />
+            </radialGradient>
+          </defs>
+          
+          {/* Ground circle */}
+          <circle cx="500" cy="400" r="320" fill="url(#ground-radial)" opacity="0.5" />
+          
+          {/* Concentric circles for distance rings */}
+          <circle cx="500" cy="400" r="100" fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="1" strokeDasharray="5,5" />
+          <circle cx="500" cy="400" r="180" fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="1" strokeDasharray="5,5" />
+          <circle cx="500" cy="400" r="260" fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="1" strokeDasharray="5,5" />
+          
+          {/* Roads connecting to center */}
+          {list.map(([_, __], i) => {
+            const angle = (i / list.length) * Math.PI * 2 - Math.PI / 2;
+            const outerRadius = 280;
+            const innerRadius = 60;
+            const x1 = 500 + Math.cos(angle) * innerRadius;
+            const y1 = 400 + Math.sin(angle) * innerRadius;
+            const x2 = 500 + Math.cos(angle) * outerRadius;
+            const y2 = 400 + Math.sin(angle) * outerRadius;
+            
             return (
-              <g key={k} transform={`translate(${Math.cos(a) * r} ${Math.sin(a) * r})`} className={`ppr__poi${on === k ? " is-on" : ""}`} style={{ ["--d" as string]: `${i * 120}ms` }} onMouseEnter={() => setOn(k)} onMouseLeave={() => setOn(null)}>
-                <line x1="0" y1="0" x2={-Math.cos(a) * r} y2={-Math.sin(a) * r} />
-                <circle r="6" />
-                <text y="-12">{k}</text>
+              <line 
+                key={`road${i}`}
+                x1={x1} 
+                y1={y1} 
+                x2={x2} 
+                y2={y2}
+                stroke="rgba(100,100,100,0.3)"
+                strokeWidth="8"
+                strokeLinecap="round"
+              />
+            );
+          })}
+          
+          {/* Landmark buildings - evenly spaced in circle */}
+          {list.map(([k, m], i) => {
+            // Calculate position on circle
+            const angle = (i / list.length) * Math.PI * 2 - Math.PI / 2; // Start from top
+            const radius = 230; // Distance from center
+            const cx = 500 + Math.cos(angle) * radius;
+            const cy = 400 + Math.sin(angle) * radius;
+            
+            // Building dimensions
+            const height = Math.max(50, 100 - m * 2.5);
+            const width = 30;
+            const depth = 25;
+            
+            // Color based on distance
+            const color = m < 10 ? '#10b981' : m < 20 ? '#f59e0b' : '#ef4444';
+            const isActive = on === k;
+            
+            return (
+              <g 
+                key={i}
+                onMouseEnter={() => setOn(k)}
+                onMouseLeave={() => setOn(null)}
+                style={{ cursor: 'pointer' }}
+                opacity={isActive ? 1 : 0.9}
+              >
+                {/* Shadow */}
+                <ellipse 
+                  cx={cx} 
+                  cy={cy + 3} 
+                  rx={width * 0.5} 
+                  ry={depth * 0.25}
+                  fill="rgba(0,0,0,0.4)"
+                />
+                
+                {/* Left face (isometric) */}
+                <path
+                  d={`M ${cx - width/2} ${cy}
+                      L ${cx - width/2 - depth/2} ${cy - depth/2}
+                      L ${cx - width/2 - depth/2} ${cy - depth/2 - height}
+                      L ${cx - width/2} ${cy - height}
+                      Z`}
+                  fill={color}
+                  opacity="0.6"
+                />
+                
+                {/* Right face (isometric) */}
+                <path
+                  d={`M ${cx + width/2} ${cy}
+                      L ${cx + width/2 - depth/2} ${cy - depth/2}
+                      L ${cx + width/2 - depth/2} ${cy - depth/2 - height}
+                      L ${cx + width/2} ${cy - height}
+                      Z`}
+                  fill={color}
+                  opacity="0.75"
+                />
+                
+                {/* Front face */}
+                <rect
+                  x={cx - width/2}
+                  y={cy - height}
+                  width={width}
+                  height={height}
+                  fill={color}
+                />
+                
+                {/* Top face */}
+                <path
+                  d={`M ${cx - width/2} ${cy - height}
+                      L ${cx} ${cy - height - depth/2}
+                      L ${cx + width/2} ${cy - height}
+                      L ${cx + width/2 - depth/2} ${cy - depth/2 - height}
+                      L ${cx - width/2 - depth/2} ${cy - depth/2 - height}
+                      Z`}
+                  fill={color}
+                  opacity="0.9"
+                />
+                
+                {/* Windows */}
+                {Array.from({ length: Math.floor(height / 12) }).map((_, w) => (
+                  <g key={w}>
+                    <rect 
+                      x={cx - width/2 + 4}
+                      y={cy - height + w * 12 + 4}
+                      width="6"
+                      height="6"
+                      fill="rgba(255,255,255,0.35)"
+                      rx="0.5"
+                    />
+                    <rect 
+                      x={cx - width/2 + 12}
+                      y={cy - height + w * 12 + 4}
+                      width="6"
+                      height="6"
+                      fill="rgba(255,255,255,0.35)"
+                      rx="0.5"
+                    />
+                  </g>
+                ))}
+                
+                {/* Hover highlight */}
+                {isActive && (
+                  <>
+                    <rect
+                      x={cx - width/2 - 2}
+                      y={cy - height - 2}
+                      width={width + 4}
+                      height={height + 4}
+                      fill="none"
+                      stroke="white"
+                      strokeWidth="2.5"
+                    />
+                    
+                    {/* Label on hover */}
+                    <g>
+                      <rect
+                        x={cx - 55}
+                        y={cy - height - 50}
+                        width="110"
+                        height="38"
+                        fill="rgba(0,0,0,0.95)"
+                        rx="5"
+                        stroke="white"
+                        strokeWidth="1"
+                      />
+                      <text
+                        x={cx}
+                        y={cy - height - 32}
+                        textAnchor="middle"
+                        fill="white"
+                        fontSize="12"
+                        fontWeight="700"
+                      >
+                        {k}
+                      </text>
+                      <text
+                        x={cx}
+                        y={cy - height - 18}
+                        textAnchor="middle"
+                        fill="#fbbf24"
+                        fontSize="11"
+                        fontWeight="600"
+                      >
+                        {m} minutes away
+                      </text>
+                    </g>
+                  </>
+                )}
               </g>
             );
           })}
-          <g className="ppr__home">
-            <path d="M-14 12 V-2 A14 14 0 0 1 14 -2 V12 Z" />
-            <text y="34">{p.short}</text>
+          
+          {/* Central PROJECT - Tallest building */}
+          <g>
+            {/* Large shadow */}
+            <ellipse 
+              cx="500" 
+              cy="405" 
+              rx="38" 
+              ry="18"
+              fill="rgba(0,0,0,0.5)"
+            />
+            
+            {/* Left face */}
+            <path
+              d="M 470 400 L 455 390 L 455 220 L 470 230 Z"
+              fill="#d97706"
+            />
+            
+            {/* Right face */}
+            <path
+              d="M 530 400 L 515 390 L 515 220 L 530 230 Z"
+              fill="#f59e0b"
+            />
+            
+            {/* Front face */}
+            <rect
+              x="470"
+              y="230"
+              width="60"
+              height="170"
+              fill="url(#project-gold)"
+            />
+            
+            {/* Top face */}
+            <path
+              d="M 470 230 L 500 220 L 530 230 L 515 220 L 455 220 Z"
+              fill="#fbbf24"
+            />
+            
+            {/* Windows in organized grid */}
+            {Array.from({ length: 11 }).map((_, floor) => (
+              <g key={floor}>
+                <rect x="478" y={238 + floor * 15} width="8" height="8" fill="rgba(255,255,255,0.5)" rx="1" />
+                <rect x="490" y={238 + floor * 15} width="8" height="8" fill="rgba(255,255,255,0.5)" rx="1" />
+                <rect x="502" y={238 + floor * 15} width="8" height="8" fill="rgba(255,255,255,0.5)" rx="1" />
+                <rect x="514" y={238 + floor * 15} width="8" height="8" fill="rgba(255,255,255,0.5)" rx="1" />
+              </g>
+            ))}
+            
+            {/* Crown/spire */}
+            <line x1="500" y1="220" x2="500" y2="200" stroke="#fbbf24" strokeWidth="3" />
+            <circle cx="500" cy="200" r="5" fill="#fbbf24" stroke="#fff" strokeWidth="1" />
+            
+            {/* Glow aura */}
+            <circle cx="500" cy="315" r="70" fill="#fbbf24" opacity="0.08" />
+            <circle cx="500" cy="315" r="50" fill="#f59e0b" opacity="0.12" />
+            
+            {/* Project label - always visible */}
+            <g>
+              <rect
+                x="420"
+                y="170"
+                width="160"
+                height="40"
+                fill="rgba(0,0,0,0.95)"
+                rx="6"
+                stroke="#fbbf24"
+                strokeWidth="2"
+              />
+              <text
+                x="500"
+                y="188"
+                textAnchor="middle"
+                fill="white"
+                fontSize="14"
+                fontWeight="800"
+              >
+                {p.short}
+              </text>
+              <text
+                x="500"
+                y="203"
+                textAnchor="middle"
+                fill="#fbbf24"
+                fontSize="11"
+                fontWeight="700"
+              >
+                YOUR PROJECT
+              </text>
+            </g>
           </g>
         </svg>
       </div>
@@ -516,6 +785,7 @@ function Rings({ p }: { p: Project }) {
   );
 }
 
+/* ─── gallery and brochure ─── */
 /* ─── gallery and brochure ─── */
 function Gallery({ p }: { p: Project }) {
   const mood = ["/photos/living-sun.webp", "/photos/kitchen-island.webp", "/photos/balcony-hills.webp", "/photos/family-floor.webp", "/photos/arch-terrace.webp"];
