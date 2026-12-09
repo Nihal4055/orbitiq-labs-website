@@ -155,7 +155,8 @@ function MegaPanel({ menu }: { menu: MegaMenu }) {
   const img = media[imageKey];
   // One fixed image per menu (aboutus.jpg, academics.jpg …), whatever item is hovered.
   const fixedId = MENU_IMG[menu.id] ?? "";
-  const fixed = fixedId ? slotImage(fixedId) + IMG_VERSION : undefined;
+  const fixedBase = fixedId ? slotImage(fixedId) : undefined;
+  const fixed = fixedBase ? fixedBase + IMG_VERSION : undefined;
   return (
     <div className="sc-container sc-mega__grid">
       <div className="sc-mega__left">
