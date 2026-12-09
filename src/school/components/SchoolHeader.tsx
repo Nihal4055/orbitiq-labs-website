@@ -144,13 +144,18 @@ const MENU_IMG: Record<string, string> = {
   faculty: "faculty",
   admissions: "admissions",
 };
+
+// Cache buster for updated menu images (Dec 2024)
+const IMG_VERSION = "?v=20241208";
+
 function MegaPanel({ menu }: { menu: MegaMenu }) {
   const [hover, setHover] = useState<number | null>(null);
   const item = hover !== null ? menu.left[hover] : null;
   const imageKey = item?.image ?? menu.feature.image;
   const img = media[imageKey];
   // One fixed image per menu (aboutus.jpg, academics.jpg …), whatever item is hovered.
-  const fixed = slotImage(MENU_IMG[menu.id] ?? "");
+  const fixedId = MENU_IMG[menu.id] ?? "";
+  const fixed = fixedId ? slotImage(fixedId) + IMG_VERSION : undefined;
   return (
     <div className="sc-container sc-mega__grid">
       <div className="sc-mega__left">
