@@ -59,7 +59,7 @@ export function llmsTxt(origin: string) {
 > An educational initiative of OrbitIQ Labs, the DeepTech company building AI for scientific discovery. Live, online, project-led programmes in AI, data, software, business, life sciences and research, from school learners to executives. Every learner works on live projects for OrbitIQ industry partners.
 
 - Formats: every programme runs as a 4-month or a 12-month programme.
-- Founding-cohort fees: ₹2,850 for 4 months (regular ₹5,000); ₹7,500 for 12 months (regular ₹15,000).
+- Founding-cohort fees: ₹4,999 for 4 months (regular ₹9,999); ₹14,999 for 12 months (regular ₹29,999).
 - The founding cohort starts on 1 January 2027. Applications are open.
 - Programmes lead to an institution-issued certificate; they are not university degrees.
 - Admissions: admissions@orbitiqlabs.space

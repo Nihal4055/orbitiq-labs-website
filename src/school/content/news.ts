@@ -151,7 +151,7 @@ export const ARTICLES: Article[] = [
     status: "draft",
     body: [
       {
-        p: "Applications for the founding cohort are open. Every programme runs in a 4-month format (₹2,850, regular ₹5,000) and a 12-month format (₹7,500, regular ₹15,000), with live industry-partner projects from the first month.",
+        p: "Applications for the founding cohort are open. Every programme runs in a 4-month format (₹4,999, regular ₹9,999) and a 12-month format (₹14,999, regular ₹29,999), with live industry-partner projects from the first month.",
       },
     ],
   },

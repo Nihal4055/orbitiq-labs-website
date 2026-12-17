@@ -40,7 +40,7 @@ export function HomeHero() {
           >
             Stop learning <i>about</i> AI.
             <br />
-            <em>Start building it.</em>
+            <em>Start building with it.</em>
           </h1>
           <p className="sc-hh__lead sc-fade-up" style={{ ["--d" as string]: "0.35s" }}>
             Live, project-led programmes from the DeepTech lab building AI for science. You learn

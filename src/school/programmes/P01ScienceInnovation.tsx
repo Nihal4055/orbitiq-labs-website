@@ -910,7 +910,7 @@ export function ScienceInnovationPage() {
               Save a seat <em>for the first term.</em>
             </h2>
             <p className="p01-apply__lead">
-              Applications are open for the founding cohort. A parent or guardian can apply now: ₹2,850 for the 4-month term or ₹7,500 for the full year.
+              Applications are open for the founding cohort. A parent or guardian can apply now: ₹4,999 for the 4-month term or ₹14,999 for the full year.
             </p>
             <SLink href="/school/admissions" className="sc-btn sc-btn--ghost">
               How admissions work <ArrowRight aria-hidden />

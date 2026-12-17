@@ -23,7 +23,7 @@ const PRIVACY = [
 
 const TERMS = [
   "Curricula are reviewed each cohort so that programmes keep pace with industry and research practice.",
-  "Founding-cohort fees are ₹2,850 for the 4-month programme and ₹7,500 for the 12-month programme, and apply to learners admitted to the inaugural cohort.",
+  "Founding-cohort fees are ₹4,999 for the 4-month programme and ₹14,999 for the 12-month programme, and apply to learners admitted to the inaugural cohort.",
   "Programmes lead to an institution-issued programme certificate and do not confer a university degree.",
   "Career, internship, research and conference outcomes are not guaranteed.",
   "Example briefs, sample data and demonstrations on this site are illustrations of how programmes work.",

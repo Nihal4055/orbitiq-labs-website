@@ -596,8 +596,8 @@ export function ProductManagementAIPage() {
               Lead your first <em>AI product.</em>
             </h2>
             <p className="p15-apply__lead">
-              Applications are open for the founding cohort starting 1 January 2027: ₹2,850 for 4
-              months or ₹7,500 for 12 months.
+              Applications are open for the founding cohort starting 1 January 2027: ₹4,999 for 4
+              months or ₹14,999 for 12 months.
             </p>
           </div>
           <div className="p15-form">

@@ -12,7 +12,6 @@ import {
 import { RibbonRoadmap } from "@/school/components/RibbonRoadmap";
 import { activeInitiatives } from "@/school/content/initiatives";
 import { EVENTS } from "@/school/content/events";
-import { PROFILES } from "@/school/content/faculty";
 import {
   ArrowLink,
   Btn,
@@ -34,7 +33,6 @@ import { EventReel } from "@/school/components/EventReel";
 import { Newsroom } from "@/school/components/Newsroom";
 import { IntroSection } from "@/school/components/IntroSection";
 import { JourneyArc } from "@/school/components/JourneyArc";
-import { FacultyWall } from "@/school/components/FacultyWall";
 import { CommunitySection } from "@/school/components/CommunitySection";
 import { ProgrammeShowcase } from "@/school/components/ProgrammeShowcase";
 import { LoopVideo } from "@/school/components/LoopVideo";
@@ -286,25 +284,7 @@ function Home() {
         </div>
       </ParallaxBand>
 
-      {/* ── Faculty & mentorship ── */}
       <FounderFeature />
-      <section className="sc-section sc-midnight" id="faculty" style={{ paddingTop: 0 }}>
-        <div className="sc-container">
-          <SectionHead
-            split
-            eyebrow="Faculty & mentorship"
-            title={
-              <>
-                Taught by people <em>who practise.</em>
-              </>
-            }
-            lead="Academic leaders, research scientists and engineers from industry who teach from their own work and mentor every partner project."
-          >
-            <ArrowLink href="/school/about#leadership">Leadership</ArrowLink>
-          </SectionHead>
-          <FacultyWall five people={PROFILES.filter((p) => p.status === "verified")} />
-        </div>
-      </section>
 
       {/* ── Student innovation ── */}
       <section className="sc-section sc-lab-sec" id="innovation">
@@ -395,7 +375,7 @@ function Home() {
             Begin building <em>what comes next.</em>
           </>
         }
-        lead="Founding-cohort applications are open: ₹2,850 for 4 months or ₹7,500 for 12 months, with a live industry-partner project in every programme."
+        lead="Founding-cohort applications are open: ₹4,999 for 4 months or ₹14,999 for 12 months, with a live industry-partner project in every programme."
         primary={{ label: "Apply now", href: "/school/admissions#apply" }}
         secondary={{ label: "Explore programmes", href: "/school/academics" }}
       />

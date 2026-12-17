@@ -78,7 +78,7 @@ function Admissions() {
         lead="Everything about choosing, applying and beginning, in one guide."
         pages={admissionsGuidePages()}
         label="Admissions guide"
-        note="Founding-cohort fees: ₹2,850 (4 months) and ₹7,500 (12 months)."
+        note="Founding-cohort fees: ₹4,999 (4 months) and ₹14,999 (12 months)."
       />
 
       <section className="ab-paper ab-pad" id="guidelines">

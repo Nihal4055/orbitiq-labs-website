@@ -207,7 +207,7 @@ export function ProgrammeFinder({ initial }: { initial?: Partial<Filters> }) {
           )}
         />
         <p className="sc-small" style={{ margin: 0 }}>
-          Every programme runs live online in a 4-month (₹2,850) or 12-month (₹7,500) format for the
+          Every programme runs live online in a 4-month (₹4,999) or 12-month (₹14,999) format for the
           founding cohort, with a live industry-partner project.
         </p>
       </div>

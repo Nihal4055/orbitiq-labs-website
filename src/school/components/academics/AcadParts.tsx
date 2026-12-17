@@ -253,7 +253,7 @@ export function ProgrammeWall({
                   {formatsFor(p)
                     .map((x) => x.duration)
                     .join(" or ")}{" "}
-                  · from ₹2,850
+                  · from ₹4,999
                 </em>
               </span>
               <ArrowUpRight className="ac-ptile__go" aria-hidden />

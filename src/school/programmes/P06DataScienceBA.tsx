@@ -1011,7 +1011,7 @@ export function DataScienceBAPage() {
               Turn data <em>into decisions.</em>
             </h2>
             <p className="p06-apply__lead">
-              Applications are open for the founding cohort: ₹2,850 for 4 months or ₹7,500 for 12 months, with a live industry-partner project from the first month.
+              Applications are open for the founding cohort: ₹4,999 for 4 months or ₹14,999 for 12 months, with a live industry-partner project from the first month.
             </p>
             <SLink href="/school/admissions" className="sc-btn sc-btn--ghost">
               How admissions work <ArrowRight aria-hidden />

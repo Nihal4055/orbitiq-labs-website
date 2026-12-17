@@ -46,7 +46,7 @@ const ACADEMIC_FAQ = [
   },
   {
     q: "How long are programmes?",
-    a: "Every programme runs in two formats: 4 months (₹2,850 for the founding cohort, regular ₹5,000) and 12 months (₹7,500, regular ₹15,000).",
+    a: "Every programme runs in two formats: 4 months (₹4,999 for the founding cohort, regular ₹9,999) and 12 months (₹14,999, regular ₹29,999).",
   },
   {
     q: "How will I be assessed?",
@@ -135,7 +135,7 @@ function Academics() {
         }
         pages={cataloguePages()}
         label="Programme catalogue"
-        note="Every programme: 4 months (₹2,850) or 12 months (₹7,500) for the founding cohort."
+        note="Every programme: 4 months (₹4,999) or 12 months (₹14,999) for the founding cohort."
       />
 
       <section className="ab-dark ab-pad" id="formats">

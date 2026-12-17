@@ -33,8 +33,8 @@ function useReady(ms = 80) {
 export function AdmissionsHero() {
   const ready = useReady(120);
   const lines = [
-    { k: "Applications", v: "Open · founding cohort", on: true },    { k: "4-month programme", v: "₹2,850 (regular ₹5,000)", on: true },
-    { k: "12-month programme", v: "₹7,500 (regular ₹15,000)", on: true },
+    { k: "Applications", v: "Open · founding cohort", on: true },    { k: "4-month programme", v: "₹4,999 (regular ₹9,999)", on: true },
+    { k: "12-month programme", v: "₹14,999 (regular ₹29,999)", on: true },
     { k: "Scholarships", v: "Available", on: true },
     { k: "Industry-partner projects", v: "In every programme", on: true },
   ];
@@ -365,10 +365,10 @@ export function FeesCalendar() {
           <span className="ad-tag__hole" aria-hidden />
           <span className="ab-label">Programme fees</span>
           <b className="ad-tag__price">
-            ₹2,850 <i>· 4 months</i>
+            ₹4,999 <i>· 4 months</i>
           </b>
           <b className="ad-tag__price">
-            ₹7,500 <i>· 12 months</i>
+            ₹14,999 <i>· 12 months</i>
           </b>
           <h3>
             Founding-cohort <em>fees.</em>

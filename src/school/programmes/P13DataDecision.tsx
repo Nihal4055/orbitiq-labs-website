@@ -811,7 +811,7 @@ export function DataDecisionPage() {
               Bring a decision. <em>Leave with evidence.</em>
             </h2>
             <p className="p13-apply__lead">
-              Applications are open for the founding cohort, from ₹2,850. Apply now, or start an enterprise conversation for your team.
+              Applications are open for the founding cohort, from ₹4,999. Apply now, or start an enterprise conversation for your team.
             </p>
             <SLink href="/school/enterprise#enquire" className="sc-btn sc-btn--ghost">
               Enterprise enquiry <ArrowRight aria-hidden />

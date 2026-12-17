@@ -60,13 +60,13 @@ export const ASSESSMENT_PROCESS = [
 
 /** Fees for every programme. The founding (inaugural) cohort pays the reduced fee. */
 export const FEE_PLANS = [
-  { months: 4, label: "4-month programme", fee: 5000, founding: 2850 },
-  { months: 12, label: "12-month programme", fee: 15000, founding: 7500 },
+  { months: 4, label: "4-month programme", fee: 9999, founding: 4999 },
+  { months: 12, label: "12-month programme", fee: 29999, founding: 14999 },
 ] as const;
 export const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 export const FEES = {
   status: "verified" as Status,
-  text: "Founding-cohort fees: the 4-month programme is ₹2,850 (regular fee ₹5,000) and the 12-month programme is ₹7,500 (regular fee ₹15,000). The same fees apply to every programme.",
+  text: "Founding-cohort fees: the 4-month programme is ₹4,999 (regular fee ₹9,999) and the 12-month programme is ₹14,999 (regular fee ₹29,999). The same fees apply to every programme.",
 };
 
 export const SCHOLARSHIPS = {
@@ -116,7 +116,7 @@ export const ADMISSIONS_FAQ: FAQItem[] = [
   },
   {
     q: "What are the fees?",
-    a: "Founding cohort: ₹2,850 for the 4-month programme (regular ₹5,000) and ₹7,500 for the 12-month programme (regular ₹15,000).",
+    a: "Founding cohort: ₹4,999 for the 4-month programme (regular ₹9,999) and ₹14,999 for the 12-month programme (regular ₹29,999).",
   },
   {
     q: "Will I work on real industry projects?",

@@ -137,7 +137,7 @@ function Hero() {
               <dt>months</dt>
             </div>
             <div>
-              <dd>₹2,850</dd>
+              <dd>₹4,999</dd>
               <dt>founding fee</dt>
             </div>
           </dl>
@@ -609,8 +609,8 @@ export function BusinessEconFintechPage() {
               Your first business <em>starts here.</em>
             </h2>
             <p className="p14-apply__lead">
-              Applications are open for the founding cohort starting 1 January 2027: ₹2,850 for 4
-              months or ₹7,500 for 12 months.
+              Applications are open for the founding cohort starting 1 January 2027: ₹4,999 for 4
+              months or ₹14,999 for 12 months.
             </p>
           </div>
           <div className="p14-form">

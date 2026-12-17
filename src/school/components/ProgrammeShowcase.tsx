@@ -107,7 +107,7 @@ export function ProgrammeShowcase({ items }: { items: Programme[] }) {
                   {formatsFor(p)
                     .map((f) => f.duration)
                     .join(" or ")}{" "}
-                  · from ₹2,850
+                  · from ₹4,999
                 </dd>
               </div>
               <div>

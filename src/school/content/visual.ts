@@ -529,7 +529,7 @@ export const SOCIAL_POSTS: SocialPost[] = [
       "16:9",
       "Social feed post",
     ),
-    text: "Applications for the founding cohort are open. 4-month programmes at ₹2,850 and 12-month programmes at ₹7,500, each with a live industry-partner project.",
+    text: "Applications for the founding cohort are open. 4-month programmes at ₹4,999 and 12-month programmes at ₹14,999, each with a live industry-partner project.",
   },
 ];
 
@@ -879,7 +879,7 @@ export function allFeatureSlots(): SlotDef[] {
 /* ───────────────────────── Live ticker ───────────────────────── */
 export const TICKER = [
   {
-    text: "Founding cohort applications open across all five divisions, from ₹2,850",
+    text: "Founding cohort applications open across all five divisions, from ₹4,999",
     href: "/school/admissions#enquire",
   },
   { text: "Morbius, the OrbitIQ Labs AI Co-Scientist, is live", href: "/morbius" },

@@ -293,7 +293,7 @@ const ALL_NAV: MegaMenu[] = [
     id: "admissions",
     label: "Admissions",
     href: `${B}/admissions`,
-    intro: "Founding-cohort applications are open. 4 months ₹2,850 · 12 months ₹7,500.",
+    intro: "Founding-cohort applications are open. 4 months ₹4,999 · 12 months ₹14,999.",
     left: [
       { label: "Apply to OrbitIQ", href: `${B}/admissions#apply`, image: "pathway" },
       { label: "Programme Catalogue", href: `${B}/academics#catalogue`, image: "multimodal" },

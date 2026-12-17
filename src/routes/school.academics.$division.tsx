@@ -245,7 +245,7 @@ function DivisionPage() {
             Apply to <em>{nice(d.shortName)}.</em>
           </>
         }
-        lead="Founding-cohort applications are open: ₹2,850 for 4 months or ₹7,500 for 12 months."
+        lead="Founding-cohort applications are open: ₹4,999 for 4 months or ₹14,999 for 12 months."
         primary={{ label: "Apply now", href: "/school/admissions#enquire" }}
         secondary={{ label: "Programme finder", href: "/school/academics#finder" }}
       />

@@ -333,7 +333,7 @@ export function cataloguePages(): ReactNode[] {
         value: programmesByDivision(d.slug).length,
         color: DIV_COLORS[i],
       }))}
-      note="Every programme: 4 months (₹2,850) or 12 months (₹7,500) for the founding cohort."
+      note="Every programme: 4 months (₹4,999) or 12 months (₹14,999) for the founding cohort."
     />,
     <MPBack key="b" line="Find your programme" sub="orbitiqlabs.space/school/academics" />,
   );

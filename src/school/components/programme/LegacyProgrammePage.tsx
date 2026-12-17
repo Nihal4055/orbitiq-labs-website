@@ -512,7 +512,7 @@ export function LegacyProgrammePage({ slug }: { slug: string }) {
                 Apply to the <em>founding cohort.</em>
               </h2>
               <p className="sc-lead">
-                Applications are open. Founding-cohort fees: ₹2,850 for 4 months, ₹7,500 for 12
+                Applications are open. Founding-cohort fees: ₹4,999 for 4 months, ₹14,999 for 12
                 months.
               </p>
               <div style={{ marginTop: "2rem" }}>

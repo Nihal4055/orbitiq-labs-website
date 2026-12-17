@@ -42,7 +42,7 @@ export function ProgrammeCard({ p }: { p: Programme }) {
             <dl className="sc-pcard__meta">
               <div>
                 <dt>Format</dt>
-                <dd>{formatLabel(p)} · from ₹2,850</dd>
+                <dd>{formatLabel(p)} · from ₹4,999</dd>
               </div>
               <div>
                 <dt>For</dt>
@@ -136,7 +136,7 @@ export function ProgrammeRow({ p, showDivision = true }: { p: Programme; showDiv
       </div>
       <p className="sc-prow__desc">{p.short}</p>
       <div className="sc-prow__meta">
-        <span>{formatLabel(p)} · from ₹2,850</span>
+        <span>{formatLabel(p)} · from ₹4,999</span>
         <span>Prerequisites: {p.prerequisites}</span>
       </div>
       <ArrowRight aria-hidden />

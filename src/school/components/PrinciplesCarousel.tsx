@@ -55,21 +55,16 @@ export function PrinciplesCarousel() {
     f.sfx("kachi", c.x + 14, c.y - 10, { size: 46, ...f.hollow() });
   }, [active]);
 
-  /* ── choose mode ── */
+  /* ── choose mode: the pinned fade runs on every screen size (mobile layout in final.css) ── */
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px)");
     const rm = window.matchMedia("(prefers-reduced-motion: reduce)");
     const pick = () => {
       reduced.current = rm.matches;
-      setMode(mq.matches ? "pinned" : "swipe");
+      setMode("pinned");
     };
     pick();
-    mq.addEventListener("change", pick);
     rm.addEventListener("change", pick);
-    return () => {
-      mq.removeEventListener("change", pick);
-      rm.removeEventListener("change", pick);
-    };
+    return () => rm.removeEventListener("change", pick);
   }, []);
 
   /* ── render a progress value onto the DOM (transform/opacity only) ── */
@@ -146,6 +141,8 @@ export function PrinciplesCarousel() {
       const { ScrollTrigger } = await import("gsap/ScrollTrigger");
       if (killed) return;
       gsap.registerPlugin(ScrollTrigger);
+      // mobile address-bar show/hide changes the viewport height; don't re-pin on it
+      ScrollTrigger.config({ ignoreMobileResize: true });
 
       let target = 0;
       let current = 0;

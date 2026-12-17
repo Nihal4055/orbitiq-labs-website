@@ -673,7 +673,7 @@ export function ExecAILeadershipPage() {
               Take a seat <em>at the table.</em>
             </h2>
             <p className="p11-apply__lead">
-              Applications are open for the founding cohort, from ₹2,850. Apply now, or start an enterprise conversation for a customised programme.
+              Applications are open for the founding cohort, from ₹4,999. Apply now, or start an enterprise conversation for a customised programme.
             </p>
             <SLink href="/school/enterprise#enquire" className="sc-btn sc-btn--ghost">
               Enterprise enquiry <ArrowRight aria-hidden />
