@@ -1,141 +1,95 @@
-# Deploying the school on orbitiqschool.org
+# Serving the school on orbitiqschool.org
 
-This sets up a separate Vercel project that serves only the school at
-`https://orbitiqschool.org`. It uses the same GitHub repository as
-orbitiqlabs.space, so every push to `main` updates both sites.
+The same build serves both sites. The code decides by domain:
 
-## How the school-only behaviour works
+| Visitor opens | Shows |
+| --- | --- |
+| `orbitiqschool.org/` | school home page (the page at orbitiqlabs.space/school) |
+| `orbitiqschool.org/academics` | school academics (orbitiqlabs.space/school/academics) |
+| `orbitiqschool.org/programmes/<slug>` | that programme page |
+| `orbitiqschool.org/school/...` (old links) | 301 redirect to the same page without `/school` |
+| `www.orbitiqschool.org/...` | 301 redirect to `orbitiqschool.org/...` |
+| `www.orbitiqlabs.space/...` | the company site and `/school`, unchanged |
 
-`src/server.ts` checks the domain of every request. When the domain is listed
-in the `SCHOOL_HOSTS` environment variable:
+How it works (no settings needed):
 
-- `orbitiqschool.org/` redirects to `orbitiqschool.org/school`.
-- Every company page (`/research`, `/publications`, …) also redirects to `/school`,
-  so visitors never land on the OrbitIQ Labs company site.
-- `/sitemap.xml` and `/llms.txt` list only school pages, on the new domain.
+- `src/lib/schoolHost.ts` lists the school domains and maps `/x` ↔ `/school/x`.
+- `src/router.tsx` turns that mapping on when the request is for `orbitiqschool.org`,
+  so pages render from `/school` routes and every link is written without `/school`.
+- `src/server.ts` handles the old-link and `www` redirects and serves a school-only
+  `sitemap.xml`, `robots.txt` and `llms.txt` with clean URLs.
+- Canonical and share links on that domain point to `https://orbitiqschool.org/...`.
 
-`VITE_SCHOOL_ORIGIN` sets the domain used in canonical links and social-share
-images, so Google indexes `orbitiqschool.org` and not `orbitiqlabs.space`.
-
-Neither variable is set on the existing orbitiqlabs.space project, so that site
-is unchanged.
+To add another domain later (e.g. a preview URL), set `VITE_SCHOOL_HOSTS` to a
+comma-separated list in Vercel and redeploy.
 
 ---
 
-## Step 1 · Buy the domain
+## Step 1 · Add the domain in Vercel
 
-Buy `orbitiqschool.org` from any registrar (GoDaddy, Namecheap, Cloudflare,
-Hostinger, …). Keep the registrar's login handy; you'll edit DNS there in step 5.
+Recommended: add it to the **existing** project that already serves
+`www.orbitiqlabs.space`. One build then serves both domains.
 
-## Step 2 · Create the new Vercel project
+1. Vercel → project **orbitiq-labs-website-mhyg** (the one showing
+   `www.orbitiqlabs.space` under Domains) → **Settings → Domains**.
+2. Enter `orbitiqschool.org` → **Add**. Choose the option to also add
+   `www.orbitiqschool.org` **redirecting to** `orbitiqschool.org`.
+3. Vercel marks both as **Invalid Configuration** and shows the DNS records it needs.
+   Keep this page open.
 
-1. Go to <https://vercel.com/new> while logged in as `nihalshettyit-4680`.
-2. Under **Import Git Repository**, pick `Nihal4055/orbitiq-labs-website`
-   and click **Import**.
-3. **Project Name:** `orbitiq-school`.
-4. **Framework Preset:** leave as detected (or **Other**). Don't override build
-   settings. `vercel.json` already sets `bun install` and `bun run build`.
-5. **Root Directory:** leave as `./`.
-6. Open **Environment Variables** and add these two (environment: *Production*,
-   and also *Preview* if you want preview links to behave the same):
+(A separate Vercel project for the school also works: import the same repo, leave
+all settings at their defaults, and add the domain there. No environment variables
+are needed either way.)
 
-   | Name | Value |
-   | --- | --- |
-   | `SCHOOL_HOSTS` | `orbitiqschool.org,www.orbitiqschool.org` |
-   | `VITE_SCHOOL_ORIGIN` | `https://orbitiqschool.org` |
+## Step 2 · Point the domain at Vercel in Hostinger
 
-7. Click **Deploy** and wait for **Ready** (about 1–2 minutes).
+In Hostinger's "How do you want to import your website?" wizard, don't pick any option;
+skip/close it. Hosting stays on Vercel, and Hostinger only holds the domain.
 
-The temporary `orbitiq-school-xxxx.vercel.app` URL will show the full company
-site, because that domain isn't in `SCHOOL_HOSTS`. That's expected. The school-only
-behaviour starts once the real domain is connected.
+1. hPanel → **Domains** → `orbitiqschool.org` → **DNS / Nameservers** → **DNS records**.
+2. Delete Hostinger's website records: the `A` record for `@`, any `AAAA` for `@`, and
+   the `CNAME` for `www`. Leave `MX` and `TXT` records (email) alone.
+3. Add the records shown on the Vercel Domains page, usually:
 
-## Step 3 · Add the domain to the project
-
-1. Open the new project → **Settings** → **Domains**.
-2. Type `orbitiqschool.org` and click **Add**.
-3. Vercel will offer to add `www.orbitiqschool.org` and redirect it. Accept it, with
-   `www` redirecting to `orbitiqschool.org`.
-4. Vercel now shows the DNS records it needs, marked **Invalid Configuration**
-   until step 4 is done. Keep this page open.
-
-## Step 4 · Point DNS at Vercel
-
-Use **one** of these two options.
-
-**Option A: keep your registrar's DNS (simplest)**
-
-In the registrar's DNS settings for `orbitiqschool.org`:
-
-1. Delete any existing `A` record for `@` and any `CNAME` for `www`
-   (registrars often add "parking" records).
-2. Add the records exactly as the Vercel Domains page shows them. Normally:
-
-   | Type | Name / Host | Value | TTL |
+   | Type | Name | Points to | TTL |
    | --- | --- | --- | --- |
-   | A | `@` | the IP Vercel shows (commonly `76.76.21.21`) | Automatic / 3600 |
-   | CNAME | `www` | the target Vercel shows (e.g. `cname.vercel-dns.com`) | Automatic / 3600 |
+   | A | `@` | IP shown by Vercel (commonly `76.76.21.21`) | default |
+   | CNAME | `www` | value shown by Vercel (e.g. `cname.vercel-dns.com`) | default |
 
-   Always copy the values from your Vercel page, since they can differ per project.
+4. If CAA records exist, one must allow `letsencrypt.org` (for HTTPS). No CAA
+   records at all is fine.
 
-**Option B: let Vercel manage DNS**
+Keep Hostinger's nameservers; only edit the records.
 
-On the Vercel Domains page, choose *Nameservers* and copy Vercel's nameservers
-(`ns1.vercel-dns.com`, `ns2.vercel-dns.com`) into the registrar's *Nameservers*
-setting. Email records (MX) must then be added in Vercel's DNS instead.
+## Step 3 · Wait for verification
 
-## Step 5 · Wait for verification and HTTPS
+Refresh the Vercel Domains page until both domains show **Valid Configuration**
+(usually 5–30 minutes, occasionally a few hours). HTTPS is issued automatically.
 
-DNS usually updates within 5–30 minutes, and occasionally up to 48 hours. Refresh the
-Vercel Domains page until both domains show a blue tick / **Valid Configuration**.
-Vercel issues the SSL certificate automatically.
+## Step 4 · Check
 
-## Step 6 · Check that it works
+In a private window:
 
-Open these in a private/incognito window:
+- `https://orbitiqschool.org` shows the school home page, and the address bar stays `/`.
+- Click Academics: the address becomes `orbitiqschool.org/academics`.
+- `https://orbitiqschool.org/school/admissions` redirects to `/admissions`.
+- `https://www.orbitiqschool.org` redirects to `https://orbitiqschool.org`.
+- `https://orbitiqschool.org/sitemap.xml` lists `https://orbitiqschool.org/...` pages.
+- `https://www.orbitiqlabs.space` is still the company site.
 
-| URL | Expected |
-| --- | --- |
-| `https://orbitiqschool.org` | redirects to `https://orbitiqschool.org/school` |
-| `https://www.orbitiqschool.org` | redirects to `https://orbitiqschool.org/school` |
-| `https://orbitiqschool.org/research` | redirects to `/school` (company page hidden) |
-| `https://orbitiqschool.org/school/admissions` | admissions page, ₹4,999 / ₹14,999 |
-| `https://orbitiqschool.org/sitemap.xml` | XML list of `orbitiqschool.org/school/...` pages |
-| `https://www.orbitiqlabs.space` | the company site, unchanged |
+## Step 5 · Google and social
 
-If the root doesn't redirect, check that `SCHOOL_HOSTS` is spelled exactly as above
-with no spaces or `https://`, then **Deployments → ⋯ → Redeploy** (env variables only
-apply to new deployments).
+1. Google Search Console → add **Domain property** `orbitiqschool.org` → verify with
+   the TXT record it gives (add it in Hostinger DNS).
+2. Submit the sitemap `https://orbitiqschool.org/sitemap.xml`.
+3. Update the website link on Instagram, LinkedIn and Google Business Profile.
 
-## Step 7 · Google and social
+## Optional follow-ups
 
-1. Add `orbitiqschool.org` as a **Domain property** in
-   [Google Search Console](https://search.google.com/search-console) (verify with the
-   TXT record it gives you, added at your DNS provider).
-2. **Sitemaps** → submit `https://orbitiqschool.org/sitemap.xml`.
-3. Update the website link on Instagram, LinkedIn and Google Business Profile to
-   `https://orbitiqschool.org`.
-4. Optional: to send people who still visit `orbitiqlabs.space/school` to the new
-   domain, tell me and I'll add a redirect on the company project. Wait until the
-   new domain is verified and indexed before doing that.
-
-## Step 8 · Stop unrelated builds (optional)
-
-All projects rebuild on every push, including pushes that only touch
-`Bhandary-Builders/`. To skip those, set this in each school/company project:
-**Settings → Git → Ignored Build Step → Custom**:
-
-```
-git diff HEAD^ HEAD --quiet -- . ':(exclude)Bhandary-Builders'
-```
-
-(The command exits 0, meaning "skip", when nothing outside `Bhandary-Builders/` changed.)
-
-## Notes
-
-- Page addresses stay under `/school` (e.g. `orbitiqschool.org/school/academics`).
-  Moving them to the root (`orbitiqschool.org/academics`) means rewriting every
-  internal link, so treat it as a separate project.
-- Your Vercel account already has two projects deploying this repo
-  (`orbitiq-labs-website` and `orbitiq-labs-website-mhyg`). Only the one attached to
-  `www.orbitiqlabs.space` is needed. The other can be deleted to halve build usage.
+- Redirect `www.orbitiqlabs.space/school/...` to `orbitiqschool.org/...` once the new
+  domain is live, so there's one public address for the school.
+- All projects rebuild on every push, even Bhandary-only pushes. To skip those:
+  Settings → Git → Ignored Build Step → Custom:
+  `git diff HEAD^ HEAD --quiet -- . ':(exclude)Bhandary-Builders'`
+- Your account has two projects building this repo (`orbitiq-labs-website` and
+  `orbitiq-labs-website-mhyg`). Only the one with the domains is needed.

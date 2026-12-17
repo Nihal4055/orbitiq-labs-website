@@ -2,6 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { isSchoolHost, SCHOOL_ORIGIN, SCHOOL_PRIMARY_HOST, toPublicPath } from "./lib/schoolHost";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -45,22 +46,24 @@ function isH3SwallowedErrorBody(body: string): boolean {
 }
 
 /**
- * School domain. When the request host is listed in SCHOOL_HOSTS (comma-separated,
- * e.g. "orbitiqschool.com,www.orbitiqschool.com"), the site behaves as the school's
- * own website: "/" and every parent-company page redirect to /school, and robots.txt,
- * sitemap.xml and llms.txt describe only the school.
+ * School domain (orbitiqschool.org, see src/lib/schoolHost.ts). The school is served
+ * from the root there; the router rewrite in src/router.tsx maps "/academics" to the
+ * /school/academics route. This wrapper only:
+ *  - sends www.orbitiqschool.org to orbitiqschool.org,
+ *  - sends old /school/... page links to the clean URL (orbitiqschool.org/academics),
+ *  - serves robots.txt, sitemap.xml and llms.txt that list only the school.
  */
-const SCHOOL_HOSTS = ((typeof process !== "undefined" ? process.env.SCHOOL_HOSTS : undefined) ?? "")
-  .split(",")
-  .map((h) => h.trim().toLowerCase())
-  .filter(Boolean);
-const PASS =
-  /^\/(school|assets|_build|_server|logos|paintings|sakuga-vfx|favicon)|\.[a-z0-9]{2,5}$/i;
+const IS_FILE = /\.[a-z0-9]{2,5}$/i;
 async function schoolDomain(request: Request): Promise<Response | null> {
   const url = new URL(request.url);
   const host = (request.headers.get("x-forwarded-host") ?? url.host).split(":")[0].toLowerCase();
-  if (!SCHOOL_HOSTS.includes(host)) return null;
-  const origin = `https://${host}`;
+  if (!isSchoolHost(host)) return null;
+  const isPage = request.method === "GET" && !IS_FILE.test(url.pathname);
+
+  if (host === `www.${SCHOOL_PRIMARY_HOST}` && isPage) {
+    return Response.redirect(`${SCHOOL_ORIGIN}${toPublicPath(url.pathname)}${url.search}`, 301);
+  }
+  const origin = host === `www.${SCHOOL_PRIMARY_HOST}` ? SCHOOL_ORIGIN : `https://${host}`;
   const { robotsTxt, sitemapXml, llmsTxt } = await import("./school/lib/siteFiles");
   const text = (body: string, type: string) =>
     new Response(body, {
@@ -69,10 +72,12 @@ async function schoolDomain(request: Request): Promise<Response | null> {
         "cache-control": "public, max-age=3600",
       },
     });
-  if (url.pathname === "/robots.txt") return text(robotsTxt(origin), "text/plain");
-  if (url.pathname === "/sitemap.xml") return text(sitemapXml(origin), "application/xml");
-  if (url.pathname === "/llms.txt") return text(llmsTxt(origin), "text/plain");
-  if (!PASS.test(url.pathname)) return Response.redirect(`${origin}/school`, 301);
+  if (url.pathname === "/robots.txt") return text(robotsTxt(origin, true), "text/plain");
+  if (url.pathname === "/sitemap.xml") return text(sitemapXml(origin, true), "application/xml");
+  if (url.pathname === "/llms.txt") return text(llmsTxt(origin, true), "text/plain");
+  if (isPage && (url.pathname === "/school" || url.pathname.startsWith("/school/"))) {
+    return Response.redirect(`${origin}${toPublicPath(url.pathname)}${url.search}`, 301);
+  }
   return null;
 }
 export default {

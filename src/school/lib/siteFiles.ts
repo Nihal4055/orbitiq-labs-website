@@ -27,30 +27,34 @@ const STATIC = [
   "/disclosures",
   ...(SHOW_FACULTY ? ["/faculty"] : []),
 ];
-export function schoolPaths() {
+/** School page paths. `clean` drops the /school prefix (for orbitiqschool.org). */
+export function schoolPaths(clean = false) {
   return [
     ...STATIC,
     ...DIVISIONS.map((d) => `/academics/${d.slug}`),
     ...PROGRAMMES.map((p) => `/programmes/${p.slug}`),
-  ].map((p) => `/school${p}`);
+  ].map((p) => (clean ? p || "/" : `/school${p}`));
 }
-export function sitemapXml(origin: string) {
+export function sitemapXml(origin: string, clean = false) {
   const day = new Date().toISOString().slice(0, 10);
-  const urls = schoolPaths()
+  const home = clean ? "/" : "/school";
+  const urls = schoolPaths(clean)
     .map((p) => {
-      const pri = p === "/school" ? "1.0" : p.includes("/programmes/") ? "0.9" : "0.7";
+      const pri = p === home ? "1.0" : p.includes("/programmes/") ? "0.9" : "0.7";
       return `  <url><loc>${origin}${p}</loc><lastmod>${day}</lastmod><priority>${pri}</priority></url>`;
     })
     .join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }
-export function robotsTxt(origin: string) {
-  return `User-agent: *\nAllow: /school\nDisallow: /school/image-guide\n\nSitemap: ${origin}/sitemap.xml\n`;
+export function robotsTxt(origin: string, clean = false) {
+  const base = clean ? "" : "/school";
+  return `User-agent: *\nAllow: ${base || "/"}\nDisallow: ${base}/image-guide\n\nSitemap: ${origin}/sitemap.xml\n`;
 }
-export function llmsTxt(origin: string) {
+export function llmsTxt(origin: string, clean = false) {
+  const base = clean ? origin : `${origin}/school`;
   const byDiv = DIVISIONS.map((d) => {
     const ps = PROGRAMMES.filter((p) => p.division === d.slug)
-      .map((p) => `- [${p.title}](${origin}/school/programmes/${p.slug}): ${p.short}`)
+      .map((p) => `- [${p.title}](${base}/programmes/${p.slug}): ${p.short}`)
       .join("\n");
     return `### ${d.name}\n${d.audience}. ${d.purpose}\n${ps}`;
   }).join("\n\n");
@@ -65,12 +69,12 @@ export function llmsTxt(origin: string) {
 - Admissions: admissions@orbitiqlabs.space
 
 ## Key pages
-- [Home](${origin}/school)
-- [Academics & programme finder](${origin}/school/academics)
-- [Admissions, fees & eligibility](${origin}/school/admissions)
-- [About the school](${origin}/school/about)
-- [Research & innovation](${origin}/school/research)
-- [Contact](${origin}/school/contact)
+- [Home](${clean ? origin + "/" : base})
+- [Academics & programme finder](${base}/academics)
+- [Admissions, fees & eligibility](${base}/admissions)
+- [About the school](${base}/about)
+- [Research & innovation](${base}/research)
+- [Contact](${base}/contact)
 
 ## Programmes
 ${byDiv}

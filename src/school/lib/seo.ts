@@ -1,4 +1,12 @@
+import { createIsomorphicFn } from "@tanstack/react-start";
+import { getRequestHost } from "@tanstack/react-start/server";
 import { SCHOOL } from "../content/institution";
+import { isSchoolHost, onSchoolHostInBrowser, SCHOOL_ORIGIN } from "@/lib/schoolHost";
+
+/** Public base URL of the school for the current request: orbitiqschool.org or …/school. */
+const schoolBase = createIsomorphicFn()
+  .server(() => (isSchoolHost(getRequestHost({ xForwardedHost: true })) ? SCHOOL_ORIGIN : SCHOOL.siteUrl))
+  .client(() => (onSchoolHostInBrowser() ? SCHOOL_ORIGIN : SCHOOL.siteUrl));
 
 /** Route `head()` helper for titles, descriptions and Open Graph tags. */
 export function seo(
@@ -7,8 +15,9 @@ export function seo(
   path = "",
   image = "/school/images/wallwithlogo.png",
 ) {
+  const base = schoolBase();
   const full = title === SCHOOL.name ? title : `${title} — ${SCHOOL.name}`;
-  const url = `${SCHOOL.siteUrl}${path}`;
+  const url = `${base}${path || (base === SCHOOL_ORIGIN ? "/" : "")}`;
   const desc = description.length > 200 ? `${description.slice(0, 197).trimEnd()}…` : description;
   return {
     meta: [
@@ -19,7 +28,7 @@ export function seo(
       { property: "og:type", content: "website" },
       { property: "og:url", content: url },
       { property: "og:site_name", content: SCHOOL.name },
-      { property: "og:image", content: `${SCHOOL.siteUrl.replace(/\/school$/, "")}${image}` },
+      { property: "og:image", content: `${base.replace(/\/school$/, "")}${image}` },
       { name: "theme-color", content: "#0b0c11" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: full },
