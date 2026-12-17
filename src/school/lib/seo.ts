@@ -13,7 +13,7 @@ export function seo(
   title: string,
   description: string,
   path = "",
-  image = "/school/images/wallwithlogo.png",
+  image = "/school/images/og-school.jpg",
 ) {
   const base = schoolBase();
   const full = title === SCHOOL.name ? title : `${title} — ${SCHOOL.name}`;
@@ -30,7 +30,11 @@ export function seo(
       { property: "og:site_name", content: SCHOOL.name },
       { property: "og:image", content: `${base.replace(/\/school$/, "")}${image}` },
       { name: "theme-color", content: "#0b0c11" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "OrbitIQ Labs School of Applied Intelligence & Research" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: `${base.replace(/\/school$/, "")}${image}` },
       { name: "twitter:title", content: full },
       { name: "twitter:description", content: desc },
     ],
