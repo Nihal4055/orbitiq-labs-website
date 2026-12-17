@@ -1000,17 +1000,50 @@
   }
 }
 
-/* "Courses → Capabilities" film deck: keep the front card inside the white panel */
+/* Film deck (Home, About, Student life, Careers): on phones and tablets the front
+   photo fills the white card, centred, in a 4:3 frame (not a tall strip). The two
+   cards behind it peek out above instead of to the side, so nothing leans off-centre. */
 @media (max-width: 820px) {
+  .sc-story {
+    padding: clamp(1.5rem, 6vw, 2.5rem) clamp(0.75rem, 4vw, 1.5rem);
+  }
+  .sc-story__card {
+    padding: 1.1rem 1.1rem 1.5rem;
+    gap: 1.25rem;
+  }
   .sc-story__deck {
-    margin: 0 0 0 12%;
-    height: clamp(360px, 104vw, 460px);
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    margin: 1.6rem auto 0;
+  }
+  .sc-story__reel {
+    border-radius: 14px;
   }
   .sc-story__reel[data-pos="1"] {
-    transform: translateX(-8%) scale(0.92);
+    transform: translateY(-14px) scale(0.93);
+    filter: brightness(0.7);
+    opacity: 1;
   }
   .sc-story__reel[data-pos="2"] {
-    transform: translateX(-14%) scale(0.85);
+    transform: translateY(-26px) scale(0.86);
+    filter: brightness(0.5);
+    opacity: 1;
+  }
+  .sc-story__reel[data-pos="out"] {
+    transform: translateX(30%) scale(0.96);
+  }
+  .sc-story__reel[data-pos="hide"] {
+    transform: translateY(-26px) scale(0.86);
+  }
+  .sc-story__cap {
+    left: 1rem;
+    right: 1rem;
+    bottom: 2.4rem;
+  }
+  .sc-story__text {
+    padding-block: 0.25rem 0.25rem;
   }
 }
 
